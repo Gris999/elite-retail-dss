@@ -1,0 +1,13 @@
+{
+  "name": "elite-accesibilidad",
+  "private": true,
+  "description": "Auditoría WCAG 2.1 A/AA (axe-core) y prueba de teclado sobre la app en http://localhost:8800",
+  "scripts": {
+    "auditar": "node auditar.js ../../.env",
+    "teclado": "node teclado.js ../../.env"
+  },
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "puppeteer-core": "23.11.1"
+  }
+}

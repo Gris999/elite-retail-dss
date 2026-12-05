@@ -1,0 +1,501 @@
+staff_id,staff_name,job_title,ventas,transacciones
+308,Pamela Watts,Store Manager,17478823.81,2013
+309,Jason Obrien,Store Manager,16254797.08,1886
+310,Colin Shah,Store Manager,17242530.14,2035
+311,Emily Brown,Store Manager,17653766.81,2035
+312,Kelsey Briggs,Cashier,17359476.63,2025
+313,Brian Morgan,Inventory Clerk,17388013.72,1996
+314,Olivia Ford,Inventory Clerk,17080708.21,1984
+315,Ann Krause,Cashier,16872536.81,1966
+316,John Fritz,Cashier,17913523.49,2036
+317,Sarah Carpenter,Inventory Clerk,16843586.76,1982
+318,Kristen Navarro,Store Manager,16398439.68,1995
+319,Devin Harris,Floor Manager,17568146.44,2019
+320,Patrick Williams,Store Manager,17112092.99,2000
+321,Tiffany Mueller,Store Manager,16891426.19,1919
+322,Justin Clements,Cashier,17433820.21,2020
+323,Thomas Lopez,Cashier,16891903.24,1969
+324,Angela Perry,Floor Manager,16553729.47,1957
+325,Julie Fitzgerald,Floor Manager,17755531.51,2047
+326,Brian Brown,Store Manager,16989078.39,1928
+327,Denise Perry,Floor Manager,16975158.8,2023
+328,Belinda Stone,Cashier,17673247.63,2004
+329,Alyssa Stephens,Store Manager,17691273.81,2024
+330,Jonathan Peck,Cashier,17303077.63,1987
+331,Elizabeth Rich,Floor Manager,17177937.7,2003
+332,Carrie Anderson,Floor Manager,17359938.01,2003
+333,Kevin Garcia,Inventory Clerk,17143965.2,1957
+334,Kim Nguyen,Store Manager,17888340.18,2048
+335,Tamara Klein,Cashier,17254312.01,2081
+336,Janice Rodriguez,Store Manager,16732907.06,1990
+337,Kristina Nelson,Inventory Clerk,17344582.78,1956
+338,Stephanie Whitney,Inventory Clerk,16566544.91,1939
+339,Laura Woods,Store Manager,17082918.09,1950
+340,Christine Swanson,Cashier,17008450.21,2014
+341,Austin Wood,Inventory Clerk,16806840.37,1949
+342,Holly Brock,Cashier,17017573.14,1967
+343,Anthony Brown,Store Manager,16680148.31,1950
+344,Sydney Ramos,Store Manager,17409904.24,1971
+345,Kimberly Little,Cashier,16891578.41,1950
+346,Julia Frazier,Store Manager,17124909.02,1974
+347,Kelly Green,Inventory Clerk,17220359.67,1987
+348,James Davis,Floor Manager,17094863.81,2015
+349,Bryan Larson,Floor Manager,16556582.93,1956
+350,Maria Chandler,Inventory Clerk,17507688.88,2033
+351,Zachary Gonzalez MD,Floor Manager,17347225.13,2012
+352,Russell Griffin,Inventory Clerk,17214629.66,2029
+353,Brittany Flynn,Floor Manager,16528330.06,1951
+354,Kathleen Brown,Store Manager,18037203.47,2068
+355,Jennifer Nguyen,Store Manager,17736837.71,2005
+356,Jonathan Fowler,Inventory Clerk,16975157.39,1948
+357,Jamie Tanner,Inventory Clerk,17084686.67,1966
+358,Monique Tyler,Store Manager,18158304.02,2064
+359,David Martin,Inventory Clerk,17457902.64,2018
+360,Phillip Williamson,Inventory Clerk,17825475.27,2105
+361,Alexandria Aguilar,Store Manager,17528687.92,1978
+362,Michael Carter,Inventory Clerk,17286165.43,1998
+363,Teresa Brooks,Inventory Clerk,17984924.82,2040
+364,Matthew Smith DVM,Floor Manager,17826362.1,1992
+365,Anthony Bradford,Store Manager,17113609.47,1965
+366,Amy Brown,Cashier,17280905.79,1975
+367,Mr. Marvin Cox,Inventory Clerk,17892623.48,2052
+368,Bethany Farrell,Store Manager,17054122.89,2002
+369,Mary Daniel,Cashier,18138257.11,2062
+370,Steven Beltran,Inventory Clerk,16997793.44,1971
+371,Ryan Perez DDS,Store Manager,17891555.09,2050
+372,Samantha Fernandez,Cashier,17161083.4,1980
+373,Brianna James,Inventory Clerk,16954673.47,1955
+374,Adam Doyle,Inventory Clerk,16672406.49,1964
+375,Daniel Rodriguez,Cashier,16536620.93,1959
+376,Marco Rogers,Store Manager,17128186.97,1980
+377,Dana Allen,Store Manager,17677743.9,2033
+411,Mark Shepard,Floor Manager,16867309.81,1967
+412,Rhonda Hodge,Cashier,17414785.49,2015
+413,Franklin Decker,Inventory Clerk,17692873.41,2085
+414,Amanda Bates,Store Manager,17223280.53,1995
+415,Richard Sawyer,Cashier,17529375.34,2060
+416,Michael Hernandez,Cashier,16737093.76,1969
+417,Zachary Rivera,Store Manager,18123279.39,2055
+418,Briana Blake,Cashier,16430271.36,1957
+419,Lauren Fischer,Store Manager,17394240.45,1986
+420,Valerie Moreno,Store Manager,17766105.05,2050
+421,Rodney Nichols,Inventory Clerk,16650118.5,1949
+422,Kimberly Allen,Inventory Clerk,18133231.33,2059
+423,John Arias,Inventory Clerk,17389363.31,1992
+424,Kimberly Acosta,Cashier,17327514.46,1973
+425,Kelly Gardner,Inventory Clerk,17311030.46,2010
+426,Lindsey Gilmore,Store Manager,16981522.28,1975
+427,Kevin Zamora,Floor Manager,17969106.33,2021
+428,Cynthia Mathis,Inventory Clerk,16854708.8,2006
+429,Betty Phillips,Floor Manager,17288808.76,1989
+430,Rita Mcbride,Store Manager,17111325.0,1964
+431,Hunter Martin,Floor Manager,17050784.39,1978
+432,David Sims,Inventory Clerk,16478072.95,1928
+433,Monique Collins,Floor Manager,17415426.86,2008
+434,James Hill,Cashier,17106424.28,1973
+435,Adam Johnson,Inventory Clerk,17352610.31,1964
+436,Jessica Rodriguez,Store Manager,16908546.55,1973
+437,Adam Lee,Store Manager,17965998.13,2034
+438,Douglas Patterson,Inventory Clerk,17133205.96,1961
+439,Marcus Newman,Cashier,17264473.49,2018
+440,Denise Combs,Inventory Clerk,18317549.1,2067
+441,Monica Castillo,Inventory Clerk,17407896.86,1978
+442,Yesenia Smith,Floor Manager,17384304.52,2015
+443,Stephen Scott,Cashier,17810649.72,2033
+444,Jeffrey Hester,Floor Manager,18020348.91,2078
+445,Jason Elliott,Cashier,16800356.53,1985
+446,Scott Hunt,Inventory Clerk,17264589.3,1998
+447,Julie Perez,Cashier,16852273.66,1930
+448,Brian Wright,Floor Manager,17031236.48,1973
+449,Andrea Jackson,Cashier,17032016.7,2016
+450,Michael Smith,Inventory Clerk,17509570.3,2003
+451,Mark Jenkins,Floor Manager,16472123.64,1939
+452,Linda Newman,Cashier,17261694.39,2055
+453,Kevin Dawson,Cashier,17057629.93,1979
+454,Christian Lamb,Cashier,17891108.77,2059
+455,Kelly Ramirez,Store Manager,17840654.86,2080
+456,Dr. Roy Bryant,Cashier,17382869.89,2027
+457,Kyle Barnes,Cashier,17561919.77,2023
+458,Bridget Hernandez,Store Manager,17341610.26,2004
+459,James Rivera,Inventory Clerk,17557305.31,2067
+460,William Lucas MD,Floor Manager,17458793.13,1992
+461,Mrs. Rachel Hall,Inventory Clerk,17101424.95,1968
+462,Yvonne Blair,Floor Manager,17487057.19,2016
+463,James Powell,Inventory Clerk,17985084.56,2054
+464,Carrie Beck,Store Manager,17685836.69,2016
+465,Briana Kramer,Inventory Clerk,17638074.55,2041
+466,Mercedes Jefferson,Floor Manager,17207977.35,1997
+467,Caroline Adams,Store Manager,16823546.57,1977
+468,Brandon Hoffman,Cashier,17905745.86,2078
+469,Daniel Schmitt,Floor Manager,17019236.02,1959
+470,George Higgins,Cashier,17062509.69,1988
+471,Michelle Moore,Cashier,17273445.3,1989
+472,Joseph Gonzales,Floor Manager,16309637.67,1922
+473,Jennifer Hernandez,Inventory Clerk,17550608.76,2015
+474,William Pena,Cashier,17528266.3,2045
+475,Emily Smith,Inventory Clerk,15899472.02,1936
+476,Tracy Smith,Store Manager,17859960.91,2068
+477,Mrs. Melissa Cole,Cashier,17524512.17,2054
+478,Laura Ruiz,Floor Manager,17968257.46,2006
+479,Catherine Sparks,Inventory Clerk,17581264.59,2036
+480,Nicole Taylor,Store Manager,16810844.62,1934
+481,Jean Thomas,Inventory Clerk,16859368.89,1920
+201,Andrea Ramirez,Floor Manager,17106486.44,2008
+202,Brent Martinez,Inventory Clerk,16937374.69,1944
+203,Bryan Curtis,Inventory Clerk,17212623.13,2004
+204,Richard Vargas,Inventory Clerk,16332660.99,1887
+205,Joel Fernandez,Cashier,16785349.08,1916
+206,Bradley Smith,Cashier,17061627.43,1939
+207,Kevin Hayes,Floor Manager,18184619.88,2066
+208,Antonio Carter,Inventory Clerk,16998881.47,1949
+209,John Raymond,Inventory Clerk,16899856.83,1961
+210,James Perkins,Cashier,17171110.26,1959
+211,Kenneth Perez,Inventory Clerk,17150541.43,1945
+212,Mr. Aaron Smith,Floor Manager,16780253.03,1939
+213,John Zamora,Floor Manager,17803355.98,2022
+214,Shelby Rogers,Inventory Clerk,17281240.31,1940
+215,Michael Lee,Cashier,17071740.88,1983
+216,Jesse Martinez,Floor Manager,17177022.27,2014
+217,Shannon Harrington,Inventory Clerk,17175108.09,2003
+218,Wanda Garcia,Cashier,17580762.49,2056
+219,Devin Turner,Cashier,17296569.76,2003
+220,Susan Moore,Inventory Clerk,17095181.42,2013
+221,Lisa Norton,Store Manager,17806589.52,2037
+222,Justin Hurley,Floor Manager,17136554.52,1994
+223,Jennifer Bradley,Cashier,17771981.34,2062
+224,Ashley Cochran,Cashier,16843093.52,1983
+225,Mr. Gabriel Hall,Floor Manager,16928853.51,1985
+226,Thomas Webster,Floor Manager,17210573.07,1987
+227,Jamie Carroll,Cashier,16756999.98,1940
+228,Gina Perry,Store Manager,17608920.57,2018
+229,Steven Richardson,Floor Manager,17929650.08,2064
+230,Melinda White,Floor Manager,17391556.19,2024
+231,Natalie Patrick,Inventory Clerk,16869268.43,1988
+232,Carl Burton,Inventory Clerk,17163047.59,2031
+233,Molly Olson,Floor Manager,17156363.19,1987
+234,Robert Morris,Cashier,17772444.71,1995
+235,Tracy Hall,Inventory Clerk,17014326.86,1944
+236,Dana Brown,Inventory Clerk,16782856.6,1958
+237,Rodney Brown,Store Manager,16855104.51,1967
+238,James Harris,Inventory Clerk,16861192.04,1978
+239,Alicia Payne,Floor Manager,17688112.3,2023
+240,Michael Burton,Store Manager,16748355.66,1938
+241,Logan Turner,Inventory Clerk,17642946.29,2032
+242,Amanda Shepherd,Cashier,17196146.48,2019
+243,Jennifer Hicks,Floor Manager,16642321.61,1960
+244,Thomas Weaver,Cashier,17971159.03,2043
+245,Gary Allen,Floor Manager,17033692.4,1984
+246,Alexandra Jones,Store Manager,17016170.88,2038
+247,Dr. Jamie Benjamin,Floor Manager,17413412.45,2035
+248,Kylie Pennington,Store Manager,17566993.69,2018
+249,Jaime White,Cashier,18239533.81,2115
+250,Randy Williams,Store Manager,17924094.84,2059
+251,Emily Porter,Floor Manager,17562439.79,1993
+252,Tyler Bryant,Inventory Clerk,17694533.91,2072
+253,Patrick Short,Inventory Clerk,17274140.15,2011
+254,Angela Craig,Cashier,17273518.92,2010
+255,Frank Daugherty,Floor Manager,17547198.49,2008
+256,Carrie West,Floor Manager,17055901.52,2001
+257,Rebecca Lang,Cashier,17326059.64,1983
+258,Keith Zavala,Floor Manager,17319092.82,2039
+259,Frank Sosa,Floor Manager,16938866.64,1999
+260,Gloria Warner,Cashier,17776617.02,2051
+261,Lisa Mason,Floor Manager,16930074.41,2005
+262,Robin Bonilla,Floor Manager,16743303.98,1914
+263,Brenda Smith,Inventory Clerk,16782030.25,1979
+264,Erika Cummings DDS,Floor Manager,16637272.6,1899
+265,Joseph Bennett,Store Manager,16813937.08,1945
+266,Christine Snow,Floor Manager,16468139.12,1909
+267,Natasha Myers,Store Manager,17008872.02,1953
+268,Luke Blevins,Store Manager,17739396.37,2056
+269,Billy Carney,Cashier,17655980.73,2043
+270,Shelly Wilson,Floor Manager,17494810.84,2030
+271,Jacqueline Arnold,Inventory Clerk,17341531.27,1994
+272,Justin Ramos,Cashier,17256124.98,2001
+273,Amy Barrett,Cashier,17560463.84,2009
+274,Jill Martinez,Cashier,17207046.45,1963
+275,Danielle Nguyen,Floor Manager,16507569.68,1969
+276,Brandon Smith,Cashier,17387317.8,1999
+277,Joyce Berg,Floor Manager,16607994.04,1959
+278,Desiree Rowland,Cashier,17046280.89,2011
+279,Jeffrey Monroe,Inventory Clerk,16946967.26,1958
+280,Deborah Montgomery,Cashier,17478166.93,2041
+281,Nicole Butler,Cashier,16547346.61,1948
+282,Amy Nelson,Cashier,17349842.25,1976
+283,Erika Carter,Floor Manager,17321537.07,2042
+284,Jim Floyd,Cashier,17693209.91,2002
+285,Patricia Williams,Store Manager,16222789.56,1934
+286,Collin Beasley,Cashier,17240405.64,1995
+287,Sarah Allen,Store Manager,16808517.28,1954
+288,Kristen Moore,Store Manager,18541766.49,2088
+289,Breanna Townsend,Inventory Clerk,17105724.68,2036
+290,Dalton Banks,Floor Manager,17004216.49,1987
+291,Paul Garcia,Cashier,17349490.84,2015
+292,Rebecca White,Cashier,16435743.79,1926
+293,John Fisher,Store Manager,16916000.47,2002
+294,William Lane,Floor Manager,16899574.26,1985
+295,Robert Moore,Cashier,16677457.39,1961
+296,Daniel Rogers,Store Manager,17216192.17,2025
+297,Matthew Diaz,Floor Manager,17279598.9,2002
+298,Daniel Pena,Floor Manager,17875302.27,2058
+299,Kenneth Matthews,Cashier,17274977.24,2001
+300,Brian Frost,Floor Manager,17582916.15,2002
+301,Christina Fox,Inventory Clerk,17016586.63,1961
+302,Mikayla Garcia,Inventory Clerk,17396659.94,2003
+303,Arthur Norman,Store Manager,18118303.57,2028
+304,Jacqueline Vasquez,Floor Manager,16624697.83,1911
+305,Maria Nelson,Store Manager,17502515.05,2042
+306,Gary Glover,Store Manager,17082124.3,2015
+307,Madison Crawford,Store Manager,17576851.6,2053
+516,Edward Delgado,Store Manager,17918883.7,2011
+517,Gregory Taylor,Floor Manager,16494710.0,1905
+518,Michael Steele,Floor Manager,17222895.05,2029
+519,Nicholas Morris,Store Manager,17098316.78,2017
+520,Sarah Marshall,Floor Manager,17705728.17,2025
+521,Brooke West,Floor Manager,17002433.7,1970
+522,Jeffrey Roy,Store Manager,17111051.32,1959
+523,Justin Miller,Inventory Clerk,16648869.58,1957
+524,David Baker,Store Manager,17192804.55,1992
+525,Stephanie Webster,Store Manager,17576429.4,2020
+526,Matthew Weaver,Floor Manager,17184874.35,1996
+527,Steven Williams,Floor Manager,17104510.53,1987
+528,Richard Walsh,Inventory Clerk,17653552.46,2017
+529,Tonya Cox,Store Manager,17052196.43,1974
+530,Jessica Walker,Floor Manager,17128287.03,1987
+531,Anthony Fuentes,Store Manager,17668456.77,2049
+532,Laura Sweeney,Store Manager,17981155.87,2040
+533,William Johnson,Floor Manager,16906826.12,1985
+534,Kelly Robinson,Floor Manager,17380413.82,1999
+535,Lindsay Thompson,Inventory Clerk,16766258.77,1946
+536,Travis Harrison,Inventory Clerk,16789442.58,1990
+537,Hannah Anderson,Store Manager,17175616.3,1968
+538,Kayla Carroll,Cashier,17217522.57,1999
+539,Eddie Lang,Store Manager,18159210.95,2059
+540,Stephen Sullivan,Cashier,17542043.8,1982
+541,John Reese,Cashier,17894374.4,2058
+542,Michael Flores,Cashier,17575513.35,2000
+543,Valerie Aguilar,Inventory Clerk,17297490.04,2038
+544,William Collins,Cashier,17420195.79,2032
+545,Donna Reynolds,Inventory Clerk,17575052.76,1986
+546,Nicole Neal,Inventory Clerk,17257630.02,1974
+547,Taylor Gonzales,Cashier,16445359.11,1892
+548,Ryan Gonzales,Floor Manager,17681783.43,2060
+549,Julie Romero,Inventory Clerk,17494771.63,1977
+550,Lauren Wiley,Inventory Clerk,17121520.63,1998
+619,Jodi Santos,Floor Manager,16786001.88,1933
+620,Timothy Smith,Floor Manager,17710120.52,2017
+621,Kathryn Moon,Cashier,16893601.48,1958
+622,Jordan Wilson,Floor Manager,17081062.34,2005
+623,Russell Martinez,Store Manager,16804309.1,1946
+624,Charles Fowler,Floor Manager,17090359.82,1958
+625,Debra Jennings,Inventory Clerk,16669827.16,1962
+626,Taylor Le,Floor Manager,16894884.46,1985
+627,Katie Gray,Inventory Clerk,16709230.79,1938
+628,Rebecca Wang,Floor Manager,17067358.81,1966
+629,Kim Thomas,Inventory Clerk,17081299.0,2018
+630,Cassidy Watkins,Store Manager,17252006.17,2006
+631,Jesse Blanchard,Floor Manager,17274165.84,2004
+632,Greg Juarez,Cashier,17889288.52,2069
+633,Megan Hill,Floor Manager,17708511.91,2046
+634,Madison Huerta,Store Manager,17027380.3,2004
+635,Sara Olsen,Store Manager,17349024.11,2039
+636,Austin Brown,Inventory Clerk,17183212.21,1999
+637,John Paul,Store Manager,17840996.52,2034
+638,Hannah Anderson,Cashier,17228431.1,1970
+639,Edwin Lewis,Store Manager,17886213.38,2082
+640,Eric Campbell,Store Manager,17281372.63,2019
+641,Meghan Alvarado,Inventory Clerk,17275037.93,1981
+642,Mr. Isaac Calhoun,Inventory Clerk,17046577.57,1992
+643,Nathan Howell,Store Manager,16483393.53,1951
+644,Brittney Barrera,Cashier,17202639.63,1942
+645,Stephanie Proctor,Store Manager,17952616.45,2048
+646,Zachary Rodriguez,Inventory Clerk,18155149.41,2118
+647,Jesse Bender,Floor Manager,16518255.54,1946
+648,Christina Beltran,Floor Manager,16469811.58,1943
+649,Jennifer Harmon,Store Manager,17487815.81,2021
+650,James Armstrong,Store Manager,16930814.46,1947
+651,Adam Newman,Store Manager,17229579.83,2030
+652,Justin Smith,Inventory Clerk,17472869.88,2009
+653,David Humphrey,Store Manager,16922649.47,2030
+654,Megan Dunn,Inventory Clerk,16296558.98,1924
+655,Jerry Rodriguez,Store Manager,16983969.59,1998
+656,Bailey Pena,Inventory Clerk,16858933.87,1944
+657,Joel Cannon,Inventory Clerk,17145794.77,1978
+658,Jerry Donaldson,Store Manager,17214314.12,1985
+659,Kelli Moore,Inventory Clerk,16678346.05,2015
+660,Madison Robertson,Inventory Clerk,17247020.51,1979
+661,Colleen Montes,Cashier,17383247.87,1996
+662,Gregory Martinez,Inventory Clerk,16659457.64,1977
+663,Juan Clark,Cashier,17656721.54,2016
+664,Dustin Schneider,Inventory Clerk,17386586.08,2004
+665,Warren Lee,Floor Manager,17154317.0,2016
+666,Janet Meyer,Inventory Clerk,16795717.47,1936
+667,Angela Barnes,Inventory Clerk,17415499.99,2013
+668,Margaret Smith,Cashier,17125943.66,2000
+669,Allen Brown,Cashier,17455326.79,2038
+670,Joseph Hobbs,Floor Manager,17497186.91,1993
+671,Jeremy Wells,Store Manager,18006911.76,2086
+672,Charles Diaz,Inventory Clerk,17341110.78,2028
+673,Kevin Fischer,Inventory Clerk,17530820.31,2002
+674,Rhonda Allen,Floor Manager,17603287.06,2000
+675,Marie Reyes,Inventory Clerk,16668376.61,1924
+676,Mr. Shaun Lopez,Cashier,17805443.36,2063
+677,Barry Taylor,Store Manager,17656855.52,2018
+678,Ashley Richardson,Cashier,16843291.97,1961
+679,Alexander Reynolds,Inventory Clerk,17999824.9,2096
+680,Michael Lin,Inventory Clerk,17587417.69,2058
+681,Alexander Russell II,Floor Manager,16954787.31,1960
+682,Melissa White,Store Manager,16643948.54,2014
+683,William Cole,Cashier,17010554.73,1977
+684,Samantha Gomez,Floor Manager,17599086.68,2035
+685,Jason Oconnell,Inventory Clerk,16622865.29,1947
+686,Corey Ferrell,Cashier,16680392.97,1979
+687,Arthur Duarte,Store Manager,16683431.71,1989
+688,Zachary Oneal,Floor Manager,17294868.12,2012
+689,Carlos Brown,Cashier,17090936.58,1991
+690,Katie Gomez,Floor Manager,16703784.9,1957
+691,Robert Jackson MD,Inventory Clerk,17408809.18,2012
+692,Michelle Jones,Store Manager,16631148.34,1947
+693,Dr. Mathew Fisher,Inventory Clerk,17434871.49,2033
+694,Samantha Edwards,Store Manager,17798413.58,2053
+695,Brian Jennings DVM,Floor Manager,17257331.39,2042
+696,Dr. Todd Nichols,Cashier,17682454.83,2022
+697,Vanessa Burns,Floor Manager,16948024.5,1960
+698,Mark Allen,Store Manager,17641637.28,2074
+699,Melody Moore,Inventory Clerk,17153454.51,2005
+700,Nicholas Sherman,Floor Manager,18041337.6,2047
+482,Timothy Lambert,Store Manager,16959388.54,1972
+483,Joanna Richard,Floor Manager,18143458.67,2084
+484,Kenneth Hernandez,Cashier,17141428.75,2031
+485,Brandon Jackson,Floor Manager,17098545.22,1985
+486,Sandra Ford,Floor Manager,17765001.1,2056
+487,Felicia Mosley,Inventory Clerk,17479535.73,1994
+488,Michele Mitchell,Store Manager,17027405.25,2010
+489,Ronald Hill,Inventory Clerk,16981946.7,1963
+490,Steven Campbell,Inventory Clerk,16952419.46,1980
+491,Brian Swanson,Store Manager,16798449.24,1973
+492,Deanna Obrien,Inventory Clerk,17394487.28,1983
+493,Heidi Smith,Inventory Clerk,17593716.11,2039
+494,Daniel Kelly,Cashier,16962282.02,1981
+495,Heather Gonzalez,Cashier,18147951.47,2079
+496,Jessica Rodriguez,Inventory Clerk,17611727.65,2048
+497,Teresa Griffin,Cashier,17885900.85,2054
+498,David Murphy,Inventory Clerk,17324183.6,2023
+499,Paul Escobar,Store Manager,17282919.71,2039
+500,Jordan Parks,Inventory Clerk,17437058.79,1985
+501,Jessica Page,Store Manager,18180826.32,2036
+502,Robert Ortiz,Cashier,17053416.01,1989
+503,Jaime Jones,Inventory Clerk,16518272.57,1957
+504,Emily Mendoza,Cashier,17147197.52,1994
+505,Louis Smith,Cashier,17082899.49,1965
+506,Danny Byrd,Store Manager,17268679.31,2017
+507,Casey Nichols,Cashier,17097915.55,2016
+508,Daniel Hudson,Cashier,17774940.9,2028
+509,Mark Myers,Floor Manager,17049770.99,2004
+510,Justin Nelson,Floor Manager,17460150.17,2037
+511,Paul Jones,Cashier,16649280.55,1991
+512,Kimberly Sanchez,Store Manager,17122577.68,2027
+513,Chelsea Nguyen,Inventory Clerk,16893573.28,1978
+514,Danielle Moore,Cashier,17160906.93,1988
+515,Gabrielle Matthews,Inventory Clerk,17136843.09,1997
+378,Nicole White MD,Floor Manager,17409395.77,2044
+379,Ashley Nguyen,Store Manager,16929412.64,1971
+380,Cheyenne Wilson,Floor Manager,17353680.15,2022
+381,Peter Rivera,Store Manager,17595256.33,2040
+382,David Tran,Inventory Clerk,16445939.62,1910
+383,Frederick Smith,Inventory Clerk,17351118.58,2033
+384,Madison Donaldson,Store Manager,17030394.26,2003
+385,Morgan Adams,Cashier,17004230.26,1989
+386,Aaron Walker,Store Manager,17470505.8,2060
+387,Connie Daniel,Inventory Clerk,17554514.2,2007
+388,Richard Webster,Cashier,16122792.15,1926
+389,Andrew Mckee,Floor Manager,16707764.0,1933
+390,George Lyons,Inventory Clerk,16523168.02,1925
+391,Mr. Timothy Martin,Cashier,17085419.52,2024
+392,Cameron Donaldson,Cashier,17106206.93,1990
+393,Stacey Hall,Store Manager,16485992.36,1929
+394,Juan Roberts,Store Manager,16941946.31,1982
+395,Thomas Anderson,Inventory Clerk,17129994.6,2014
+396,Jesse Henry,Store Manager,16847687.4,1982
+397,Andrew Long,Cashier,17295973.36,1991
+398,Mr. Michael Harrington,Cashier,16759835.68,1970
+399,Crystal Lawson,Floor Manager,16716240.56,1946
+400,Debra Tate,Cashier,16981882.86,2017
+401,Bryan Thompson,Store Manager,17698159.24,2072
+402,Charles Carlson,Floor Manager,17053295.02,1998
+403,Brandon Wallace,Floor Manager,17078992.21,1962
+404,Michelle Miller,Floor Manager,16754880.52,1920
+405,Melissa Stokes,Cashier,17229027.81,1990
+406,Lisa Tate,Inventory Clerk,17513068.24,2060
+407,Stephen Mann,Store Manager,17256871.05,2024
+408,Samantha Horn,Floor Manager,16685226.82,1969
+409,Melissa Johnson,Floor Manager,16912739.98,1935
+410,Tammy Stanley,Cashier,16772483.27,1991
+551,Andrea Murray,Store Manager,16778923.07,1945
+552,Julie Ingram,Cashier,17817520.06,2015
+553,Nicholas Edwards,Inventory Clerk,16418316.92,1963
+554,Linda Lindsey,Floor Manager,17616923.75,2048
+555,Audrey Sandoval,Cashier,16518326.45,1932
+556,Travis Vasquez,Inventory Clerk,17469537.9,2025
+557,Lori Callahan,Inventory Clerk,17105900.37,1977
+558,Michael Hartman,Floor Manager,17877272.75,2071
+559,Andrew Martin,Cashier,17306944.45,2006
+560,Cory Robinson,Floor Manager,17078252.17,1945
+561,Curtis Montgomery,Cashier,17770757.35,2024
+562,Randy Evans,Store Manager,16824006.33,1971
+563,Robert Palmer,Cashier,17166980.22,2032
+564,Katherine Reese,Store Manager,17127974.88,1973
+565,Brianna Lawrence,Inventory Clerk,16858645.85,1960
+566,Rose Powell,Store Manager,17052802.92,1982
+567,Robin Shields,Floor Manager,17020564.85,2022
+568,Katherine James,Inventory Clerk,17594257.26,2028
+569,Sean Flores,Floor Manager,17732662.71,2026
+570,Justin Ray,Store Manager,17514035.37,2024
+571,Kimberly Norman,Cashier,16629254.4,1944
+572,Donna Vargas,Floor Manager,17241692.78,2004
+573,Jacob Norton,Inventory Clerk,17676793.18,2065
+574,Matthew Petty,Cashier,17716602.08,2027
+575,Grace Hernandez,Store Manager,17762289.9,2099
+576,Patricia Zimmerman,Floor Manager,17335899.36,2003
+577,Larry Nelson,Store Manager,17830414.06,2111
+578,Emily Miller,Floor Manager,17288809.64,1966
+579,Jeffrey Chang,Store Manager,17114526.85,1989
+580,Susan Marsh,Store Manager,16524906.86,1924
+581,Ashley Roberts,Inventory Clerk,17460636.83,2024
+582,Eric Duarte,Store Manager,16970047.23,1994
+583,Brian Keller,Cashier,17271695.84,2043
+584,Isabella Jones,Inventory Clerk,17146709.66,1991
+585,Michael Howard,Inventory Clerk,16177171.5,1913
+586,Sharon Page,Floor Manager,17807503.94,2078
+587,Bianca Shelton,Cashier,17354823.02,1988
+588,Robert Watts,Floor Manager,17658476.92,2008
+589,Brian Harris,Inventory Clerk,17219402.57,1992
+590,Justin Mooney,Floor Manager,17883248.38,2067
+591,Brenda Newton,Store Manager,17200019.35,2020
+592,Debra Rodriguez,Cashier,17219989.05,2007
+593,Garrett Watson,Store Manager,17669455.76,2040
+594,Thomas Lewis,Floor Manager,17781569.74,2074
+595,Janice Gonzalez,Floor Manager,17279292.73,2020
+596,Anne Parker,Floor Manager,16672459.73,2018
+597,Stacy Wheeler,Floor Manager,18368483.7,2092
+598,Dana Miller,Inventory Clerk,17858779.36,2059
+599,Adam Schmidt,Inventory Clerk,17423895.01,2014
+600,Donald Manning,Store Manager,17177588.12,1974
+601,Anthony Ball,Cashier,16649189.19,1948
+602,James Sanchez,Inventory Clerk,18052968.85,2050
+603,Benjamin Norman,Store Manager,16763097.76,1979
+604,Jamie Lopez,Store Manager,17672790.61,2092
+605,Pamela Morrison,Inventory Clerk,17593809.66,2005
+606,Shannon Simon,Inventory Clerk,17857469.77,2070
+607,Danielle English,Inventory Clerk,17172383.67,1970
+608,Lindsay Horne,Inventory Clerk,17057378.94,1999
+609,Laura Davila,Floor Manager,17492393.39,2033
+610,Bradley Bauer,Cashier,17744192.4,2059
+611,Alex Hughes,Inventory Clerk,17473160.91,2010
+612,Ashley Berry DDS,Floor Manager,16976341.36,1971
+613,Mr. Jorge Knight,Cashier,17571675.23,2015
+614,Tracy Anderson,Floor Manager,17336678.15,2020
+615,Jill Henderson,Cashier,17079789.65,1949
+616,Kenneth Gonzales,Inventory Clerk,17545574.52,2028
+617,Christie Crawford,Cashier,15829521.2,1912
+618,Ryan Lee,Cashier,18366588.23,2131

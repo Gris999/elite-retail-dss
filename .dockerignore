@@ -1,0 +1,7 @@
+.env
+.venv
+_archivo_version_anterior
+informe
+capturas
+datos/kaggle
+**/__pycache__

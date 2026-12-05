@@ -1,0 +1,805 @@
+\documentclass[11pt,a4paper,oneside]{report}
+\usepackage{fontspec}\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage[spanish,es-noshorthands]{babel}\usepackage[margin=2.5cm]{geometry}
+\usepackage[table]{xcolor}\usepackage{graphicx,booktabs,tabularx,float,caption,enumitem,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{acento}{HTML}{B45309}\definecolor{tinta}{HTML}{1C1917}
+\usepackage{titlesec}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{tinta}}{\color{acento}\large\MakeUppercase{\chaptertitlename}\ \thechapter}{4pt}{\LARGE}
+\titleformat{\section}{\sffamily\bfseries\large\color{tinta}}{\color{acento}\thesection}{8pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{tinta}}{\color{acento}\thesubsection}{8pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\captionsetup{font=small,labelfont={bf,color=acento}}
+\setlist{itemsep=2pt,topsep=4pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily Elite Retail UK · Sistema de soporte a decisiones}\fancyhead[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\graphicspath{{img/}}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\begin{document}
+\begin{titlepage}\sffamily
+{\small UNIVERSIDAD AUTÓNOMA GABRIEL RENÉ MORENO · FICCT}\\[2pt]
+{\small Sistemas para el Soporte a la Toma de Decisiones}
+\vspace{5cm}
+
+{\color{acento}\rule{2cm}{3pt}}\\[10pt]
+{\Huge\bfseries Elite Retail UK}\\[8pt]
+{\Large Sistema de soporte a decisiones con inteligencia de negocios}\\[4pt]
+{\large Proyecto Integrador · enfoque de sistemas}
+\vfill
+\begin{tabular}{@{}ll}
+Docente: & Ing. Jesús Bautista\\
+Integrantes: & \rule{6cm}{0.4pt}\\
+ & \rule{6cm}{0.4pt}\\
+ & \rule{6cm}{0.4pt}\\
+Fecha: & diciembre de 2026
+\end{tabular}
+
+\vspace{1cm}{\small\color{acento} BORRADOR — revisar y redactar con sus propias palabras antes de entregar.}
+\end{titlepage}
+\tableofcontents\listoffigures\listoftables
+
+\chapter*{Resumen ejecutivo}\addcontentsline{toc}{chapter}{Resumen ejecutivo}
+Elite Retail UK es una cadena de 20 tiendas del Reino Unido con 1.000.000 de ventas en 2025 (£ 8.621.562.381), 100.000 clientes y 2.000 productos. El docente entregó el diseño de un Data Warehouse en SQL Server y el dataset oficial del sistema de ventas (TPS).
+
+Problema: el Data Warehouse estaba diseñado pero vacío, sin carga ni control de calidad, y el TPS acepta datos inconsistentes: el 96.2 \% de las ventas tiene al menos un problema (el 95.0 \% registrada por personal de otra tienda, 212 productos inactivos vendidos, 23.967 clientes con email repetido). La empresa no puede medir el resultado de sus decisiones.
+
+Solución: un ETL nocturno automático que integra 1 millón de ventas en unos 33 segundos y marca cada problema con su motivo; el Data Warehouse del docente ampliado (fecha diaria, inventario, devoluciones, metas, bitácora); y una aplicación web por rol (vendedor, encargado, compras, gerente y administrador).
+
+Resultados: el tamaño de la tienda no explica las ventas (p = 0.573); el precio no explica las unidades (p = 0.999); el programa de fidelidad no diferencia el gasto. La matriz de decisión recomienda «Validar en caja empleado + tienda + producto activo», porque corrige la causa raíz y permite medir todas las demás decisiones.
+
+\chapter{Presentación del caso}
+\section{La empresa Elite Retail UK}
+Cadena minorista del Reino Unido con 20 tiendas (físicas, outlets y almacenes online), 2.000 productos en 10 categorías, 100 proveedores, 500 empleados y 100.000 clientes con niveles de fidelidad (Bronze, Silver, Gold y Platinum). Sus ventas se registran en un sistema transaccional (TPS).
+
+\section{Material entregado por el docente}
+\begin{itemize}
+\item Plantilla del Proyecto Integrador con 6 fases y el aporte de cada materia.
+\item Script DW\_Elite\_Retail\_Destino.sql: modelo estrella en SQL Server (1 hecho y 7 dimensiones), vacío.
+\item Dataset oficial del caso: Elite Retail Transaction Dataset – UK (Kaggle, CC BY 4.0), 1.000.000 de ventas del 01/01/2025 al 30/12/2025.
+\end{itemize}
+\section{Enfoque de sistemas}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\textbf{Elemento} & \textbf{En Elite Retail} \\
+\midrule
+Entradas & ventas, clientes, productos, compras, conteos de inventario \\
+Procesos & venta, reposición, integración de datos (ETL), análisis \\
+Salidas & tableros e indicadores por rol, recomendaciones \\
+Retroalimentación & lo registrado en tienda vuelve al DW y se mide el efecto de cada decisión \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\chapter{Metodología del proyecto}
+Este es un proyecto de inteligencia de negocios, no de desarrollo de software a gran escala. Por eso se usan las metodologías propias de BI y, de la ingeniería de software, solo lo que aporta valor (UML para la aplicación y Scrum para organizar al equipo). La combinación de CRISP-DM con Kimball está documentada en la literatura (Oliveira, 2021).
+
+\section{Kimball: construcción del Data Warehouse}
+Ciclo de vida de Kimball (Kimball y Ross, 2013): requisitos del negocio → modelo dimensional (estrella) → diseño y desarrollo del ETL → aplicación de BI → despliegue y mantenimiento. Se eligió frente a Inmon y Data Vault porque es incremental, orientado a procesos de negocio (ventas) y entrega resultados rápido.
+
+\section{CRISP-DM: análisis de datos}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\textbf{Fase CRISP-DM} & \textbf{Dónde se aplica} \\
+\midrule
+Comprensión del negocio & Fase 1 (problema, objetivos, KPIs) \\
+Comprensión de los datos & Fase 1 y 2 (diagnóstico de calidad) \\
+Preparación de los datos & Fase 2 (ETL, limpieza, modelo estrella) \\
+Modelado & Fase 3 y 5 (regresiones, RFM, programación lineal) \\
+Evaluación & Fase 4 (matriz de decisión, impacto financiero) \\
+Despliegue & Fase 6 (aplicación por rol) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\section{Scrum: gestión del proyecto}
+Se usa Scrum liviano: tres sprints de dos semanas, un product backlog priorizado y reunión breve en cada sesión. Product Owner = docente; Scrum Master y equipo = integrantes del grupo.
+
+\subsection{Historias de usuario}
+\begin{table}[H]\centering\small
+\caption{Historias de usuario}
+\begin{tabularx}{\linewidth}{llXX}
+\toprule
+\textbf{ID} & \textbf{Como...} & \textbf{quiero...} & \textbf{para...} \\
+\midrule
+HU01 & Gerente & ver KPIs, calidad y finanzas en una pantalla & decidir con datos confiables \\
+HU02 & Gerente & comparar alternativas con una matriz & elegir la mejor inversión \\
+HU03 & Vendedor & ver mi avance vs meta y clientes a llamar & recuperar ventas \\
+HU04 & Encargado & registrar conteos y devoluciones & que el inventario sea real \\
+HU05 & Compras & ver proveedores, inactivos y precio vs demanda & comprar mejor \\
+HU06 & Administrador & ver la bitácora y lanzar la carga & asegurar continuidad \\
+HU07 & Sistema (ETL) & rechazar o marcar filas con problemas & no perder ni ensuciar datos \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\subsection{Product backlog}
+\begin{table}[H]\centering\small
+\caption{Product backlog priorizado}
+\begin{tabularx}{\linewidth}{lXccc}
+\toprule
+\textbf{ID} & \textbf{Elemento} & \textbf{Prioridad} & \textbf{Sprint} & \textbf{Puntos} \\
+\midrule
+PB01 & Diagnóstico del DW y de los datos & Alta & 1 & 5 \\
+PB02 & Problema, Ishikawa, objetivos, KPIs & Alta & 1 & 3 \\
+PB03 & Carga del TPS y ETL con rechazos & Alta & 2 & 8 \\
+PB04 & Mejoras al DW (inventario, devoluciones, metas) & Alta & 2 & 5 \\
+PB05 & Regresiones, RFM, CLV & Media & 3 & 5 \\
+PB06 & Matriz de decisión y programación lineal & Media & 3 & 3 \\
+PB07 & Aplicación web por rol & Alta & 3 & 8 \\
+PB08 & Informe, diagramas UML y defensa & Media & 3 & 5 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\subsection{Estimación PERT}
+Tiempo esperado te = (o + 4m + p) / 6, en días de trabajo (o = optimista, m = más probable, p = pesimista).
+
+\begin{table}[H]\centering\small
+\caption{Estimación PERT}
+\begin{tabularx}{\linewidth}{Xcccc}
+\toprule
+\textbf{Actividad} & \textbf{o} & \textbf{m} & \textbf{p} & \textbf{te} \\
+\midrule
+Diagnóstico de datos y DW & 2 & 3 & 5 & 3.2 \\
+Problema, Ishikawa, objetivos y KPIs & 1 & 2 & 3 & 2.0 \\
+Carga del TPS y ETL & 3 & 5 & 8 & 5.2 \\
+Data Warehouse y vistas & 2 & 3 & 5 & 3.2 \\
+Modelos estadísticos y financieros & 3 & 4 & 6 & 4.2 \\
+Optimización y matriz de decisión & 1 & 2 & 4 & 2.2 \\
+Aplicación por rol & 4 & 6 & 9 & 6.2 \\
+Informe, diagramas y defensa & 2 & 3 & 5 & 3.2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Duración total estimada: 29.2 días de trabajo, que caben en los tres sprints.
+
+\subsection{Cronograma (Gantt)}
+\begin{center}\small\setlength{\tabcolsep}{2pt}\begin{tabular}{l*{6}{p{1.2cm}}}
+\textbf{Actividad} & S1 & S2 & S3 & S4 & S5 & S6\\\hline
+Diagnóstico y problema & \cellcolor{acento!60} & \cellcolor{acento!60} &  &  &  & \\
+TPS y ETL &  &  & \cellcolor{acento!60} & \cellcolor{acento!60} &  & \\
+Data Warehouse &  &  & \cellcolor{acento!60} & \cellcolor{acento!60} &  & \\
+Modelos y finanzas &  &  &  &  & \cellcolor{acento!60} & \\
+Optimización &  &  &  &  & \cellcolor{acento!60} & \cellcolor{acento!60}\\
+Aplicación &  &  &  & \cellcolor{acento!60} & \cellcolor{acento!60} & \cellcolor{acento!60}\\
+Informe y defensa &  &  &  &  &  & \cellcolor{acento!60}\\
+\end{tabular}\end{center}
+
+S1–S2 = Sprint 1, S3–S4 = Sprint 2, S5–S6 = Sprint 3 (semanas).
+
+\subsection{Recursos}
+\begin{table}[H]\centering\small
+\caption{Recursos del proyecto}
+\begin{tabularx}{\linewidth}{llX}
+\toprule
+\textbf{Recurso} & \textbf{Tipo} & \textbf{Uso} \\
+\midrule
+Integrantes del grupo & humano & análisis, ETL, aplicación, informe \\
+Docente (Product Owner) & humano & revisión y validación \\
+SQL Server 2022 en Docker & software (gratuito) & TPS y Data Warehouse \\
+Python, Flask, pandas, statsmodels & software libre & ETL, análisis, aplicación \\
+Enterprise Architect & software & diagramas UML 2.5 \\
+LaTeX (tectonic) & software libre & informe \\
+Computadora personal & hardware & desarrollo y pruebas \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\subsection{Riesgos del proyecto}
+\begin{table}[H]\centering\small
+\caption{Riesgos del proyecto y respuesta}
+\begin{tabularx}{\linewidth}{lccX}
+\toprule
+\textbf{Riesgo} & \textbf{Prob.} & \textbf{Impacto} & \textbf{Respuesta} \\
+\midrule
+Datos del docente con errores o sintéticos & Alta & Alto & diagnóstico de calidad y reglas de rechazo/advertencia en el ETL \\
+Cambio de dataset o de requisitos & Media & Alto & ETL parametrizado; scripts que regeneran todo \\
+Falta de tiempo al cierre & Media & Medio & backlog priorizado; lo esencial primero \\
+Falla del equipo o pérdida de archivos & Baja & Alto & copias en la nube y respaldo de la base \\
+Integrante no disponible & Media & Medio & tareas documentadas y compartidas \\
+Herramienta sin licencia (EA en prueba) & Media & Bajo & modelo .qea exportable desde una licencia institucional \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section{UML para la aplicación}
+De PUDS se toman la lista de actores y casos de uso priorizados y la especificación de un caso de uso. Los diagramas se modelaron en Enterprise Architect siguiendo UML 2.5 (capítulo 8): casos de uso, secuencia, actividad, componentes, despliegue, clases y paquetes.
+
+\section{Normas de calidad}
+\begin{itemize}
+\item IEEE 830-1998: especificación de requisitos de software (Anexo A).
+\item ISO 22301:2019: continuidad del negocio (Anexo B).
+\end{itemize}
+\chapter{Fase 1 · Identificación del problema empresarial}
+\section{Diagnóstico del diseño del Data Warehouse}
+\begin{table}[H]\centering\small
+\caption{Hallazgos en el diseño entregado}
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+\textbf{\#} & \textbf{Evidencia en el script} & \textbf{Problema que revela} \\
+\midrule
+H1 & Tablas creadas vacías, sin proceso de carga & Los datos del TPS no llegan al análisis \\
+H2 & «Verificar claves naturales contra el TPS» & Origen no verificado: aparecen inconsistencias graves \\
+H3 & Dimensiones tipo 1 (sin historia) & Se pierde la historia de clientes y productos \\
+H4 & Tiempo solo a nivel mes & No hay análisis diario ni semanal \\
+H5 & No hay hecho de inventario & No se detectan faltantes \\
+H6 & CHECK quantity > 0; el TPS no tiene devoluciones & Las devoluciones no se registran \\
+H7 & Sin promociones, canal ni metas & No se mide el cumplimiento ni las campañas \\
+H8 & Email, teléfono y nacimiento en el DW & Datos personales expuestos (UK GDPR) \\
+H9 & Sin bitácora ni respaldo; CREATE INDEX no re-ejecutable & Una falla no se detecta ni se recupera \\
+H10 & Existe otro DW (dw\_elite\_retail\_uk) & Sin requisitos documentados \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section{Diagnóstico de los datos de ventas}
+Al verificar el TPS, el 96.2 \% de las ventas presenta al menos una inconsistencia:
+
+\begin{table}[H]\centering\small
+\caption{Problemas de calidad detectados por el ETL}
+\begin{tabularx}{\linewidth}{lXrr}
+\toprule
+\textbf{Tabla} & \textbf{Problema} & \textbf{Filas} & \textbf{\%} \\
+\midrule
+sales\_raw\_oltp & Empleado de otra tienda registró la venta & 949.755 & 95.0 \% \\
+sales\_raw\_oltp & Venta anterior al registro del cliente & 143.804 & 14.4 \% \\
+sales\_raw\_oltp & Venta de producto inactivo & 106.026 & 10.6 \% \\
+customers\_master & Email repetido en otro cliente & 23.967 & 24.0 \% \\
+store\_locations & Gerente (manager\_id) no existe en staff\_records & 20 & 100.0 \% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{itemize}
+\item Inventory Clerks (personal de depósito) registran ventas: falta separación de funciones.
+\item El TPS no guarda el precio cobrado (solo el de lista): no se miden descuentos ni promociones.
+\item 100 proveedores en 86 países, ninguno con más del 2 \%: no hay estrategia de compras.
+\item Las cifras son demasiado uniformes (tiendas, meses, medios de pago varían menos del 3 \%): o no hay gestión diferenciada, o los datos no reflejan la realidad.
+\end{itemize}
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\linewidth]{05_calidad.png}
+\caption{Porcentaje de ventas con problemas de calidad}
+\end{figure}
+\section{Diagrama de Ishikawa}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{diag_ishikawa.png}
+\caption{Diagrama causa-efecto del problema central}
+\end{figure}
+\section{Problema central}
+\begin{center}\fcolorbox{acento}{white}{\parbox{0.9\linewidth}{\vspace{4pt}
+Elite Retail UK no tiene gobierno de datos: el sistema de ventas acepta datos sin controles y no existe un proceso que los integre, valide y entregue a quien decide. Por eso la empresa no puede medir el resultado de sus decisiones (tiendas, precios, fidelidad, proveedores) y gestiona a ciegas.
+
+\vspace{2pt}}}\end{center}
+\section{Objetivos}
+Objetivo general: desarrollar un sistema de soporte a decisiones que integre automáticamente los datos de ventas en un Data Warehouse con control de calidad y entregue a cada nivel (operativo, táctico y estratégico) los indicadores, análisis y modelos que necesita para decidir.
+
+\begin{enumerate}
+\item Diagnosticar con enfoque de sistemas las brechas del diseño y de los datos.
+\item Automatizar la carga TPS → DW con control de calidad y bitácora.
+\item Analizar estadísticamente qué explica las ventas.
+\item Evaluar alternativas financieras, de marketing y de optimización.
+\item Entregar tableros por rol y registrar en tienda los datos que faltaban.
+\end{enumerate}
+\section{Requerimientos de información}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\textbf{Usuario} & \textbf{Pregunta que necesita responder} \\
+\midrule
+Vendedor & ¿Voy a cumplir mi meta? ¿A qué clientes contacto? \\
+Encargado & ¿Cómo va mi tienda? ¿Qué producto falta? \\
+Compras & ¿Qué proveedores y productos convienen? \\
+Gerente & ¿Qué decisiones mejoran el resultado y cuánto valen? \\
+Administrador & ¿La carga funcionó? ¿Los datos son confiables? \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\section{Indicadores clave (KPIs)}
+\begin{table}[H]\centering\small
+\caption{Indicadores clave}
+\begin{tabularx}{\linewidth}{lXr}
+\toprule
+\textbf{KPI} & \textbf{Fórmula} & \textbf{Valor 2025} \\
+\midrule
+Ventas & Σ cantidad × precio & £ 8.621.562.381 \\
+Crecimiento & 2.º semestre / 1.er semestre − 1 & 1.0 \% \\
+Ticket promedio & ventas / transacciones & £ 8.622 \\
+Margen bruto & (precio − costo) / precio & 74.8 \% \\
+Ventas por m² & ventas tienda / m² & £ 28.925 – 209.594 \\
+Calidad del dato & ventas con advertencia / ventas & 96.2 \% \\
+Exactitud de inventario & conteos sin diferencia / conteos & se mide desde la app \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section{Requisitos del sistema}
+Resumen: carga nocturna incremental, control de calidad con motivo, bitácora, acceso por rol, registro de inventario y devoluciones, tableros y modelos. Especificación completa en el Anexo A (IEEE 830).
+
+\chapter{Fase 2 · Construcción y organización de los datos}
+\section{Fuentes de datos}
+\begin{table}[H]\centering\small
+\caption{Fuentes y destino}
+\begin{tabularx}{\linewidth}{Xrl}
+\toprule
+\textbf{Tabla del TPS} & \textbf{Filas} & \textbf{Destino en el DW} \\
+\midrule
+sales\_raw\_oltp & 1.000.000 & fact\_ventas \\
+customers\_master & 100.000 & dim\_cliente \\
+products\_catalog + product\_categories & 2.000 / 10 & dim\_producto \\
+supplier\_directory & 100 & dim\_proveedor \\
+store\_locations & 20 & dim\_tienda \\
+staff\_records & 500 & dim\_empleado \\
+inventario\_conteos, devoluciones\_registradas (nuevas) & desde la app & fact\_inventario, fact\_devoluciones \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Único supuesto: las metas de venta (la fuente no las trae) = promedio mensual de cada tienda + 5 \%.
+
+\section{Integración y limpieza}
+ETL automatizado en Python (equivalente a un paquete SSIS con SQL Agent): extrae solo lo nuevo (incremental por txn\_id), valida cada fila, rechaza las inválidas (cantidad ≤ 0, referencias inexistentes) y marca con ADVERTENCIA las inconsistentes, sin perder ventas reales. Resultado: 1.000.000 de ventas cargadas, 0 rechazadas, 1.223.572 advertencias, en unos 33 segundos; la segunda ejecución carga 0 filas.
+
+\section{Modelo de datos}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{diag_estrella.png}
+\caption{Modelo estrella del docente y hechos agregados}
+\end{figure}
+Se conserva íntegro el modelo del docente y se agregan (02\_mejoras\_propuestas.sql) fecha diaria, fact\_inventario, fact\_devoluciones, fact\_metas, etl\_bitacora, etl\_rechazos y vistas sin datos personales.
+
+\section{Construcción del Data Warehouse}
+Capas de datos (nomenclatura de la industria): Bronce = tablas del TPS tal cual; Plata = datos validados por el ETL con advertencias y bitácora; Oro = modelo estrella listo para el análisis y la app.
+
+\chapter{Fase 3 · Análisis estadístico y modelización}
+\section{Análisis exploratorio}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{01_ventas_mensuales.png}
+\caption{Ventas mensuales 2025}
+\end{figure}
+Las ventas son muy estables: variación mensual de 3.0 \% y crecimiento de 1.0 \% entre semestres. La mejor y la peor tienda difieren 2.4 \%, aunque el tamaño varía ×7.2. Se necesita el 70.5 \% de los productos para llegar al 80 \% de las ventas.
+
+\section{Definición de variables}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{Xll}
+\toprule
+\textbf{Variable} & \textbf{Tipo} & \textbf{Fuente} \\
+\midrule
+Ventas (£), unidades & dependiente & fact\_ventas \\
+Tamaño de tienda (m²) & independiente & dim\_tienda \\
+Mes, día de la semana & independiente categórica & dim\_tiempo \\
+Precio, costo & independiente / parámetro & dim\_producto \\
+Presupuesto por categoría & decisión & modelo de optimización \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\section{Regresión 1: tamaño de tienda y ventas}
+Modelo: ventas = β0 + β1·m² + mes (n = 240 tienda-mes). R² = 0.732 (ajustado 0.711), pero β1 = £ -6.120 no es significativo (p = 0.573). El tamaño de la tienda no explica sus ventas; solo influye el mes. Ejemplo: Elite Retail - New Jenniferfort vende £ 28.925 por m², frente a £ 209.594 de Elite Retail - East Elizabethmouth.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.75\linewidth]{04_tamano_vs_ventas.png}
+\caption{Tamaño de la tienda vs ventas}
+\end{figure}
+\section{Regresión 2: precio y unidades}
+Modelo log-log por producto (n = 2000): elasticidad = -0.0, p = 0.999, R² = 0.005. El precio NO explica cuánto se vende de cada producto (p ≥ 0,05). Los precios se fijan sin relación con la demanda.
+
+\section{Regresión 3: ventas diarias}
+Modelo: ventas del día = tendencia + día de la semana (n = 364). R² = 0.072, p = 0.0672: no hay patrón semanal (variación diaria 2.2 \%).
+
+\section{Interpretación de resultados}
+Que casi nada sea significativo es en sí un hallazgo: tiendas, precios, fidelidad y medios de pago rinden igual. O no existe gestión diferenciada, o los datos no reflejan la realidad; en ambos casos las decisiones actuales no se pueden evaluar.
+
+\section{Análisis de escenarios}
+Si los 3 proveedores principales (Sanchez, Wheeler and Harvey, James Group, Suarez LLC) suben su costo un 10 \%, el margen cae £ 9.666.388 (a 74.7 \%). El impacto es bajo porque las compras están dispersas.
+
+\chapter{Fase 4 · Análisis financiero y de marketing}
+\section{Indicadores financieros}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{lrX}
+\toprule
+\textbf{Indicador} & \textbf{Valor} & \textbf{Lectura} \\
+\midrule
+Margen bruto & 74.8 \% & de 15.9 \% a 99.5 \% por producto \\
+Ventas por m² & £ 46.814 & muy desigual entre tiendas \\
+Ventas por empleado & £ 17.243.125 & no atribuible (95 \% en otra tienda) \\
+Productos inactivos vendidos & 212 & 10.8 \% de las ventas \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\section{Evaluación de alternativas de decisión}
+Método: matriz multicriterio. Puntaje = 50 \% ROI (normalizado 1-5) + 25 \% riesgo bajo + 25 \% facilidad. Montos estimados con supuestos declarados, a validar en un piloto.
+
+\begin{table}[H]\centering\small
+\caption{Matriz de decisión}
+\begin{tabularx}{\linewidth}{Xrrrr}
+\toprule
+\textbf{Alternativa} & \textbf{Inversión £} & \textbf{Beneficio £/año} & \textbf{ROI} & \textbf{Puntaje} \\
+\midrule
+Validar en caja empleado + tienda + producto activo & 60.000 & 32.236.934 & 53.628 \% & 3.82 \\
+Consolidar proveedores (100 → 40) & 80.000 & 65.225.270 & 81.432 \% & 3.5 \\
+Reactivar clientes «en riesgo» & 1.034.000 & 162.635.531 & 15.629 \% & 3.13 \\
+Rediseñar programa de fidelidad & 43.101.265 & 64.464.075 & 50 \% & 2.0 \\
+Cerrar / reducir la tienda con menor venta por m² & 250.000 & 1.200.000 & 380 \% & 1.26 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{itemize}
+\item Validar en caja empleado + tienda + producto activo: desarrollo en el TPS £ 60k; permite metas y comisiones reales → +0,5 \% de ventas.
+\item Consolidar proveedores (100 → 40): negociación y transición £ 80k; ahorro 3 \% del costo de compra.
+\item Reactivar clientes «en riesgo»: £ 50 por cliente (llamada + descuento); se recupera el 10 \% de su gasto.
+\item Rediseñar programa de fidelidad: beneficios = 1 \% de ventas Gold/Platinum; suben su gasto 2 \%.
+\item Cerrar / reducir la tienda con menor venta por m²: costo de cierre £ 250k; ahorro de alquiler y personal ≈ £ 1,2 M/año, ventas se trasladan a otras tiendas.
+\end{itemize}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{07_alternativas.png}
+\caption{Puntaje por alternativa}
+\end{figure}
+\section{Impacto financiero de las decisiones}
+Mejor alternativa: «Validar en caja empleado + tienda + producto activo». No es la de mayor ROI, pero combina ROI alto, bajo riesgo y facilidad, y corrige la causa raíz que hoy impide medir las demás. Recuperar el 10 \% del gasto de los clientes «en riesgo» equivale a unas £ 217.479.180.
+
+\section{Análisis de clientes y segmentación}
+\begin{figure}[H]\centering
+\includegraphics[width=0.75\linewidth]{06_rfm.png}
+\caption{Segmentos RFM: porcentaje de ventas}
+\end{figure}
+\begin{table}[H]\centering\small
+\caption{Segmentación RFM y acción}
+\begin{tabularx}{\linewidth}{lrrX}
+\toprule
+\textbf{Segmento} & \textbf{Clientes} & \textbf{\% ventas} & \textbf{Decisión} \\
+\midrule
+Campeones & 24.522 & 33.0 \% & programa VIP, preventa \\
+En riesgo (eran buenos) & 20.680 & 25.0 \% & contacto del vendedor + incentivo \\
+Nuevos / prometedores & 20.680 & 16.0 \% & incentivo a la segunda compra \\
+Necesitan atención & 17.288 & 14.0 \% & campaña por email \\
+Perdidos & 16.826 & 12.0 \% & campaña masiva de bajo costo \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section{Indicadores de marketing}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{Xr}
+\toprule
+\textbf{Indicador} & \textbf{Valor} \\
+\midrule
+Gasto anual por cliente & £ 86.219 \\
+Frecuencia media & 10.0 compras/año \\
+Retención (ambos semestres) & 99.4 \% \\
+CLV (valor de vida del cliente) & £ 322.382 \\
+Top 20 \% de clientes & 31.0 \% de las ventas \\
+Gasto por cliente Gold & £ 86.244 \\
+Gasto por cliente Bronze & £ 86.092 \\
+Gasto por cliente Silver & £ 86.406 \\
+Gasto por cliente Platinum & £ 86.133 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+CLV = gasto anual × margen × vida esperada (1 / abandono, máx. 5 años). El gasto por cliente es casi idéntico en todos los niveles de fidelidad: el programa no diferencia a los clientes.
+
+\section{Oportunidades comerciales}
+\begin{itemize}
+\item Rediseñar la fidelidad con beneficios reales por nivel.
+\item Reactivar a los 20.680 clientes en riesgo.
+\item Depurar el catálogo (productos inactivos) y la base de clientes (emails repetidos).
+\item Medir promociones guardando el precio cobrado.
+\end{itemize}
+\chapter{Fase 5 · Optimización y toma de decisiones}
+\section{Problema de decisión}
+Repartir £ 500.000 de promoción entre las 10 categorías para maximizar el margen neto.
+
+\section{Variables y restricciones}
+\begin{itemize}
+\item Variable: x\_i = £ invertidos en la categoría i.
+\item Objetivo: max Σ (2 · margen\_i − 1) · x\_i.
+\item Restricciones: Σ x\_i ≤ 500.000; 25.000 ≤ x\_i ≤ 100.000.
+\item Supuesto: 1 £ de promoción genera 2 £ de ventas adicionales con el margen real de la categoría; entre 25.000 y 100.000 £ por categoría.
+\end{itemize}
+\section{Modelo de optimización}
+Programación lineal resuelta con el método HiGHS (scipy.optimize.linprog), equivalente a Excel Solver.
+
+\begin{table}[H]\centering\small
+\caption{Reparto óptimo del presupuesto}
+\begin{tabularx}{\linewidth}{Xrr}
+\toprule
+\textbf{Categoría} & \textbf{Margen \%} & \textbf{Presupuesto £} \\
+\midrule
+Electronics & 76.5 & 100.000 \\
+Home Appliances & 76.6 & 100.000 \\
+Toys & 76.0 & 100.000 \\
+Sports & 73.6 & 25.000 \\
+Furniture & 73.1 & 25.000 \\
+Beauty & 73.5 & 25.000 \\
+Automotive & 74.6 & 25.000 \\
+Footwear & 74.1 & 25.000 \\
+Clothing & 75.9 & 50.000 \\
+Groceries & 73.7 & 25.000 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section{Mejor alternativa}
+Margen neto óptimo £ 255.400 frente a £ 247.600 con reparto igual. Se priorizan: Electronics, Home Appliances, Toys, Clothing.
+
+\chapter{Fase 6 · Integración y solución de Business Intelligence}
+\section{Arquitectura de la solución}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{diag_arquitectura.png}
+\caption{Arquitectura: TPS → ETL → Data Warehouse → aplicación → decisión}
+\end{figure}
+\section{Actores}
+\begin{table}[H]\centering\small
+\caption{Actores del sistema}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\textbf{Actor} & \textbf{Descripción} \\
+\midrule
+Vendedor & registra ventas y consulta su desempeño y clientes \\
+Encargado de tienda & controla la meta de la tienda y registra conteos y devoluciones \\
+Jefe de compras & analiza proveedores, categorías y modelos \\
+Gerente general & consulta KPIs, modelos y decide entre alternativas \\
+Administrador & supervisa la carga y la calidad de datos \\
+Programador de tareas & dispara la carga nocturna del ETL (02:00) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section{Lista de casos de uso priorizada}
+\begin{table}[H]\centering\small
+\caption{Casos de uso priorizados}
+\begin{tabularx}{\linewidth}{llXc}
+\toprule
+\textbf{CU} & \textbf{Nombre} & \textbf{Actor} & \textbf{Prioridad} \\
+\midrule
+CU02 & Consultar desempeño y meta & Vendedor / Encargado & Alta \\
+CU03 & Consultar clientes a contactar & Vendedor & Media \\
+CU04 & Registrar conteo de inventario & Encargado & Alta \\
+CU05 & Registrar devolución & Encargado & Media \\
+CU06 & Analizar proveedores y categorías & Jefe de compras & Media \\
+CU07 & Consultar KPIs y calidad de datos & Gerente general & Alta \\
+CU08 & Evaluar alternativas de decisión & Gerente general & Alta \\
+CU09 & Consultar modelos estadísticos & Gerente / Compras & Media \\
+CU10 & Ejecutar carga ETL & Administrador / Programador & Alta \\
+CU11 & Revisar bitácora y control de calidad & Administrador & Media \\
+CU12 & Validar permiso del rol & (incluido) & Alta \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section{Especificación: CU04 Registrar conteo de inventario}
+\begin{table}[H]\centering\small
+\caption{Especificación del caso de uso CU04}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\
+\midrule
+Actor & Encargado de tienda \\
+Propósito & registrar el stock contado para compararlo con el del sistema \\
+Precondición & sesión iniciada con rol encargado (incluye CU12) \\
+Flujo principal & 1. elige producto; 2. escribe cantidad contada; 3. el sistema guarda el conteo en el TPS; 4. el ETL lo carga a fact\_inventario; 5. se muestra la diferencia \\
+Alternativo & cantidad negativa o producto inexistente: el sistema rechaza y muestra el motivo \\
+Postcondición & conteo guardado y diferencia visible en el tablero \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section{Diagrama de casos de uso}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{uml_casos_uso.png}
+\caption{Diagrama de casos de uso (UML 2.5, Enterprise Architect)}
+\end{figure}
+\section{Diagrama de secuencia}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{uml_secuencia.png}
+\caption{Secuencia: registrar un conteo de inventario (UML 2.5)}
+\end{figure}
+\section{Diagrama de actividad}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{uml_actividad_etl.png}
+\caption{Actividad: carga nocturna del ETL (UML 2.5)}
+\end{figure}
+\section{Diagrama de componentes}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{uml_componentes.png}
+\caption{Componentes de la solución (UML 2.5)}
+\end{figure}
+\section{Diagrama de despliegue}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{uml_despliegue.png}
+\caption{Despliegue: nodos, entornos y artefactos (UML 2.5)}
+\end{figure}
+\section{Diagrama de clases del Data Warehouse}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{uml_clases_dw.png}
+\caption{Modelo lógico estrella como clases «table» (UML 2.5)}
+\end{figure}
+\section{Diagrama de paquetes}
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\linewidth]{uml_paquetes.png}
+\caption{Organización en paquetes (UML 2.5)}
+\end{figure}
+\section{Aplicación por rol}
+\begin{table}[H]\centering\small
+\caption{Roles y nivel de decisión}
+\begin{tabularx}{\linewidth}{llX}
+\toprule
+\textbf{Rol} & \textbf{Nivel} & \textbf{Qué ve y decide} \\
+\midrule
+Vendedor & operativo & ventas vs meta, clientes a contactar \\
+Encargado & operativo/táctico & meta de la tienda; registra conteos y devoluciones \\
+Compras & táctico & proveedores, categorías, inactivos, precio vs demanda \\
+Gerente & estratégico & KPIs, calidad, finanzas, matriz, modelos \\
+Administrador & técnico & bitácora, calidad, ejecutar carga \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{app_gerente.jpg}
+\caption{Gerente: resumen ejecutivo}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{app_finanzas.jpg}
+\caption{Gerente: finanzas y matriz de decisión}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{app_vendedor.jpg}
+\caption{Vendedor: desempeño y clientes a contactar}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{app_encargado.jpg}
+\caption{Encargado: tienda, rotación y conteos}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{app_compras.jpg}
+\caption{Compras: proveedores y categorías}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{app_admin.jpg}
+\caption{Administrador: bitácora y control de calidad}
+\end{figure}
+\section{Visualización de KPIs}
+Cada pantalla abre con una franja de KPIs, gráficos de apoyo y una sección de hallazgos o decisiones. Base visual: Tabler (código abierto, MIT) con identidad propia; funciona sin internet.
+
+\section{Plan de continuidad}
+Resumen: bitácora con estado, ETL incremental e idempotente, respaldo diario, servidor alterno; RTO 4 h y RPO 24 h. Plan completo en el Anexo B (ISO 22301).
+
+\chapter{Conclusiones y recomendaciones}
+\section{Conclusiones}
+\begin{itemize}
+\item El problema no era la falta de datos, sino que no eran confiables ni llegaban a quien decide (96.2 \% de ventas con alguna advertencia).
+\item El sistema integra 1 millón de ventas en segundos, marca cada problema y entrega a cada rol lo que necesita.
+\item El tamaño de la tienda, el precio y el nivel de fidelidad no explican las ventas: las decisiones actuales no tienen efecto medible.
+\end{itemize}
+\section{Recomendaciones}
+\begin{enumerate}
+\item Validar en caja empleado + tienda + producto activo (mejor alternativa de la matriz).
+\item Revisar las tiendas grandes con baja venta por m² (×7.2 de tamaño, mismas ventas).
+\item Rediseñar el programa de fidelidad.
+\item Consolidar proveedores (100 en 86 países) y depurar catálogo y clientes.
+\item Piloto de 3 meses midiendo con el DW.
+\end{enumerate}
+\section{Limitaciones y trabajo futuro}
+\begin{itemize}
+\item El dataset es sintético y muy uniforme; no trae metas ni precio cobrado.
+\item Los montos de la matriz de decisión son supuestos a validar.
+\item Trabajo futuro: historia de cambios (SCD2), pronóstico de demanda e integración con el TPS en tiempo real.
+\end{itemize}
+\begin{thebibliography}{9}\addcontentsline{toc}{chapter}{Bibliografía}
+\bibitem{chapman} Chapman, P. et al. (2000). CRISP-DM 1.0: Step-by-step data mining guide. SPSS.
+\bibitem{chicaiza} Chicaiza Palate, C. (2022). Desarrollo de una propuesta de inteligencia de negocios en el área de ventas de la empresa Amnufarvet utilizando la metodología Kimball. UNACH.
+\bibitem{ieee830} IEEE (1998). IEEE Std 830-1998: Recommended Practice for Software Requirements Specifications.
+\bibitem{iso22301} ISO (2019). ISO 22301:2019 Security and resilience — Business continuity management systems — Requirements.
+\bibitem{kimball} Kimball, R. y Ross, M. (2013). The Data Warehouse Toolkit (3.ª ed.). Wiley.
+\bibitem{oliveira} Oliveira, N. F. (2021). Tesis de maestría (modelo combinado de minería de datos y data warehousing). ISCTE – Instituto Universitário de Lisboa. https://repositorio.iscte-iul.pt/bitstream/10071/23699/1/master\_nicole\_furtado\_oliveira.pdf
+\bibitem{schwaber} Schwaber, K. y Sutherland, J. (2020). La Guía de Scrum.
+\bibitem{taylson} Taylson, N. (2025). Elite Retail Transaction Dataset – UK [Dataset]. Kaggle. CC BY 4.0.
+\end{thebibliography}
+\appendix
+\chapter{Especificación de requisitos (IEEE 830)}
+\section{Introducción}
+\begin{itemize}
+\item Propósito: definir los requisitos del sistema de soporte a decisiones de Elite Retail UK.
+\item Alcance: carga TPS → DW con control de calidad, análisis y aplicación por rol. No modifica el TPS (RF-08 queda propuesto).
+\item Definiciones: TPS, DW, ETL, KPI, RTO (tiempo de recuperación), RPO (pérdida máxima de datos).
+\item Referencias: IEEE 830-1998, ISO 22301:2019, script del docente, dataset oficial.
+\end{itemize}
+\section{Descripción general}
+\begin{itemize}
+\item Perspectiva: se ubica entre el TPS y los usuarios de negocio (figura de arquitectura).
+\item Funciones: integrar, validar, almacenar, analizar, mostrar por rol, registrar inventario y devoluciones.
+\item Usuarios: vendedor y encargado (uso diario), compras (semanal), gerente (mensual), administrador (técnico).
+\item Restricciones: SQL Server; UK GDPR; servidor local.
+\item Supuestos: el TPS está disponible cada noche; metas = promedio + 5 \% hasta que la empresa defina las suyas.
+\end{itemize}
+\section{Requisitos específicos}
+\begin{table}[H]\centering\small
+\caption{Requisitos funcionales y no funcionales}
+\begin{tabularx}{\linewidth}{lXll}
+\toprule
+\textbf{ID} & \textbf{Requisito} & \textbf{Prioridad} & \textbf{Verificación} \\
+\midrule
+RF-01 & Carga nocturna incremental TPS → DW & Alta & 2.ª ejecución = 0 filas \\
+RF-02 & Rechazar inválidas y marcar inconsistentes con motivo & Alta & tabla etl\_rechazos \\
+RF-03 & Bitácora de cada carga & Alta & etl\_bitacora OK/ERROR \\
+RF-04 & Acceso por rol & Alta & rol sin permiso → error 403 \\
+RF-05 & Registrar conteos y devoluciones & Media & aparece en el DW tras la carga \\
+RF-06 & KPIs, calidad, modelos y matriz & Alta & pantallas del gerente \\
+RF-07 & Ejecutar la carga desde la app & Media & botón del administrador \\
+RF-08 & (Propuesto) validar en caja empleado, tienda y producto activo & Alta & 0 \% de esas advertencias \\
+RNF-01 & Cargar 1 millón de ventas en < 5 min & Alta & medido \textasciitilde{}33 s \\
+RNF-02 & Contraseñas con hash; análisis sin datos personales & Alta & tabla usuarios, vista anónima \\
+RNF-03 & ETL idempotente & Alta & re-ejecución probada \\
+RNF-04 & RTO < 4 h, RPO ≤ 24 h & Alta & simulacro semestral \\
+RNF-05 & Funciona sin internet & Media & librerías locales \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\chapter{Plan de continuidad del negocio (ISO 22301)}
+Estructura según el ciclo PDCA: contexto (cl. 4), liderazgo (cl. 5), planificación (cl. 6), operación (cl. 8), evaluación (cl. 9) y mejora (cl. 10).
+
+\section{Contexto, alcance y roles}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\textbf{Rol} & \textbf{Responsabilidad} \\
+\midrule
+Gerente general & aprueba el plan y los recursos \\
+Administrador del DW & respaldos, cargas y recuperación \\
+Analista de BI & valida datos y tableros tras recuperar \\
+Encargados de tienda & registro manual temporal si la app no está disponible \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\section{Análisis de impacto (BIA)}
+\begin{table}[H]\centering\small
+\caption{Análisis de impacto en el negocio}
+\begin{tabularx}{\linewidth}{lXll}
+\toprule
+\textbf{Proceso} & \textbf{Impacto si se detiene} & \textbf{RTO} & \textbf{RPO} \\
+\midrule
+TPS de ventas & no se puede vender & 1 h & 0 \\
+ETL nocturno & decisiones con datos de ayer & 4 h & 24 h \\
+Data Warehouse & sin tableros ni análisis & 4 h & 24 h \\
+Aplicación por rol & sin consultas ni registros & 8 h & 24 h \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section{Evaluación de riesgos}
+\begin{table}[H]\centering\small
+\caption{Riesgos y tratamiento}
+\begin{tabularx}{\linewidth}{lllX}
+\toprule
+\textbf{Riesgo} & \textbf{Prob.} & \textbf{Impacto} & \textbf{Tratamiento} \\
+\midrule
+Falla de la carga & media & medio & bitácora ERROR, re-ejecución idempotente \\
+Caída del servidor & baja & alto & respaldo diario + servidor alterno \\
+Datos inconsistentes & alta & alto & validaciones del ETL, corrección en origen \\
+Acceso indebido & media & alto & roles, hash, vista anónima \\
+Ransomware & baja & alto & copia fuera de línea semanal \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section{Procedimiento de recuperación}
+\begin{enumerate}
+\item Detectar (bitácora en ERROR o DW sin respuesta).
+\item Comunicar al gerente y a las tiendas.
+\item Restaurar el último respaldo en el servidor alterno.
+\item Re-ejecutar el ETL (carga solo lo pendiente).
+\item Validar filas y KPIs contra el día anterior.
+\item Cerrar el incidente y registrar la lección aprendida.
+\end{enumerate}
+\section{Evaluación y mejora}
+Simulacro de restauración cada semestre. Indicadores: tiempo real de recuperación vs RTO, cargas fallidas por mes, \% de ventas con advertencias. Las no conformidades generan acciones correctivas (PDCA).
+
+\chapter{Manual de uso de la aplicación}
+\begin{enumerate}
+\item Abrir Docker Desktop (contenedor elite\_mssql encendido).
+\item Ejecutar: .venv/bin/python app/servidor.py y abrir http://localhost:8800.
+\item Elegir el rol de prueba e ingresar la contraseña (archivo .env, no se comparte).
+\item Vendedor: revisar la meta y la lista de clientes a contactar.
+\item Encargado: en «Registrar en tienda», buscar el producto, ingresar stock del sistema y contado, y pulsar Registrar.
+\item Administrador: en «Sistema», pulsar «Ejecutar carga ahora» y revisar la bitácora.
+\item Gerente: recorrer Resumen, Calidad, Finanzas y Modelos.
+\end{enumerate}
+\chapter{Archivos del proyecto}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\textbf{Carpeta / archivo} & \textbf{Contenido} \\
+\midrule
+sql/ & script original del docente y mejoras \\
+datos/cargar\_tps\_oficial.py & carga del dataset oficial en el TPS \\
+etl/etl\_elite\_retail.py & ETL incremental con control de calidad \\
+analisis/analisis.py & KPIs, regresiones, RFM, alternativas y optimización \\
+app/ & aplicación web por rol \\
+informe/ & informe, presentación, guía de defensa y diagramas \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\end{document}

@@ -1,0 +1,430 @@
+{
+  "fuente": "Elite Retail Transaction Dataset - UK (dataset oficial del caso, Kaggle, CC BY 4.0) · ventas 01/01/2025 – 30/12/2025",
+  "kpis": {
+    "ventas": 8621562381,
+    "margen": 6447386729,
+    "margen_pct": 74.8,
+    "transacciones": 1000000,
+    "ticket_promedio": 8621.56,
+    "unidades": 10508971,
+    "clientes": 99996,
+    "productos": 2000,
+    "crecimiento_pct": 1.0
+  },
+  "calidad": {
+    "problemas": [
+      {
+        "tabla": "sales_raw_oltp",
+        "motivo": "Empleado de otra tienda registró la venta",
+        "accion": "ADVERTENCIA",
+        "filas": 949755,
+        "pct": 95.0
+      },
+      {
+        "tabla": "sales_raw_oltp",
+        "motivo": "Venta anterior al registro del cliente",
+        "accion": "ADVERTENCIA",
+        "filas": 143804,
+        "pct": 14.4
+      },
+      {
+        "tabla": "sales_raw_oltp",
+        "motivo": "Venta de producto inactivo",
+        "accion": "ADVERTENCIA",
+        "filas": 106026,
+        "pct": 10.6
+      },
+      {
+        "tabla": "customers_master",
+        "motivo": "Email repetido en otro cliente",
+        "accion": "ADVERTENCIA",
+        "filas": 23967,
+        "pct": 24.0
+      },
+      {
+        "tabla": "store_locations",
+        "motivo": "Gerente (manager_id) no existe en staff_records",
+        "accion": "ADVERTENCIA",
+        "filas": 20,
+        "pct": 100.0
+      }
+    ],
+    "ventas_con_algun_problema_pct": 96.2
+  },
+  "tiendas": {
+    "mejor": {
+      "tienda": "Elite Retail - Port Saraton",
+      "tipo": "Online Warehouse",
+      "ventas": 436651817.17
+    },
+    "peor": {
+      "tienda": "Elite Retail - Port Gary",
+      "tipo": "Online Warehouse",
+      "ventas": 426383613.68
+    },
+    "dif_mejor_peor_pct": 2.4,
+    "m2_max_min": 7.2,
+    "ventas_m2_max": {
+      "tienda": "Elite Retail - East Elizabethmouth",
+      "ventas_m2": 209594.0,
+      "m2": 2061.0
+    },
+    "ventas_m2_min": {
+      "tienda": "Elite Retail - New Jenniferfort",
+      "ventas_m2": 28925.0,
+      "m2": 14887.0
+    }
+  },
+  "pareto_productos": {
+    "pct_productos_80_ventas": 70.5,
+    "top10": [
+      {
+        "sku_code": "fs-2262-61",
+        "product_name": "Reduced dynamic customer loyalty",
+        "category_name": "Electronics",
+        "ventas": 7318578.0
+      },
+      {
+        "sku_code": "RD-7904-22",
+        "product_name": "Multi-tiered optimal attitude",
+        "category_name": "Groceries",
+        "ventas": 6911567.0
+      },
+      {
+        "sku_code": "wg-4883-56",
+        "product_name": "Synergized dynamic focus group",
+        "category_name": "Beauty",
+        "ventas": 6888823.0
+      },
+      {
+        "sku_code": "OO-1892-39",
+        "product_name": "Cross-group client-server leverage",
+        "category_name": "Clothing",
+        "ventas": 6858996.0
+      },
+      {
+        "sku_code": "Lr-7851-69",
+        "product_name": "De-engineered modular focus group",
+        "category_name": "Automotive",
+        "ventas": 6823758.0
+      },
+      {
+        "sku_code": "ob-1111-78",
+        "product_name": "Secured stable migration",
+        "category_name": "Toys",
+        "ventas": 6793915.0
+      },
+      {
+        "sku_code": "oQ-2851-55",
+        "product_name": "Profit-focused neutral Graphic Interface",
+        "category_name": "Home Appliances",
+        "ventas": 6772020.0
+      },
+      {
+        "sku_code": "Sv-5914-97",
+        "product_name": "Advanced composite utilization",
+        "category_name": "Automotive",
+        "ventas": 6759894.0
+      },
+      {
+        "sku_code": "is-2007-20",
+        "product_name": "Inverse intermediate paradigm",
+        "category_name": "Electronics",
+        "ventas": 6751800.0
+      },
+      {
+        "sku_code": "EX-5955-01",
+        "product_name": "Devolved tertiary initiative",
+        "category_name": "Clothing",
+        "ventas": 6742387.0
+      }
+    ]
+  },
+  "inactivos": {
+    "productos": 212,
+    "ventas": 930672816,
+    "pct": 10.8
+  },
+  "margen_rango_productos": {
+    "min": 15.9,
+    "max": 99.5,
+    "bajo_60": 435
+  },
+  "fidelidad": [
+    {
+      "nivel": "Gold",
+      "ventas": 2163260778.44,
+      "clientes": 25083,
+      "ventas_por_cliente": 86244.0
+    },
+    {
+      "nivel": "Bronze",
+      "ventas": 2148868280.29,
+      "clientes": 24960,
+      "ventas_por_cliente": 86092.0
+    },
+    {
+      "nivel": "Silver",
+      "ventas": 2162567633.11,
+      "clientes": 25028,
+      "ventas_por_cliente": 86406.0
+    },
+    {
+      "nivel": "Platinum",
+      "ventas": 2146865689.42,
+      "clientes": 24925,
+      "ventas_por_cliente": 86133.0
+    }
+  ],
+  "pago": [
+    {
+      "metodo": "Cash",
+      "ventas": 2151982376.57,
+      "transacciones": 249671
+    },
+    {
+      "metodo": "Credit Card",
+      "ventas": 2154307590.31,
+      "transacciones": 250236
+    },
+    {
+      "metodo": "Digital Wallet",
+      "ventas": 2165574701.47,
+      "transacciones": 250612
+    },
+    {
+      "metodo": "Points",
+      "ventas": 2149697712.91,
+      "transacciones": 249481
+    }
+  ],
+  "empleados": {
+    "n": 500,
+    "cv_pct": 2.6,
+    "mejor": {
+      "staff_name": "Kristen Moore",
+      "job_title": "Store Manager",
+      "ventas": 18541766.49
+    },
+    "por_cargo": {
+      "Cashier": 2122064978.0,
+      "Floor Manager": 2101782222.0,
+      "Inventory Clerk": 2322325053.0,
+      "Store Manager": 2075390129.0
+    }
+  },
+  "variacion_mensual_cv_pct": 3.0,
+  "regresion_tiendas": {
+    "r2": 0.732,
+    "r2_aj": 0.711,
+    "n": 240,
+    "p_modelo": 0.0,
+    "coef_m2": -6120,
+    "p_m2": 0.573,
+    "significativos": [
+      "C(mes)[T.11]",
+      "C(mes)[T.12]",
+      "C(mes)[T.2]",
+      "C(mes)[T.4]",
+      "C(mes)[T.6]",
+      "C(mes)[T.9]"
+    ]
+  },
+  "regresion_precio": {
+    "elasticidad": -0.0,
+    "p": 0.999,
+    "r2": 0.005,
+    "n": 2000,
+    "lectura": "El precio NO explica cuánto se vende de cada producto (p ≥ 0,05)"
+  },
+  "regresion_diaria": {
+    "r2": 0.072,
+    "n": 364,
+    "p_modelo": 0.0672,
+    "cv_diario_pct": 2.2
+  },
+  "segmentos": [
+    {
+      "segmento": "Campeones",
+      "clientes": 24516,
+      "ventas": 2862877229.0,
+      "recencia_media": 11.0,
+      "pct_ventas": 33.0,
+      "pct_clientes": 24.0
+    },
+    {
+      "segmento": "En riesgo (eran buenos)",
+      "clientes": 20679,
+      "ventas": 2174262293.0,
+      "recencia_media": 52.0,
+      "pct_ventas": 25.0,
+      "pct_clientes": 21.0
+    },
+    {
+      "segmento": "Nuevos / prometedores",
+      "clientes": 20679,
+      "ventas": 1390923108.0,
+      "recencia_media": 12.0,
+      "pct_ventas": 16.0,
+      "pct_clientes": 21.0
+    },
+    {
+      "segmento": "Necesitan atención",
+      "clientes": 17300,
+      "ventas": 1170212047.0,
+      "recencia_media": 30.0,
+      "pct_ventas": 14.0,
+      "pct_clientes": 17.0
+    },
+    {
+      "segmento": "Perdidos",
+      "clientes": 16822,
+      "ventas": 1023287704.0,
+      "recencia_media": 93.0,
+      "pct_ventas": 12.0,
+      "pct_clientes": 17.0
+    }
+  ],
+  "pct_ventas_top20_clientes": 31.0,
+  "clientes_sin_compra": 4,
+  "nivel_vs_gasto": "El nivel de fidelidad no se corresponde con el gasto",
+  "escenario_costo_10": {
+    "proveedores": [
+      "Sanchez, Wheeler and Harvey",
+      "James Group",
+      "Suarez LLC"
+    ],
+    "margen_actual": 6447386729,
+    "perdida": 9666388,
+    "margen_pct_nuevo": 74.7
+  },
+  "proveedores": {
+    "n": 100,
+    "paises": 86,
+    "top3_pct": 4.4
+  },
+  "optimizacion": {
+    "presupuesto": 500000,
+    "supuesto": "1 £ de promoción genera 2 £ de ventas adicionales con el margen real de la categoría; entre 25.000 y 100.000 £ por categoría",
+    "margen_neto_optimo": 255400,
+    "margen_neto_uniforme": 247600,
+    "reparto": [
+      {
+        "categoria": "Electronics",
+        "margen_pct": 76.5,
+        "presupuesto": 100000.0
+      },
+      {
+        "categoria": "Home Appliances",
+        "margen_pct": 76.6,
+        "presupuesto": 100000.0
+      },
+      {
+        "categoria": "Toys",
+        "margen_pct": 76.0,
+        "presupuesto": 100000.0
+      },
+      {
+        "categoria": "Sports",
+        "margen_pct": 73.6,
+        "presupuesto": 25000.0
+      },
+      {
+        "categoria": "Furniture",
+        "margen_pct": 73.1,
+        "presupuesto": 25000.0
+      },
+      {
+        "categoria": "Beauty",
+        "margen_pct": 73.5,
+        "presupuesto": 25000.0
+      },
+      {
+        "categoria": "Automotive",
+        "margen_pct": 74.6,
+        "presupuesto": 25000.0
+      },
+      {
+        "categoria": "Footwear",
+        "margen_pct": 74.1,
+        "presupuesto": 25000.0
+      },
+      {
+        "categoria": "Clothing",
+        "margen_pct": 75.9,
+        "presupuesto": 50000.0
+      },
+      {
+        "categoria": "Groceries",
+        "margen_pct": 73.7,
+        "presupuesto": 25000.0
+      }
+    ]
+  },
+  "fin_mkt": {
+    "margen_bruto_pct": 74.8,
+    "ventas_por_empleado": 17243125,
+    "ventas_por_m2": 46814,
+    "frecuencia_media": 10.0,
+    "gasto_anual_cliente": 86219,
+    "retencion_pct": 99.4,
+    "clv": 322382,
+    "clv_supuesto": "CLV = gasto anual × margen × vida esperada (1 / abandono, máx. 5 años)"
+  },
+  "alternativas": {
+    "criterios": "Puntaje = 50 % ROI (normalizado 1-5) + 25 % riesgo bajo + 25 % facilidad",
+    "supuestos_declarados": true,
+    "tabla": [
+      {
+        "alternativa": "Validar en caja empleado + tienda + producto activo",
+        "inversion": 60000.0,
+        "beneficio": 32236934.0,
+        "riesgo": 4,
+        "facilidad": 4,
+        "supuesto": "desarrollo en el TPS £ 60k; permite metas y comisiones reales → +0,5 % de ventas",
+        "roi_pct": 53628.0,
+        "puntaje": 3.82
+      },
+      {
+        "alternativa": "Consolidar proveedores (100 → 40)",
+        "inversion": 80000.0,
+        "beneficio": 65225270.0,
+        "riesgo": 2,
+        "facilidad": 2,
+        "supuesto": "negociación y transición £ 80k; ahorro 3 % del costo de compra",
+        "roi_pct": 81432.0,
+        "puntaje": 3.5
+      },
+      {
+        "alternativa": "Reactivar clientes «en riesgo»",
+        "inversion": 1033950.0,
+        "beneficio": 162595934.0,
+        "riesgo": 4,
+        "facilidad": 5,
+        "supuesto": "£ 50 por cliente (llamada + descuento); se recupera el 10 % de su gasto",
+        "roi_pct": 15626.0,
+        "puntaje": 3.13
+      },
+      {
+        "alternativa": "Rediseñar programa de fidelidad",
+        "inversion": 43101265.0,
+        "beneficio": 64464075.0,
+        "riesgo": 3,
+        "facilidad": 3,
+        "supuesto": "beneficios = 1 % de ventas Gold/Platinum; suben su gasto 2 %",
+        "roi_pct": 50.0,
+        "puntaje": 2.0
+      },
+      {
+        "alternativa": "Cerrar / reducir la tienda con menor venta por m²",
+        "inversion": 250000.0,
+        "beneficio": 1200000.0,
+        "riesgo": 2,
+        "facilidad": 1,
+        "supuesto": "costo de cierre £ 250k; ahorro de alquiler y personal ≈ £ 1,2 M/año, ventas se trasladan a otras tiendas",
+        "roi_pct": 380.0,
+        "puntaje": 1.26
+      }
+    ]
+  }
+}

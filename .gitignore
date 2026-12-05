@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+informe/latex/*.aux
+informe/latex/*.log
+# datos pesados (se descargan de Kaggle) y material archivado
+datos/kaggle/
+_archivo_version_anterior/
+# salidas intermedias de LaTeX
+informe/latex/informe.pdf
+.DS_Store
+.claude/settings.local.json
+capturas/
+node_modules/

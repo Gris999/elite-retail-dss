@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elite Retail · Decisiones</title>
+<link rel="stylesheet" href="/static/vendor/tabler.min.css">
+<script src="/static/vendor/chart.umd.min.js"></script>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<a class="saltar" href="#main">Saltar al contenido</a>
+<!-- LOGIN -->
+<section id="login"><div class="wrap">
+  <div class="intro">
+    <div class="brand">ELITE RETAIL <em>UK</em></div>
+    <h1>Sistema de soporte a decisiones</h1>
+    <p class="mut">Cada persona ve lo que necesita para decidir en su nivel. Las ventas se integran cada noche del sistema de ventas al Data Warehouse.</p>
+    <div class="lvl"><div><b>Operativo</b><span class="mut">Vendedor · Encargado</span></div><div><b>Táctico</b><span class="mut">Compras</span></div><div><b>Estratégico</b><span class="mut">Gerencia</span></div><div><b>Técnico</b><span class="mut">Administrador</span></div></div>
+    <p class="mut pie-login">Datos del caso: Elite Retail Transaction Dataset – UK (1 millón de ventas de 2025). Solo las metas son un supuesto declarado.</p>
+  </div>
+  <form id="fl">
+    <h2 class="h3 mb-1">Iniciar sesión</h2><div class="mut sub13">Elija un rol de prueba o escriba su usuario.</div>
+    <div class="roles"><button type="button" data-u="vendedor">Vendedor</button><button type="button" data-u="encargado">Encargado</button><button type="button" data-u="compras">Compras</button><button type="button" data-u="gerente">Gerente</button><button type="button" data-u="admin">Admin</button></div>
+    <label class="form-label mt-3" for="lu">Usuario</label><input class="form-control" id="lu" autocomplete="username" required>
+    <label class="form-label mt-3" for="lp">Contraseña</label><input class="form-control" id="lp" type="password" autocomplete="current-password" required>
+    <button class="btn btn-primary w-100 mt-4">Entrar</button>
+    <div class="err" id="le"></div>
+  </form>
+</div></section>
+<!-- APP -->
+<section id="app">
+  <header class="topbar"><div class="in"><div class="brand">ELITE RETAIL <em>UK</em></div><nav id="nav" aria-label="Secciones"></nav>
+    <div class="who"><span title="" id="wniv" hidden></span><span><b id="wnom"></b> <span id="wrol" class="pill"></span></span><button class="btn btn-sm" id="out">Salir</button></div></div></header>
+  <main id="main" tabindex="-1"></main>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+</body></html>

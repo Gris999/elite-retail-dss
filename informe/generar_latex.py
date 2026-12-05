@@ -1,0 +1,401 @@
+"""Genera el informe en LaTeX (informe/latex/informe.tex) desde analisis/resultados.json y lo compila a PDF con tectonic.
+Estructura: las 6 fases de la plantilla del docente + metodología (Kimball, CRISP-DM, Scrum, UML) + anexos IEEE 830 e ISO 22301.
+Ejecutar:  .venv/bin/python informe/generar_latex.py
+"""
+import os, json, subprocess, shutil
+B = os.path.dirname(os.path.abspath(__file__)) + "/.."
+R = json.load(open(f"{B}/analisis/resultados.json")); K = R["kpis"]
+RT, RP, RD, S, O, T, Q = R["regresion_tiendas"], R["regresion_precio"], R["regresion_diaria"], R["escenario_costo_10"], R["optimizacion"], R["tiendas"], R["calidad"]
+PB = {x["motivo"]: x for x in Q["problemas"]}; seg = {s["segmento"]: s for s in R["segmentos"]}
+INA, PV, MR, FM, AL = R["inactivos"], R["proveedores"], R["margen_rango_productos"], R["fin_mkt"], R["alternativas"]
+OUT = f"{B}/informe/latex"; os.makedirs(f"{OUT}/img", exist_ok=True)
+for d in (f"{B}/informe/img", f"{B}/analisis/graficos"):   # carpeta autocontenida: se puede subir tal cual a Overleaf
+    for fn in os.listdir(d): shutil.copy(f"{d}/{fn}", f"{OUT}/img/{fn}")
+
+def e(x):  # escapa caracteres especiales de LaTeX
+    x = str(x)
+    for a, b in [("\\", r"\textbackslash{}"), ("&", r"\&"), ("%", r"\%"), ("$", r"\$"), ("#", r"\#"), ("_", r"\_"), ("{", r"\{"), ("}", r"\}"), ("~", r"\textasciitilde{}"), ("^", r"\^{}")]:
+        x = x.replace(a, b)
+    return x
+f = lambda n: f"{n:,.0f}".replace(",", ".")
+L = []
+def w(*t): L.extend(t)
+def cap(n, t): w(rf"\chapter{{{t}}}") if n == 0 else w(rf"\{'sub' * (n - 1)}section{{{t}}}")
+def p(t): w(e(t), "")
+def items(xs, env="itemize"): w(rf"\begin{{{env}}}", *[rf"\item {e(x)}" for x in xs], rf"\end{{{env}}}")
+def fig(img, capt, width=0.95):
+    w(r"\begin{figure}[H]\centering", rf"\includegraphics[width={width}\linewidth]{{{img}}}", rf"\caption{{{e(capt)}}}", r"\end{figure}")
+def tabla(cols, rows, spec=None, capt=None):
+    spec = spec or ("X" * len(cols))
+    w(r"\begin{table}[H]\centering\small" if capt else r"\begin{center}\small")
+    if capt: w(rf"\caption{{{e(capt)}}}")
+    w(rf"\begin{{tabularx}}{{\linewidth}}{{{spec}}}", r"\toprule", " & ".join(rf"\textbf{{{e(c)}}}" for c in cols) + r" \\", r"\midrule")
+    for r in rows: w(" & ".join(e(x) for x in r) + r" \\")
+    w(r"\bottomrule", r"\end{tabularx}", r"\end{table}" if capt else r"\end{center}")
+
+# ---------------- preámbulo y portada ----------------
+w(r"""\documentclass[11pt,a4paper,oneside]{report}
+\usepackage{fontspec}\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage[spanish,es-noshorthands]{babel}\usepackage[margin=2.5cm]{geometry}
+\usepackage[table]{xcolor}\usepackage{graphicx,booktabs,tabularx,float,caption,enumitem,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{acento}{HTML}{B45309}\definecolor{tinta}{HTML}{1C1917}
+\usepackage{titlesec}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{tinta}}{\color{acento}\large\MakeUppercase{\chaptertitlename}\ \thechapter}{4pt}{\LARGE}
+\titleformat{\section}{\sffamily\bfseries\large\color{tinta}}{\color{acento}\thesection}{8pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{tinta}}{\color{acento}\thesubsection}{8pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\captionsetup{font=small,labelfont={bf,color=acento}}
+\setlist{itemsep=2pt,topsep=4pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily Elite Retail UK · Sistema de soporte a decisiones}\fancyhead[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\graphicspath{{img/}}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\begin{document}
+\begin{titlepage}\sffamily
+{\small UNIVERSIDAD AUTÓNOMA GABRIEL RENÉ MORENO · FICCT}\\[2pt]
+{\small Sistemas para el Soporte a la Toma de Decisiones}
+\vspace{5cm}
+
+{\color{acento}\rule{2cm}{3pt}}\\[10pt]
+{\Huge\bfseries Elite Retail UK}\\[8pt]
+{\Large Sistema de soporte a decisiones con inteligencia de negocios}\\[4pt]
+{\large Proyecto Integrador · enfoque de sistemas}
+\vfill
+\begin{tabular}{@{}ll}
+Docente: & Ing. Jesús Bautista\\
+Integrantes: & \rule{6cm}{0.4pt}\\
+ & \rule{6cm}{0.4pt}\\
+ & \rule{6cm}{0.4pt}\\
+Fecha: & diciembre de 2026
+\end{tabular}
+
+\vspace{1cm}{\small\color{acento} BORRADOR — revisar y redactar con sus propias palabras antes de entregar.}
+\end{titlepage}
+\tableofcontents\listoffigures\listoftables
+""")
+
+# ---------------- resumen ejecutivo ----------------
+w(r"\chapter*{Resumen ejecutivo}\addcontentsline{toc}{chapter}{Resumen ejecutivo}")
+p(f"Elite Retail UK es una cadena de 20 tiendas del Reino Unido con 1.000.000 de ventas en 2025 (£ {f(K['ventas'])}), 100.000 clientes y 2.000 productos. "
+  "El docente entregó el diseño de un Data Warehouse en SQL Server y el dataset oficial del sistema de ventas (TPS).")
+p(f"Problema: el Data Warehouse estaba diseñado pero vacío, sin carga ni control de calidad, y el TPS acepta datos inconsistentes: el {Q['ventas_con_algun_problema_pct']} % de las ventas "
+  f"tiene al menos un problema (el {PB['Empleado de otra tienda registró la venta']['pct']} % registrada por personal de otra tienda, {INA['productos']} productos inactivos vendidos, "
+  f"{f(PB['Email repetido en otro cliente']['filas'])} clientes con email repetido). La empresa no puede medir el resultado de sus decisiones.")
+p("Solución: un ETL nocturno automático que integra 1 millón de ventas en unos 33 segundos y marca cada problema con su motivo; el Data Warehouse del docente ampliado "
+  "(fecha diaria, inventario, devoluciones, metas, bitácora); y una aplicación web por rol (vendedor, encargado, compras, gerente y administrador).")
+p(f"Resultados: el tamaño de la tienda no explica las ventas (p = {RT['p_m2']}); el precio no explica las unidades (p = {RP['p']}); el programa de fidelidad no diferencia el gasto. "
+  f"La matriz de decisión recomienda «{AL['tabla'][0]['alternativa']}», porque corrige la causa raíz y permite medir todas las demás decisiones.")
+
+# ---------------- 1. caso ----------------
+cap(0, "Presentación del caso")
+cap(1, "La empresa Elite Retail UK")
+p("Cadena minorista del Reino Unido con 20 tiendas (físicas, outlets y almacenes online), 2.000 productos en 10 categorías, 100 proveedores, 500 empleados y "
+  "100.000 clientes con niveles de fidelidad (Bronze, Silver, Gold y Platinum). Sus ventas se registran en un sistema transaccional (TPS).")
+cap(1, "Material entregado por el docente")
+items(["Plantilla del Proyecto Integrador con 6 fases y el aporte de cada materia.", "Script DW_Elite_Retail_Destino.sql: modelo estrella en SQL Server (1 hecho y 7 dimensiones), vacío.",
+       "Dataset oficial del caso: Elite Retail Transaction Dataset – UK (Kaggle, CC BY 4.0), 1.000.000 de ventas del 01/01/2025 al 30/12/2025."])
+cap(1, "Enfoque de sistemas")
+tabla(["Elemento", "En Elite Retail"], [("Entradas", "ventas, clientes, productos, compras, conteos de inventario"), ("Procesos", "venta, reposición, integración de datos (ETL), análisis"),
+      ("Salidas", "tableros e indicadores por rol, recomendaciones"), ("Retroalimentación", "lo registrado en tienda vuelve al DW y se mide el efecto de cada decisión")], "lX")
+
+# ---------------- 2. metodología ----------------
+cap(0, "Metodología del proyecto")
+p("Este es un proyecto de inteligencia de negocios, no de desarrollo de software a gran escala. Por eso se usan las metodologías propias de BI y, de la ingeniería de software, "
+  "solo lo que aporta valor (UML para la aplicación y Scrum para organizar al equipo). La combinación de CRISP-DM con Kimball está documentada en la literatura (Oliveira, 2021).")
+cap(1, "Kimball: construcción del Data Warehouse")
+p("Ciclo de vida de Kimball (Kimball y Ross, 2013): requisitos del negocio → modelo dimensional (estrella) → diseño y desarrollo del ETL → aplicación de BI → despliegue y mantenimiento. "
+  "Se eligió frente a Inmon y Data Vault porque es incremental, orientado a procesos de negocio (ventas) y entrega resultados rápido.")
+cap(1, "CRISP-DM: análisis de datos")
+tabla(["Fase CRISP-DM", "Dónde se aplica"], [("Comprensión del negocio", "Fase 1 (problema, objetivos, KPIs)"), ("Comprensión de los datos", "Fase 1 y 2 (diagnóstico de calidad)"),
+      ("Preparación de los datos", "Fase 2 (ETL, limpieza, modelo estrella)"), ("Modelado", "Fase 3 y 5 (regresiones, RFM, programación lineal)"),
+      ("Evaluación", "Fase 4 (matriz de decisión, impacto financiero)"), ("Despliegue", "Fase 6 (aplicación por rol)")], "lX")
+cap(1, "Scrum: gestión del proyecto")
+p("Se usa Scrum liviano: tres sprints de dos semanas, un product backlog priorizado y reunión breve en cada sesión. Product Owner = docente; Scrum Master y equipo = integrantes del grupo.")
+cap(2, "Historias de usuario")
+tabla(["ID", "Como...", "quiero...", "para..."], [
+ ("HU01", "Gerente", "ver KPIs, calidad y finanzas en una pantalla", "decidir con datos confiables"),
+ ("HU02", "Gerente", "comparar alternativas con una matriz", "elegir la mejor inversión"),
+ ("HU03", "Vendedor", "ver mi avance vs meta y clientes a llamar", "recuperar ventas"),
+ ("HU04", "Encargado", "registrar conteos y devoluciones", "que el inventario sea real"),
+ ("HU05", "Compras", "ver proveedores, inactivos y precio vs demanda", "comprar mejor"),
+ ("HU06", "Administrador", "ver la bitácora y lanzar la carga", "asegurar continuidad"),
+ ("HU07", "Sistema (ETL)", "rechazar o marcar filas con problemas", "no perder ni ensuciar datos")], "llXX", "Historias de usuario")
+cap(2, "Product backlog")
+tabla(["ID", "Elemento", "Prioridad", "Sprint", "Puntos"], [
+ ("PB01", "Diagnóstico del DW y de los datos", "Alta", "1", "5"), ("PB02", "Problema, Ishikawa, objetivos, KPIs", "Alta", "1", "3"),
+ ("PB03", "Carga del TPS y ETL con rechazos", "Alta", "2", "8"), ("PB04", "Mejoras al DW (inventario, devoluciones, metas)", "Alta", "2", "5"),
+ ("PB05", "Regresiones, RFM, CLV", "Media", "3", "5"), ("PB06", "Matriz de decisión y programación lineal", "Media", "3", "3"),
+ ("PB07", "Aplicación web por rol", "Alta", "3", "8"), ("PB08", "Informe, diagramas UML y defensa", "Media", "3", "5")], "lXccc", "Product backlog priorizado")
+cap(2, "Estimación PERT")
+p("Tiempo esperado te = (o + 4m + p) / 6, en días de trabajo (o = optimista, m = más probable, p = pesimista).")
+tabla(["Actividad", "o", "m", "p", "te"], [('Diagnóstico de datos y DW', '2', '3', '5', '3.2'), ('Problema, Ishikawa, objetivos y KPIs', '1', '2', '3', '2.0'), ('Carga del TPS y ETL', '3', '5', '8', '5.2'), ('Data Warehouse y vistas', '2', '3', '5', '3.2'), ('Modelos estadísticos y financieros', '3', '4', '6', '4.2'), ('Optimización y matriz de decisión', '1', '2', '4', '2.2'), ('Aplicación por rol', '4', '6', '9', '6.2'), ('Informe, diagramas y defensa', '2', '3', '5', '3.2')], "Xcccc", "Estimación PERT")
+p("Duración total estimada: 29.2 días de trabajo, que caben en los tres sprints.")
+cap(2, "Cronograma (Gantt)")
+w(r"\begin{center}\small\setlength{\tabcolsep}{2pt}\begin{tabular}{l*{6}{p{1.2cm}}}", r"\textbf{Actividad} & S1 & S2 & S3 & S4 & S5 & S6\\\hline")
+for a,ss in [("Diagnóstico y problema",(1,2)),("TPS y ETL",(3,4)),("Data Warehouse",(3,4)),("Modelos y finanzas",(5,5)),("Optimización",(5,6)),("Aplicación",(4,6)),("Informe y defensa",(6,6))]:
+    w(e(a)+" & "+" & ".join(r"\cellcolor{acento!60}" if ss[0]<=k<=ss[1] else "" for k in range(1,7))+r"\\")
+w(r"\end{tabular}\end{center}", "")
+p("S1–S2 = Sprint 1, S3–S4 = Sprint 2, S5–S6 = Sprint 3 (semanas).")
+cap(2, "Recursos")
+tabla(["Recurso", "Tipo", "Uso"], [("Integrantes del grupo", "humano", "análisis, ETL, aplicación, informe"), ("Docente (Product Owner)", "humano", "revisión y validación"),
+ ("SQL Server 2022 en Docker", "software (gratuito)", "TPS y Data Warehouse"), ("Python, Flask, pandas, statsmodels", "software libre", "ETL, análisis, aplicación"),
+ ("Enterprise Architect", "software", "diagramas UML 2.5"), ("LaTeX (tectonic)", "software libre", "informe"), ("Computadora personal", "hardware", "desarrollo y pruebas")], "llX", "Recursos del proyecto")
+cap(2, "Riesgos del proyecto")
+tabla(["Riesgo", "Prob.", "Impacto", "Respuesta"], [
+ ("Datos del docente con errores o sintéticos", "Alta", "Alto", "diagnóstico de calidad y reglas de rechazo/advertencia en el ETL"),
+ ("Cambio de dataset o de requisitos", "Media", "Alto", "ETL parametrizado; scripts que regeneran todo"),
+ ("Falta de tiempo al cierre", "Media", "Medio", "backlog priorizado; lo esencial primero"),
+ ("Falla del equipo o pérdida de archivos", "Baja", "Alto", "copias en la nube y respaldo de la base"),
+ ("Integrante no disponible", "Media", "Medio", "tareas documentadas y compartidas"),
+ ("Herramienta sin licencia (EA en prueba)", "Media", "Bajo", "modelo .qea exportable desde una licencia institucional")], "lccX", "Riesgos del proyecto y respuesta")
+cap(1, "UML para la aplicación")
+p("De PUDS se toman la lista de actores y casos de uso priorizados y la especificación de un caso de uso. Los diagramas se modelaron en Enterprise Architect siguiendo UML 2.5 (capítulo 8): casos de uso, secuencia, actividad, componentes, despliegue, clases y paquetes.")
+cap(1, "Normas de calidad")
+items(["IEEE 830-1998: especificación de requisitos de software (Anexo A).", "ISO 22301:2019: continuidad del negocio (Anexo B)."])
+
+# ---------------- 3. Fase 1 ----------------
+cap(0, "Fase 1 · Identificación del problema empresarial")
+cap(1, "Diagnóstico del diseño del Data Warehouse")
+tabla(["#", "Evidencia en el script", "Problema que revela"], [
+ ("H1", "Tablas creadas vacías, sin proceso de carga", "Los datos del TPS no llegan al análisis"),
+ ("H2", "«Verificar claves naturales contra el TPS»", "Origen no verificado: aparecen inconsistencias graves"),
+ ("H3", "Dimensiones tipo 1 (sin historia)", "Se pierde la historia de clientes y productos"),
+ ("H4", "Tiempo solo a nivel mes", "No hay análisis diario ni semanal"),
+ ("H5", "No hay hecho de inventario", "No se detectan faltantes"),
+ ("H6", "CHECK quantity > 0; el TPS no tiene devoluciones", "Las devoluciones no se registran"),
+ ("H7", "Sin promociones, canal ni metas", "No se mide el cumplimiento ni las campañas"),
+ ("H8", "Email, teléfono y nacimiento en el DW", "Datos personales expuestos (UK GDPR)"),
+ ("H9", "Sin bitácora ni respaldo; CREATE INDEX no re-ejecutable", "Una falla no se detecta ni se recupera"),
+ ("H10", "Existe otro DW (dw_elite_retail_uk)", "Sin requisitos documentados")], "lXX", "Hallazgos en el diseño entregado")
+cap(1, "Diagnóstico de los datos de ventas")
+p(f"Al verificar el TPS, el {Q['ventas_con_algun_problema_pct']} % de las ventas presenta al menos una inconsistencia:")
+tabla(["Tabla", "Problema", "Filas", "%"], [(x["tabla"], x["motivo"], f(x["filas"]), f"{x['pct']} %") for x in Q["problemas"]], "lXrr", "Problemas de calidad detectados por el ETL")
+items(["Inventory Clerks (personal de depósito) registran ventas: falta separación de funciones.", "El TPS no guarda el precio cobrado (solo el de lista): no se miden descuentos ni promociones.",
+       f"{PV['n']} proveedores en {PV['paises']} países, ninguno con más del 2 %: no hay estrategia de compras.",
+       "Las cifras son demasiado uniformes (tiendas, meses, medios de pago varían menos del 3 %): o no hay gestión diferenciada, o los datos no reflejan la realidad."])
+fig("05_calidad.png", "Porcentaje de ventas con problemas de calidad", 0.8)
+cap(1, "Diagrama de Ishikawa")
+fig("diag_ishikawa.png", "Diagrama causa-efecto del problema central")
+cap(1, "Problema central")
+w(r"\begin{center}\fcolorbox{acento}{white}{\parbox{0.9\linewidth}{\vspace{4pt}")
+p("Elite Retail UK no tiene gobierno de datos: el sistema de ventas acepta datos sin controles y no existe un proceso que los integre, valide y entregue a quien decide. "
+  "Por eso la empresa no puede medir el resultado de sus decisiones (tiendas, precios, fidelidad, proveedores) y gestiona a ciegas.")
+w(r"\vspace{2pt}}}\end{center}")
+cap(1, "Objetivos")
+p("Objetivo general: desarrollar un sistema de soporte a decisiones que integre automáticamente los datos de ventas en un Data Warehouse con control de calidad y entregue a cada nivel "
+  "(operativo, táctico y estratégico) los indicadores, análisis y modelos que necesita para decidir.")
+items(["Diagnosticar con enfoque de sistemas las brechas del diseño y de los datos.", "Automatizar la carga TPS → DW con control de calidad y bitácora.",
+       "Analizar estadísticamente qué explica las ventas.", "Evaluar alternativas financieras, de marketing y de optimización.",
+       "Entregar tableros por rol y registrar en tienda los datos que faltaban."], "enumerate")
+cap(1, "Requerimientos de información")
+tabla(["Usuario", "Pregunta que necesita responder"], [("Vendedor", "¿Voy a cumplir mi meta? ¿A qué clientes contacto?"), ("Encargado", "¿Cómo va mi tienda? ¿Qué producto falta?"),
+      ("Compras", "¿Qué proveedores y productos convienen?"), ("Gerente", "¿Qué decisiones mejoran el resultado y cuánto valen?"), ("Administrador", "¿La carga funcionó? ¿Los datos son confiables?")], "lX")
+cap(1, "Indicadores clave (KPIs)")
+tabla(["KPI", "Fórmula", "Valor 2025"], [
+ ("Ventas", "Σ cantidad × precio", f"£ {f(K['ventas'])}"), ("Crecimiento", "2.º semestre / 1.er semestre − 1", f"{K['crecimiento_pct']} %"),
+ ("Ticket promedio", "ventas / transacciones", f"£ {f(K['ticket_promedio'])}"), ("Margen bruto", "(precio − costo) / precio", f"{K['margen_pct']} %"),
+ ("Ventas por m²", "ventas tienda / m²", f"£ {f(T['ventas_m2_min']['ventas_m2'])} – {f(T['ventas_m2_max']['ventas_m2'])}"),
+ ("Calidad del dato", "ventas con advertencia / ventas", f"{Q['ventas_con_algun_problema_pct']} %"), ("Exactitud de inventario", "conteos sin diferencia / conteos", "se mide desde la app")], "lXr", "Indicadores clave")
+cap(1, "Requisitos del sistema")
+p("Resumen: carga nocturna incremental, control de calidad con motivo, bitácora, acceso por rol, registro de inventario y devoluciones, tableros y modelos. Especificación completa en el Anexo A (IEEE 830).")
+
+# ---------------- 4. Fase 2 ----------------
+cap(0, "Fase 2 · Construcción y organización de los datos")
+cap(1, "Fuentes de datos")
+tabla(["Tabla del TPS", "Filas", "Destino en el DW"], [("sales_raw_oltp", "1.000.000", "fact_ventas"), ("customers_master", "100.000", "dim_cliente"),
+      ("products_catalog + product_categories", "2.000 / 10", "dim_producto"), ("supplier_directory", "100", "dim_proveedor"), ("store_locations", "20", "dim_tienda"),
+      ("staff_records", "500", "dim_empleado"), ("inventario_conteos, devoluciones_registradas (nuevas)", "desde la app", "fact_inventario, fact_devoluciones")], "Xrl", "Fuentes y destino")
+p("Único supuesto: las metas de venta (la fuente no las trae) = promedio mensual de cada tienda + 5 %.")
+cap(1, "Integración y limpieza")
+p("ETL automatizado en Python (equivalente a un paquete SSIS con SQL Agent): extrae solo lo nuevo (incremental por txn_id), valida cada fila, rechaza las inválidas (cantidad ≤ 0, referencias inexistentes) "
+  "y marca con ADVERTENCIA las inconsistentes, sin perder ventas reales. Resultado: 1.000.000 de ventas cargadas, 0 rechazadas, 1.223.572 advertencias, en unos 33 segundos; la segunda ejecución carga 0 filas.")
+cap(1, "Modelo de datos")
+fig("diag_estrella.png", "Modelo estrella del docente y hechos agregados", 0.85)
+p("Se conserva íntegro el modelo del docente y se agregan (02_mejoras_propuestas.sql) fecha diaria, fact_inventario, fact_devoluciones, fact_metas, etl_bitacora, etl_rechazos y vistas sin datos personales.")
+cap(1, "Construcción del Data Warehouse")
+p("Capas de datos (nomenclatura de la industria): Bronce = tablas del TPS tal cual; Plata = datos validados por el ETL con advertencias y bitácora; Oro = modelo estrella listo para el análisis y la app.")
+
+# ---------------- 5. Fase 3 ----------------
+cap(0, "Fase 3 · Análisis estadístico y modelización")
+cap(1, "Análisis exploratorio")
+fig("01_ventas_mensuales.png", "Ventas mensuales 2025", 0.85)
+p(f"Las ventas son muy estables: variación mensual de {R['variacion_mensual_cv_pct']} % y crecimiento de {K['crecimiento_pct']} % entre semestres. La mejor y la peor tienda difieren {T['dif_mejor_peor_pct']} %, "
+  f"aunque el tamaño varía ×{T['m2_max_min']}. Se necesita el {R['pareto_productos']['pct_productos_80_ventas']} % de los productos para llegar al 80 % de las ventas.")
+cap(1, "Definición de variables")
+tabla(["Variable", "Tipo", "Fuente"], [("Ventas (£), unidades", "dependiente", "fact_ventas"), ("Tamaño de tienda (m²)", "independiente", "dim_tienda"),
+      ("Mes, día de la semana", "independiente categórica", "dim_tiempo"), ("Precio, costo", "independiente / parámetro", "dim_producto"), ("Presupuesto por categoría", "decisión", "modelo de optimización")], "Xll")
+cap(1, "Regresión 1: tamaño de tienda y ventas")
+p(f"Modelo: ventas = β0 + β1·m² + mes (n = {RT['n']} tienda-mes). R² = {RT['r2']} (ajustado {RT['r2_aj']}), pero β1 = £ {f(RT['coef_m2'])} no es significativo (p = {RT['p_m2']}). "
+  f"El tamaño de la tienda no explica sus ventas; solo influye el mes. Ejemplo: {T['ventas_m2_min']['tienda']} vende £ {f(T['ventas_m2_min']['ventas_m2'])} por m², frente a £ {f(T['ventas_m2_max']['ventas_m2'])} de {T['ventas_m2_max']['tienda']}.")
+fig("04_tamano_vs_ventas.png", "Tamaño de la tienda vs ventas", 0.75)
+cap(1, "Regresión 2: precio y unidades")
+p(f"Modelo log-log por producto (n = {RP['n']}): elasticidad = {RP['elasticidad']}, p = {RP['p']}, R² = {RP['r2']}. {RP['lectura']}. Los precios se fijan sin relación con la demanda.")
+cap(1, "Regresión 3: ventas diarias")
+p(f"Modelo: ventas del día = tendencia + día de la semana (n = {RD['n']}). R² = {RD['r2']}, p = {RD['p_modelo']}: no hay patrón semanal (variación diaria {RD['cv_diario_pct']} %).")
+cap(1, "Interpretación de resultados")
+p("Que casi nada sea significativo es en sí un hallazgo: tiendas, precios, fidelidad y medios de pago rinden igual. O no existe gestión diferenciada, o los datos no reflejan la realidad; en ambos casos las decisiones actuales no se pueden evaluar.")
+cap(1, "Análisis de escenarios")
+p(f"Si los 3 proveedores principales ({', '.join(S['proveedores'])}) suben su costo un 10 %, el margen cae £ {f(S['perdida'])} (a {S['margen_pct_nuevo']} %). El impacto es bajo porque las compras están dispersas.")
+
+# ---------------- 6. Fase 4 ----------------
+cap(0, "Fase 4 · Análisis financiero y de marketing")
+cap(1, "Indicadores financieros")
+tabla(["Indicador", "Valor", "Lectura"], [("Margen bruto", f"{FM['margen_bruto_pct']} %", f"de {MR['min']} % a {MR['max']} % por producto"),
+      ("Ventas por m²", f"£ {f(FM['ventas_por_m2'])}", "muy desigual entre tiendas"), ("Ventas por empleado", f"£ {f(FM['ventas_por_empleado'])}", "no atribuible (95 % en otra tienda)"),
+      ("Productos inactivos vendidos", f"{INA['productos']}", f"{INA['pct']} % de las ventas")], "lrX")
+cap(1, "Evaluación de alternativas de decisión")
+p(f"Método: matriz multicriterio. {AL['criterios']}. Montos estimados con supuestos declarados, a validar en un piloto.")
+tabla(["Alternativa", "Inversión £", "Beneficio £/año", "ROI", "Puntaje"], [(x["alternativa"], f(x["inversion"]), f(x["beneficio"]), f"{f(x['roi_pct'])} %", x["puntaje"]) for x in AL["tabla"]], "Xrrrr", "Matriz de decisión")
+items([f"{x['alternativa']}: {x['supuesto']}." for x in AL["tabla"]])
+fig("07_alternativas.png", "Puntaje por alternativa", 0.85)
+cap(1, "Impacto financiero de las decisiones")
+p(f"Mejor alternativa: «{AL['tabla'][0]['alternativa']}». No es la de mayor ROI, pero combina ROI alto, bajo riesgo y facilidad, y corrige la causa raíz que hoy impide medir las demás. "
+  f"Recuperar el 10 % del gasto de los clientes «en riesgo» equivale a unas £ {f(seg['En riesgo (eran buenos)']['ventas'] * .1)}.")
+cap(1, "Análisis de clientes y segmentación")
+fig("06_rfm.png", "Segmentos RFM: porcentaje de ventas", 0.75)
+tabla(["Segmento", "Clientes", "% ventas", "Decisión"], [(s["segmento"], f(s["clientes"]), f"{s['pct_ventas']} %", {"Campeones": "programa VIP, preventa",
+      "En riesgo (eran buenos)": "contacto del vendedor + incentivo", "Necesitan atención": "campaña por email", "Nuevos / prometedores": "incentivo a la segunda compra",
+      "Perdidos": "campaña masiva de bajo costo"}.get(s["segmento"], "")) for s in R["segmentos"]], "lrrX", "Segmentación RFM y acción")
+cap(1, "Indicadores de marketing")
+tabla(["Indicador", "Valor"], [("Gasto anual por cliente", f"£ {f(FM['gasto_anual_cliente'])}"), ("Frecuencia media", f"{FM['frecuencia_media']} compras/año"),
+      ("Retención (ambos semestres)", f"{FM['retencion_pct']} %"), ("CLV (valor de vida del cliente)", f"£ {f(FM['clv'])}"),
+      ("Top 20 % de clientes", f"{R['pct_ventas_top20_clientes']} % de las ventas")] + [(f"Gasto por cliente {x['nivel']}", f"£ {f(x['ventas_por_cliente'])}") for x in R["fidelidad"]], "Xr")
+p(f"{FM['clv_supuesto']}. El gasto por cliente es casi idéntico en todos los niveles de fidelidad: el programa no diferencia a los clientes.")
+cap(1, "Oportunidades comerciales")
+items(["Rediseñar la fidelidad con beneficios reales por nivel.", f"Reactivar a los {f(seg['En riesgo (eran buenos)']['clientes'])} clientes en riesgo.",
+       "Depurar el catálogo (productos inactivos) y la base de clientes (emails repetidos).", "Medir promociones guardando el precio cobrado."])
+
+# ---------------- 7. Fase 5 ----------------
+cap(0, "Fase 5 · Optimización y toma de decisiones")
+cap(1, "Problema de decisión")
+p(f"Repartir £ {f(O['presupuesto'])} de promoción entre las 10 categorías para maximizar el margen neto.")
+cap(1, "Variables y restricciones")
+items(["Variable: x_i = £ invertidos en la categoría i.", f"Objetivo: max Σ (2 · margen_i − 1) · x_i.", f"Restricciones: Σ x_i ≤ {f(O['presupuesto'])}; 25.000 ≤ x_i ≤ 100.000.", f"Supuesto: {O['supuesto']}."])
+cap(1, "Modelo de optimización")
+p("Programación lineal resuelta con el método HiGHS (scipy.optimize.linprog), equivalente a Excel Solver.")
+tabla(["Categoría", "Margen %", "Presupuesto £"], [(r["categoria"], r["margen_pct"], f(r["presupuesto"])) for r in O["reparto"]], "Xrr", "Reparto óptimo del presupuesto")
+cap(1, "Mejor alternativa")
+p(f"Margen neto óptimo £ {f(O['margen_neto_optimo'])} frente a £ {f(O['margen_neto_uniforme'])} con reparto igual. Se priorizan: " + ", ".join(r["categoria"] for r in O["reparto"] if r["presupuesto"] > 25000) + ".")
+
+# ---------------- 8. Fase 6 ----------------
+cap(0, "Fase 6 · Integración y solución de Business Intelligence")
+cap(1, "Arquitectura de la solución")
+fig("diag_arquitectura.png", "Arquitectura: TPS → ETL → Data Warehouse → aplicación → decisión")
+cap(1, "Actores")
+tabla(["Actor", "Descripción"], [("Vendedor", "registra ventas y consulta su desempeño y clientes"), ("Encargado de tienda", "controla la meta de la tienda y registra conteos y devoluciones"),
+ ("Jefe de compras", "analiza proveedores, categorías y modelos"), ("Gerente general", "consulta KPIs, modelos y decide entre alternativas"), ("Administrador", "supervisa la carga y la calidad de datos"),
+ ("Programador de tareas", "dispara la carga nocturna del ETL (02:00)")], "lX", "Actores del sistema")
+cap(1, "Lista de casos de uso priorizada")
+tabla(["CU", "Nombre", "Actor", "Prioridad"], [("CU02", "Consultar desempeño y meta", "Vendedor / Encargado", "Alta"), ("CU03", "Consultar clientes a contactar", "Vendedor", "Media"),
+ ("CU04", "Registrar conteo de inventario", "Encargado", "Alta"), ("CU05", "Registrar devolución", "Encargado", "Media"), ("CU06", "Analizar proveedores y categorías", "Jefe de compras", "Media"),
+ ("CU07", "Consultar KPIs y calidad de datos", "Gerente general", "Alta"), ("CU08", "Evaluar alternativas de decisión", "Gerente general", "Alta"), ("CU09", "Consultar modelos estadísticos", "Gerente / Compras", "Media"),
+ ("CU10", "Ejecutar carga ETL", "Administrador / Programador", "Alta"), ("CU11", "Revisar bitácora y control de calidad", "Administrador", "Media"), ("CU12", "Validar permiso del rol", "(incluido)", "Alta")], "llXc", "Casos de uso priorizados")
+cap(1, "Especificación: CU04 Registrar conteo de inventario")
+tabla(["Campo", "Contenido"], [("Actor", "Encargado de tienda"), ("Propósito", "registrar el stock contado para compararlo con el del sistema"),
+ ("Precondición", "sesión iniciada con rol encargado (incluye CU12)"), ("Flujo principal", "1. elige producto; 2. escribe cantidad contada; 3. el sistema guarda el conteo en el TPS; 4. el ETL lo carga a fact_inventario; 5. se muestra la diferencia"),
+ ("Alternativo", "cantidad negativa o producto inexistente: el sistema rechaza y muestra el motivo"), ("Postcondición", "conteo guardado y diferencia visible en el tablero")], "lX", "Especificación del caso de uso CU04")
+cap(1, "Diagrama de casos de uso")
+fig("uml_casos_uso.png", "Diagrama de casos de uso (UML 2.5, Enterprise Architect)", 0.95)
+cap(1, "Diagrama de secuencia")
+fig("uml_secuencia.png", "Secuencia: registrar un conteo de inventario (UML 2.5)")
+cap(1, "Diagrama de actividad")
+fig("uml_actividad_etl.png", "Actividad: carga nocturna del ETL (UML 2.5)", 0.85)
+cap(1, "Diagrama de componentes")
+fig("uml_componentes.png", "Componentes de la solución (UML 2.5)")
+cap(1, "Diagrama de despliegue")
+fig("uml_despliegue.png", "Despliegue: nodos, entornos y artefactos (UML 2.5)")
+cap(1, "Diagrama de clases del Data Warehouse")
+fig("uml_clases_dw.png", "Modelo lógico estrella como clases «table» (UML 2.5)")
+cap(1, "Diagrama de paquetes")
+fig("uml_paquetes.png", "Organización en paquetes (UML 2.5)", 0.8)
+cap(1, "Aplicación por rol")
+tabla(["Rol", "Nivel", "Qué ve y decide"], [("Vendedor", "operativo", "ventas vs meta, clientes a contactar"), ("Encargado", "operativo/táctico", "meta de la tienda; registra conteos y devoluciones"),
+      ("Compras", "táctico", "proveedores, categorías, inactivos, precio vs demanda"), ("Gerente", "estratégico", "KPIs, calidad, finanzas, matriz, modelos"), ("Administrador", "técnico", "bitácora, calidad, ejecutar carga")], "llX", "Roles y nivel de decisión")
+for img, c in [("app_gerente.jpg", "Gerente: resumen ejecutivo"), ("app_finanzas.jpg", "Gerente: finanzas y matriz de decisión"), ("app_vendedor.jpg", "Vendedor: desempeño y clientes a contactar"),
+               ("app_encargado.jpg", "Encargado: tienda, rotación y conteos"), ("app_compras.jpg", "Compras: proveedores y categorías"), ("app_admin.jpg", "Administrador: bitácora y control de calidad")]:
+    fig(img, c)
+cap(1, "Visualización de KPIs")
+p("Cada pantalla abre con una franja de KPIs, gráficos de apoyo y una sección de hallazgos o decisiones. Base visual: Tabler (código abierto, MIT) con identidad propia; funciona sin internet.")
+cap(1, "Plan de continuidad")
+p("Resumen: bitácora con estado, ETL incremental e idempotente, respaldo diario, servidor alterno; RTO 4 h y RPO 24 h. Plan completo en el Anexo B (ISO 22301).")
+
+# ---------------- 9. conclusiones ----------------
+cap(0, "Conclusiones y recomendaciones")
+cap(1, "Conclusiones")
+items([f"El problema no era la falta de datos, sino que no eran confiables ni llegaban a quien decide ({Q['ventas_con_algun_problema_pct']} % de ventas con alguna advertencia).",
+       "El sistema integra 1 millón de ventas en segundos, marca cada problema y entrega a cada rol lo que necesita.",
+       "El tamaño de la tienda, el precio y el nivel de fidelidad no explican las ventas: las decisiones actuales no tienen efecto medible."])
+cap(1, "Recomendaciones")
+items(["Validar en caja empleado + tienda + producto activo (mejor alternativa de la matriz).", f"Revisar las tiendas grandes con baja venta por m² (×{T['m2_max_min']} de tamaño, mismas ventas).",
+       "Rediseñar el programa de fidelidad.", f"Consolidar proveedores ({PV['n']} en {PV['paises']} países) y depurar catálogo y clientes.", "Piloto de 3 meses midiendo con el DW."], "enumerate")
+cap(1, "Limitaciones y trabajo futuro")
+items(["El dataset es sintético y muy uniforme; no trae metas ni precio cobrado.", "Los montos de la matriz de decisión son supuestos a validar.", "Trabajo futuro: historia de cambios (SCD2), pronóstico de demanda e integración con el TPS en tiempo real."])
+
+# ---------------- bibliografía ----------------
+w(r"\begin{thebibliography}{9}\addcontentsline{toc}{chapter}{Bibliografía}")
+for k, b in [("chapman", "Chapman, P. et al. (2000). CRISP-DM 1.0: Step-by-step data mining guide. SPSS."),
+             ("chicaiza", "Chicaiza Palate, C. (2022). Desarrollo de una propuesta de inteligencia de negocios en el área de ventas de la empresa Amnufarvet utilizando la metodología Kimball. UNACH."),
+             ("ieee830", "IEEE (1998). IEEE Std 830-1998: Recommended Practice for Software Requirements Specifications."),
+             ("iso22301", "ISO (2019). ISO 22301:2019 Security and resilience — Business continuity management systems — Requirements."),
+             ("kimball", "Kimball, R. y Ross, M. (2013). The Data Warehouse Toolkit (3.ª ed.). Wiley."),
+             ("oliveira", "Oliveira, N. F. (2021). Tesis de maestría (modelo combinado de minería de datos y data warehousing). ISCTE – Instituto Universitário de Lisboa. https://repositorio.iscte-iul.pt/bitstream/10071/23699/1/master_nicole_furtado_oliveira.pdf"),
+             ("schwaber", "Schwaber, K. y Sutherland, J. (2020). La Guía de Scrum."),
+             ("taylson", "Taylson, N. (2025). Elite Retail Transaction Dataset – UK [Dataset]. Kaggle. CC BY 4.0.")]:
+    w(rf"\bibitem{{{k}}} {e(b)}")
+w(r"\end{thebibliography}")
+
+# ---------------- anexos ----------------
+w(r"\appendix")
+cap(0, "Especificación de requisitos (IEEE 830)")
+cap(1, "Introducción")
+items(["Propósito: definir los requisitos del sistema de soporte a decisiones de Elite Retail UK.", "Alcance: carga TPS → DW con control de calidad, análisis y aplicación por rol. No modifica el TPS (RF-08 queda propuesto).",
+       "Definiciones: TPS, DW, ETL, KPI, RTO (tiempo de recuperación), RPO (pérdida máxima de datos).", "Referencias: IEEE 830-1998, ISO 22301:2019, script del docente, dataset oficial."])
+cap(1, "Descripción general")
+items(["Perspectiva: se ubica entre el TPS y los usuarios de negocio (figura de arquitectura).", "Funciones: integrar, validar, almacenar, analizar, mostrar por rol, registrar inventario y devoluciones.",
+       "Usuarios: vendedor y encargado (uso diario), compras (semanal), gerente (mensual), administrador (técnico).", "Restricciones: SQL Server; UK GDPR; servidor local.",
+       "Supuestos: el TPS está disponible cada noche; metas = promedio + 5 % hasta que la empresa defina las suyas."])
+cap(1, "Requisitos específicos")
+tabla(["ID", "Requisito", "Prioridad", "Verificación"], [
+ ("RF-01", "Carga nocturna incremental TPS → DW", "Alta", "2.ª ejecución = 0 filas"), ("RF-02", "Rechazar inválidas y marcar inconsistentes con motivo", "Alta", "tabla etl_rechazos"),
+ ("RF-03", "Bitácora de cada carga", "Alta", "etl_bitacora OK/ERROR"), ("RF-04", "Acceso por rol", "Alta", "rol sin permiso → error 403"),
+ ("RF-05", "Registrar conteos y devoluciones", "Media", "aparece en el DW tras la carga"), ("RF-06", "KPIs, calidad, modelos y matriz", "Alta", "pantallas del gerente"),
+ ("RF-07", "Ejecutar la carga desde la app", "Media", "botón del administrador"), ("RF-08", "(Propuesto) validar en caja empleado, tienda y producto activo", "Alta", "0 % de esas advertencias"),
+ ("RNF-01", "Cargar 1 millón de ventas en < 5 min", "Alta", "medido ~33 s"), ("RNF-02", "Contraseñas con hash; análisis sin datos personales", "Alta", "tabla usuarios, vista anónima"),
+ ("RNF-03", "ETL idempotente", "Alta", "re-ejecución probada"), ("RNF-04", "RTO < 4 h, RPO ≤ 24 h", "Alta", "simulacro semestral"),
+ ("RNF-05", "Funciona sin internet", "Media", "librerías locales")], "lXll", "Requisitos funcionales y no funcionales")
+
+cap(0, "Plan de continuidad del negocio (ISO 22301)")
+p("Estructura según el ciclo PDCA: contexto (cl. 4), liderazgo (cl. 5), planificación (cl. 6), operación (cl. 8), evaluación (cl. 9) y mejora (cl. 10).")
+cap(1, "Contexto, alcance y roles")
+tabla(["Rol", "Responsabilidad"], [("Gerente general", "aprueba el plan y los recursos"), ("Administrador del DW", "respaldos, cargas y recuperación"),
+      ("Analista de BI", "valida datos y tableros tras recuperar"), ("Encargados de tienda", "registro manual temporal si la app no está disponible")], "lX")
+cap(1, "Análisis de impacto (BIA)")
+tabla(["Proceso", "Impacto si se detiene", "RTO", "RPO"], [("TPS de ventas", "no se puede vender", "1 h", "0"), ("ETL nocturno", "decisiones con datos de ayer", "4 h", "24 h"),
+      ("Data Warehouse", "sin tableros ni análisis", "4 h", "24 h"), ("Aplicación por rol", "sin consultas ni registros", "8 h", "24 h")], "lXll", "Análisis de impacto en el negocio")
+cap(1, "Evaluación de riesgos")
+tabla(["Riesgo", "Prob.", "Impacto", "Tratamiento"], [("Falla de la carga", "media", "medio", "bitácora ERROR, re-ejecución idempotente"), ("Caída del servidor", "baja", "alto", "respaldo diario + servidor alterno"),
+      ("Datos inconsistentes", "alta", "alto", "validaciones del ETL, corrección en origen"), ("Acceso indebido", "media", "alto", "roles, hash, vista anónima"), ("Ransomware", "baja", "alto", "copia fuera de línea semanal")], "lllX", "Riesgos y tratamiento")
+cap(1, "Procedimiento de recuperación")
+items(["Detectar (bitácora en ERROR o DW sin respuesta).", "Comunicar al gerente y a las tiendas.", "Restaurar el último respaldo en el servidor alterno.",
+       "Re-ejecutar el ETL (carga solo lo pendiente).", "Validar filas y KPIs contra el día anterior.", "Cerrar el incidente y registrar la lección aprendida."], "enumerate")
+cap(1, "Evaluación y mejora")
+p("Simulacro de restauración cada semestre. Indicadores: tiempo real de recuperación vs RTO, cargas fallidas por mes, % de ventas con advertencias. Las no conformidades generan acciones correctivas (PDCA).")
+
+cap(0, "Manual de uso de la aplicación")
+items(["Abrir Docker Desktop (contenedor elite_mssql encendido).", "Ejecutar: .venv/bin/python app/servidor.py y abrir http://localhost:8800.",
+       "Elegir el rol de prueba e ingresar la contraseña (archivo .env, no se comparte).", "Vendedor: revisar la meta y la lista de clientes a contactar.",
+       "Encargado: en «Registrar en tienda», buscar el producto, ingresar stock del sistema y contado, y pulsar Registrar.",
+       "Administrador: en «Sistema», pulsar «Ejecutar carga ahora» y revisar la bitácora.", "Gerente: recorrer Resumen, Calidad, Finanzas y Modelos."], "enumerate")
+
+cap(0, "Archivos del proyecto")
+tabla(["Carpeta / archivo", "Contenido"], [("sql/", "script original del docente y mejoras"), ("datos/cargar_tps_oficial.py", "carga del dataset oficial en el TPS"),
+      ("etl/etl_elite_retail.py", "ETL incremental con control de calidad"), ("analisis/analisis.py", "KPIs, regresiones, RFM, alternativas y optimización"),
+      ("app/", "aplicación web por rol"), ("informe/", "informe, presentación, guía de defensa y diagramas")], "lX")
+w(r"\end{document}")
+
+open(f"{OUT}/informe.tex", "w").write("\n".join(L))
+r = subprocess.run(["tectonic", "-X", "compile", "informe.tex"], cwd=OUT, capture_output=True, text=True)
+print(r.stdout[-1500:], r.stderr[-3000:])
+if os.path.exists(f"{OUT}/informe.pdf"): shutil.copy(f"{OUT}/informe.pdf", f"{B}/informe/Informe_Elite_Retail_LaTeX.pdf"); print("PDF listo")

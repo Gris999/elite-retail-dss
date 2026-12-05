@@ -1,0 +1,46 @@
+# Changelog
+
+Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones: [SemVer](https://semver.org/lang/es/).
+Los commits siguen [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/): `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `ci:`, `chore:`.
+
+## [1.2.0] - 2026-12-05 · Sin `sa` y accesibilidad
+
+### Seguridad
+- La app, el ETL y el análisis ya no usan `sa`: usan `app_elite` y `etl_elite` (este último sin permisos para crear o borrar objetos). `sa` queda solo para instalar (`datos/preparar_base.py`).
+
+### Accesibilidad (WCAG 2.1 AA)
+- Etiquetas asociadas a los campos, enlace "Saltar al contenido", foco visible, `aria-current`, `aria-live`, texto alternativo en los gráficos y lista de productos usable con teclado.
+- Auditoría automática con axe-core: 0 incumplimientos en 16 vistas (`tests/accesibilidad/`).
+
+### Corregido
+- Segmentación RFM reproducible: el orden de la consulta ahora es fijo, así los empates de los cuartiles no cambian entre corridas.
+
+## [1.1.0] - 2026-12-05 · Calidad y seguridad
+
+### Seguridad
+- La app web usa el usuario de base `app_elite` con mínimo privilegio (`sql/03_usuario_app.sql`, `datos/preparar_base.py`): solo lee, escribe solo conteos y devoluciones y no ve datos personales.
+- Token CSRF obligatorio (`X-CSRF-Token`) en toda escritura.
+- HTTPS con Caddy en Docker Compose; HSTS y cookie `Secure` con `APP_HTTPS=1`.
+- CSP estricta sin `'unsafe-inline'`: el JavaScript y el CSS salen del HTML (`app/static/app.js`, `app/static/app.css`).
+- Escape HTML de los datos en el frontend (corrige un XSS por el motivo de devolución).
+- Límite de 5 intentos de login cada 5 minutos; cookie HttpOnly y SameSite con expiración de 8 h; cabeceras de seguridad.
+- La configuración sale de variables de entorno; la app no arranca sin `APP_SECRET`. Se agrega `.env.example`.
+
+### Agregado
+- Validación de entradas en el backend (`app/seguridad.py`).
+- Errores con formato uniforme `{codigo, error}`.
+- `/api/salud` y la API versionada `/api/v1`.
+- Caché de 10 min para las lecturas del DW, que se vacía al correr el ETL.
+- Pruebas automatizadas: unitarias, de API, de tableros, del contrato OpenAPI y de integración con SQL Server.
+- Documentación de la API en `docs/openapi.yaml`.
+- `Dockerfile`, `docker-compose.yml`, `requirements*.txt` con versiones fijas y CI en GitHub Actions.
+- `CALIDAD.md` con la evidencia ISO/IEC 25010.
+
+### Cambiado
+- Código formateado a PEP 8 con `ruff format`, linter `ruff` sin errores y funciones divididas en partes de unas 40 líneas.
+
+## [1.0.0] - 2026-12-04 · Entrega del caso
+- ETL del TPS al DW con rechazos y advertencias, bitácora y carga idempotente.
+- Análisis: regresiones, RFM, CLV, matriz de decisión y programación lineal.
+- Aplicación web por rol (Tabler + Chart.js).
+- Informe en LaTeX con diagramas UML 2.5 hechos en Enterprise Architect.

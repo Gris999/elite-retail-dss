@@ -1,0 +1,44 @@
+# Levanta todo con:  docker compose up -d   (requiere un archivo .env, ver .env.example)
+# Luego abrir https://localhost  (HTTP redirige a HTTPS)
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: elite_mssql
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
+    ports:
+      - "14333:1433"
+    volumes:
+      - mssql_datos:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+  app:
+    build: .
+    env_file: .env
+    environment:
+      MSSQL_HOST: mssql
+      MSSQL_PORT: "1433"
+      APP_HOST: 0.0.0.0
+      APP_HTTPS: "1"
+    expose:
+      - "8800"   # solo dentro de la red de Docker: se entra por HTTPS (caddy)
+    depends_on:
+      mssql:
+        condition: service_healthy
+  caddy:
+    image: caddy:2
+    ports:
+      - "443:443"
+      - "80:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_datos:/data
+    depends_on:
+      - app
+volumes:
+  mssql_datos:
+  caddy_datos:

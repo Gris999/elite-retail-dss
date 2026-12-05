@@ -1,0 +1,154 @@
+openapi: 3.0.3
+info:
+  title: Elite Retail UK · Sistema de soporte a decisiones
+  version: 1.0.0
+  description: |
+    API de la aplicación por rol. Todas las rutas existen como `/api/v1/...` (versión estable) y `/api/...` (alias).
+    Autenticación por cookie de sesión (HttpOnly, SameSite=Lax). Toda escritura exige la cabecera `X-CSRF-Token`
+    con el valor `csrf` que devuelven `/login` y `/yo`. Los errores siempre tienen la forma `{codigo, error}`.
+servers:
+  - url: /api/v1
+components:
+  securitySchemes:
+    sesion: {type: apiKey, in: cookie, name: session}
+    csrf: {type: apiKey, in: header, name: X-CSRF-Token}
+  schemas:
+    Error:
+      type: object
+      required: [codigo, error]
+      properties: {codigo: {type: integer, example: 403}, error: {type: string, example: Sin permiso para este rol}}
+    Usuario:
+      type: object
+      properties:
+        usuario: {type: string}
+        rol: {type: string, enum: [vendedor, encargado, compras, gerente, admin]}
+        nombre: {type: string}
+        store_id: {type: integer, nullable: true}
+        staff_id: {type: integer, nullable: true}
+        csrf: {type: string, description: Token para las cabeceras X-CSRF-Token}
+    Ok:
+      type: object
+      properties: {ok: {type: boolean}, mensaje: {type: string}}
+    Tablero:
+      type: object
+      description: Datos del tablero del rol (series, tablas y resultados de los modelos). `corte` = fecha de los datos.
+      additionalProperties: true
+  responses:
+    E400: {description: Datos inválidos, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    E401: {description: No autenticado, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    E403: {description: Sin permiso para el rol o token CSRF inválido, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    E429: {description: Demasiados intentos de login (5 en 5 minutos), content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+    Tablero: {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Tablero'}}}}
+security:
+  - sesion: []
+paths:
+  /salud:
+    get:
+      summary: Health check (conexión a la base)
+      security: []
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {type: object, properties: {estado: {type: string, example: ok}}}}}}
+        '503': {description: Sin base de datos}
+  /login:
+    post:
+      summary: Iniciar sesión (RF-04)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [usuario, clave], properties: {usuario: {type: string, maxLength: 40}, clave: {type: string, format: password}}}
+      responses:
+        '200': {description: Sesión iniciada, content: {application/json: {schema: {$ref: '#/components/schemas/Usuario'}}}}
+        '401': {$ref: '#/components/responses/E401'}
+        '429': {$ref: '#/components/responses/E429'}
+  /logout:
+    post:
+      summary: Cerrar sesión
+      security: [{sesion: [], csrf: []}]
+      responses:
+        '200': {description: OK}
+        '403': {$ref: '#/components/responses/E403'}
+  /yo:
+    get:
+      summary: Usuario de la sesión actual
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Usuario'}}}}
+        '401': {$ref: '#/components/responses/E401'}
+  /vendedor:
+    get:
+      summary: Tablero del vendedor (ventas vs meta, clientes a contactar) · RF-06 · CU02, CU03
+      responses: {'200': {$ref: '#/components/responses/Tablero'}, '401': {$ref: '#/components/responses/E401'}, '403': {$ref: '#/components/responses/E403'}}
+  /encargado:
+    get:
+      summary: Tablero del encargado de tienda (meta, rotación, conteos, devoluciones) · RF-06 · CU02
+      responses: {'200': {$ref: '#/components/responses/Tablero'}, '401': {$ref: '#/components/responses/E401'}, '403': {$ref: '#/components/responses/E403'}}
+  /compras:
+    get:
+      summary: Tablero de compras (proveedores, categorías, precio vs demanda) · RF-06 · CU06, CU09
+      responses: {'200': {$ref: '#/components/responses/Tablero'}, '401': {$ref: '#/components/responses/E401'}, '403': {$ref: '#/components/responses/E403'}}
+  /gerente:
+    get:
+      summary: Tablero del gerente (KPIs, calidad, finanzas, matriz, modelos) · RF-06 · CU07, CU08, CU09
+      responses: {'200': {$ref: '#/components/responses/Tablero'}, '401': {$ref: '#/components/responses/E401'}, '403': {$ref: '#/components/responses/E403'}}
+  /admin:
+    get:
+      summary: Estado del sistema (bitácora, rechazos, tablas, pendientes) · RF-03 · CU11
+      responses: {'200': {$ref: '#/components/responses/Tablero'}, '401': {$ref: '#/components/responses/E401'}, '403': {$ref: '#/components/responses/E403'}}
+  /admin/etl:
+    post:
+      summary: Ejecutar la carga ETL ahora · RF-07 · CU10 (solo admin)
+      security: [{sesion: [], csrf: []}]
+      responses:
+        '200': {description: Resultado de la carga, content: {application/json: {schema: {type: object, properties: {ok: {type: boolean}, salida: {type: string}}}}}}
+        '403': {$ref: '#/components/responses/E403'}
+  /producto:
+    get:
+      summary: Buscar producto por SKU o nombre (máx. 8 resultados)
+      parameters:
+        - {name: q, in: query, required: true, schema: {type: string, maxLength: 50}}
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: {type: array, items: {type: object, properties: {product_id: {type: integer}, sku_code: {type: string}, product_name: {type: string}}}}
+        '400': {$ref: '#/components/responses/E400'}
+  /conteo:
+    post:
+      summary: Registrar conteo de inventario · RF-05 · CU04 (encargado)
+      security: [{sesion: [], csrf: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [product_id, stock_sistema, stock_contado]
+              properties:
+                product_id: {type: integer, minimum: 1, maximum: 100000}
+                stock_sistema: {type: integer, minimum: 0, maximum: 100000}
+                stock_contado: {type: integer, minimum: 0, maximum: 100000}
+      responses:
+        '200': {description: Guardado, content: {application/json: {schema: {$ref: '#/components/schemas/Ok'}}}}
+        '400': {$ref: '#/components/responses/E400'}
+        '403': {$ref: '#/components/responses/E403'}
+  /devolucion:
+    post:
+      summary: Registrar devolución · RF-05 · CU05 (encargado)
+      security: [{sesion: [], csrf: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [product_id, quantity]
+              properties:
+                product_id: {type: integer, minimum: 1, maximum: 100000}
+                quantity: {type: integer, minimum: 1, maximum: 100000}
+                motivo: {type: string, enum: [Producto dañado, No era lo pedido, Llegó tarde, Cliente cambió de opinión]}
+      responses:
+        '200': {description: Guardado, content: {application/json: {schema: {$ref: '#/components/schemas/Ok'}}}}
+        '400': {$ref: '#/components/responses/E400'}
+        '403': {$ref: '#/components/responses/E403'}

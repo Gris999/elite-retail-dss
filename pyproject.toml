@@ -1,0 +1,22 @@
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+extend-exclude = ["_archivo_version_anterior", "informe/latex"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "S", "C90"]
+ignore = ["E731", "S101", "S608"]  # S608: SQL fijo o tablas de una lista interna, nunca datos del usuario
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["app", "tests"]
+markers = ["integracion: requiere SQL Server con los datos cargados (ELITE_DB=1)"]
+
+[tool.ruff.lint.pycodestyle]
+max-line-length = 200  # el código se formatea a 140; solo el texto SQL dentro de cadenas llega a 200

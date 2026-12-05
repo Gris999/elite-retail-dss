@@ -1,0 +1,122 @@
+REGRESIÓN 1 · ventas mensuales por tienda
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                 ventas   R-squared:                       0.732
+Model:                            OLS   Adj. R-squared:                  0.711
+Method:                 Least Squares   F-statistic:                     33.60
+Date:                Sat, 05 Dec 2026   Prob (F-statistic):           3.58e-53
+Time:                        14:44:39   Log-Likelihood:                -3546.9
+No. Observations:                 240   AIC:                             7132.
+Df Residuals:                     221   BIC:                             7198.
+Df Model:                          18                                         
+Covariance Type:            nonrobust                                         
+===============================================================================================
+                                  coef    std err          t      P>|t|      [0.025      0.975]
+-----------------------------------------------------------------------------------------------
+Intercept                    3.686e+07   2.31e+05    159.458      0.000    3.64e+07    3.73e+07
+C(tipo)[T.Online Warehouse] -3.268e+04   1.26e+05     -0.260      0.795    -2.8e+05    2.15e+05
+C(tipo)[T.Supermarket]       1.769e+04    1.2e+05      0.147      0.883   -2.19e+05    2.54e+05
+C(region)[T.East]             2.69e+05   1.64e+05      1.638      0.103   -5.47e+04    5.93e+05
+C(region)[T.North]           1.796e+05   1.63e+05      1.101      0.272   -1.42e+05    5.01e+05
+C(region)[T.South]           1.685e+05   1.69e+05      0.999      0.319   -1.64e+05    5.01e+05
+C(region)[T.West]            9.722e+04   1.49e+05      0.652      0.515   -1.97e+05    3.91e+05
+C(mes)[T.10]                -3.146e+05   2.09e+05     -1.506      0.134   -7.26e+05    9.71e+04
+C(mes)[T.11]                -1.422e+06   2.09e+05     -6.804      0.000   -1.83e+06   -1.01e+06
+C(mes)[T.12]                -1.519e+06   2.09e+05     -7.270      0.000   -1.93e+06   -1.11e+06
+C(mes)[T.2]                 -3.855e+06   2.09e+05    -18.450      0.000   -4.27e+06   -3.44e+06
+C(mes)[T.3]                 -2.892e+05   2.09e+05     -1.384      0.168   -7.01e+05    1.23e+05
+C(mes)[T.4]                  -1.36e+06   2.09e+05     -6.508      0.000   -1.77e+06   -9.48e+05
+C(mes)[T.5]                 -1.083e+05   2.09e+05     -0.518      0.605    -5.2e+05    3.03e+05
+C(mes)[T.6]                 -1.476e+06   2.09e+05     -7.065      0.000   -1.89e+06   -1.06e+06
+C(mes)[T.7]                 -1.293e+05   2.09e+05     -0.619      0.537   -5.41e+05    2.82e+05
+C(mes)[T.8]                 -2.425e+05   2.09e+05     -1.161      0.247   -6.54e+05    1.69e+05
+C(mes)[T.9]                  -1.21e+06   2.09e+05     -5.793      0.000   -1.62e+06   -7.99e+05
+m2_miles                    -6119.6044   1.09e+04     -0.564      0.573   -2.75e+04    1.53e+04
+==============================================================================
+Omnibus:                        0.795   Durbin-Watson:                   2.003
+Prob(Omnibus):                  0.672   Jarque-Bera (JB):                0.510
+Skew:                           0.053   Prob(JB):                        0.775
+Kurtosis:                       3.199   Cond. No.                         128.
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+
+REGRESIÓN 2 · log(unidades) ~ log(precio) + categoría
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                     lq   R-squared:                       0.005
+Model:                            OLS   Adj. R-squared:                 -0.000
+Method:                 Least Squares   F-statistic:                    0.9255
+Date:                Sat, 05 Dec 2026   Prob (F-statistic):              0.508
+Time:                        14:44:39   Log-Likelihood:                 3107.1
+No. Observations:                2000   AIC:                            -6192.
+Df Residuals:                    1989   BIC:                            -6131.
+Df Model:                          10                                         
+Covariance Type:            nonrobust                                         
+=======================================================================================================
+                                          coef    std err          t      P>|t|      [0.025      0.975]
+-------------------------------------------------------------------------------------------------------
+Intercept                               8.5637      0.028    306.101      0.000       8.509       8.619
+C(category_name)[T.Beauty]             -0.0041      0.005     -0.802      0.423      -0.014       0.006
+C(category_name)[T.Clothing]            0.0072      0.005      1.374      0.170      -0.003       0.018
+C(category_name)[T.Electronics]         0.0030      0.005      0.596      0.551      -0.007       0.013
+C(category_name)[T.Footwear]            0.0061      0.005      1.174      0.240      -0.004       0.016
+C(category_name)[T.Furniture]          -0.0028      0.005     -0.552      0.581      -0.013       0.007
+C(category_name)[T.Groceries]          -0.0002      0.005     -0.043      0.966      -0.011       0.010
+C(category_name)[T.Home Appliances]     0.0029      0.005      0.564      0.573      -0.007       0.013
+C(category_name)[T.Sports]              0.0049      0.005      0.965      0.334      -0.005       0.015
+C(category_name)[T.Toys]                0.0016      0.005      0.315      0.753      -0.008       0.012
+lp                                  -3.862e-06      0.004     -0.001      0.999      -0.008       0.008
+==============================================================================
+Omnibus:                       10.020   Durbin-Watson:                   1.755
+Prob(Omnibus):                  0.007   Jarque-Bera (JB):               10.009
+Skew:                          -0.163   Prob(JB):                      0.00671
+Kurtosis:                       3.119   Cond. No.                         167.
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+
+REGRESIÓN 3 · ventas diarias ~ día + mes
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                      v   R-squared:                       0.072
+Model:                            OLS   Adj. R-squared:                  0.026
+Method:                 Least Squares   F-statistic:                     1.580
+Date:                Sat, 05 Dec 2026   Prob (F-statistic):             0.0672
+Time:                        14:44:39   Log-Likelihood:                -5287.0
+No. Observations:                 364   AIC:                         1.061e+04
+Df Residuals:                     346   BIC:                         1.068e+04
+Df Model:                          17                                         
+Covariance Type:            nonrobust                                         
+=======================================================================================
+                          coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------------
+Intercept            2.367e+07   1.11e+05    214.015      0.000    2.35e+07    2.39e+07
+C(dia)[T.Monday]     3.888e+05   9.91e+04      3.926      0.000    1.94e+05    5.84e+05
+C(dia)[T.Saturday]   7.954e+04    9.9e+04      0.803      0.422   -1.15e+05    2.74e+05
+C(dia)[T.Sunday]     2.298e+05    9.9e+04      2.321      0.021     3.5e+04    4.25e+05
+C(dia)[T.Thursday]   1.408e+05    9.9e+04      1.423      0.156   -5.38e+04    3.35e+05
+C(dia)[T.Tuesday]     1.23e+05   9.91e+04      1.242      0.215   -7.18e+04    3.18e+05
+C(dia)[T.Wednesday]  9.366e+04    9.9e+04      0.946      0.345   -1.01e+05    2.88e+05
+C(mes)[T.10]         -2.03e+05   1.28e+05     -1.584      0.114   -4.55e+05     4.9e+04
+C(mes)[T.11]        -1.611e+05   1.29e+05     -1.246      0.214   -4.15e+05    9.32e+04
+C(mes)[T.12]        -2.328e+05   1.29e+05     -1.800      0.073   -4.87e+05    2.15e+04
+C(mes)[T.2]         -2.088e+05   1.32e+05     -1.588      0.113   -4.68e+05    4.99e+04
+C(mes)[T.3]         -2.015e+05   1.28e+05     -1.572      0.117   -4.54e+05    5.07e+04
+C(mes)[T.4]         -1.169e+05   1.29e+05     -0.904      0.366   -3.71e+05    1.37e+05
+C(mes)[T.5]         -6.943e+04   1.28e+05     -0.542      0.588   -3.22e+05    1.83e+05
+C(mes)[T.6]         -2.078e+05   1.29e+05     -1.607      0.109   -4.62e+05    4.65e+04
+C(mes)[T.7]          -8.74e+04   1.28e+05     -0.682      0.496   -3.39e+05    1.65e+05
+C(mes)[T.8]         -1.589e+05   1.28e+05     -1.239      0.216   -4.11e+05    9.33e+04
+C(mes)[T.9]         -2.705e+04   1.29e+05     -0.209      0.834   -2.81e+05    2.27e+05
+==============================================================================
+Omnibus:                        0.611   Durbin-Watson:                   2.025
+Prob(Omnibus):                  0.737   Jarque-Bera (JB):                0.609
+Skew:                           0.099   Prob(JB):                        0.738
+Kurtosis:                       2.964   Cond. No.                         13.5
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
