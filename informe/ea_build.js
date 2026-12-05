@@ -182,22 +182,23 @@ save(d, "c4_4_codigo");
 
 // ============ 5. CLASES (modelo l\u00f3gico del DW) ============
 pkg("05 Clases"); d = dia("Modelo estrella del DW y control de calidad", "Logical");
-function tabla(n, atrs, l, t, w, h){ var e = nuevo(d, n, "Class", "table", l, t, w, h); for (var i in atrs) attr(e, atrs[i][0], atrs[i][1]); return e; }
+function pk(e){ }
+function tabla(n, atrs, l, t, w, h){ var e = nuevo(d, n, "Class", "table", l, t, w, h); for (var i = 0; i < atrs.length; i++){ var at = e.Attributes.AddNew(atrs[i][0], atrs[i][1]); at.Visibility = "Private"; if (i == 0) at.Stereotype = "PK"; at.Update(); } return e; }
 var fv = tabla("fact_ventas", [["sale_id","bigint"],["fecha_venta","date"],["quantity","int"],["unit_price","decimal"],["unit_cost","decimal"],["sales_amount","decimal"],["gross_margin","decimal"]], 380, 220, 220, 190);
 var dims = [["dim_tiempo",[["tiempo_key","int"],["mes","int"],["a\u00f1o","int"]],40,20],["dim_tienda",[["tienda_key","int"],["store_name","nvarchar"],["square_footage","decimal"]],380,20],
   ["dim_producto",[["producto_key","int"],["sku_code","nvarchar"],["is_active","bit"]],720,20],["dim_cliente",[["cliente_key","int"],["customer_id","int"],["loyalty_tier_name","nvarchar"]],40,240],
-  ["dim_proveedor",[["proveedor_key","int"],["company_name","nvarchar"]],720,240],["dim_empleado",[["empleado_key","int"],["staff_name","nvarchar"]],40,450],["dim_metodo_pago",[["metodo_pago_key","int"],["payment_method_name","nvarchar"]],380,470]];
+  ["dim_proveedor",[["proveedor_key","int"],["company_name","nvarchar"]],720,240],["dim_empleado",[["empleado_key","int"],["staff_name","nvarchar"]],40,450],["dim_metodo_pago",[["metodo_pago_key","int"],["payment_method_name","nvarchar"]],380,480]];
 var D = {};
 for (var i in dims){ var x = dims[i]; D[x[0]] = tabla(x[0], x[1], x[2], x[3], 220, 110); var a = con(fv, D[x[0]], "Association"); mult(a, "0..*", "1"); }
-var bit = tabla("etl_bitacora", [["carga_id","int"],["inicio","datetime2"],["fin","datetime2"],["filas_leidas","int"],["filas_cargadas","int"],["filas_rechazadas","int"]], 720, 420, 220, 150);
-var rech = tabla("etl_rechazos", [["rechazo_id","bigint"],["clave_origen","bigint"],["motivo","nvarchar"]], 720, 620, 220, 100);
-var est = nuevo(d, "EstadoCarga", "Enumeration", "", 980, 420, 160, 100); attr(est, "EN_CURSO", "", "Public"); attr(est, "OK", "", "Public"); attr(est, "ERROR", "", "Public");
-var acc = nuevo(d, "AccionCalidad", "Enumeration", "", 980, 620, 160, 80); attr(acc, "RECHAZADA", "", "Public"); attr(acc, "ADVERTENCIA", "", "Public");
+var bit = tabla("etl_bitacora", [["carga_id","int"],["inicio","datetime2"],["fin","datetime2"],["filas_leidas","int"],["filas_cargadas","int"],["filas_rechazadas","int"]], 40, 660, 220, 150);
+var rech = tabla("etl_rechazos", [["rechazo_id","bigint"],["clave_origen","bigint"],["motivo","nvarchar"]], 400, 680, 220, 100);
+var est = nuevo(d, "EstadoCarga", "Enumeration", "", 70, 860, 160, 100); attr(est, "EN_CURSO", "", "Public"); attr(est, "OK", "", "Public"); attr(est, "ERROR", "", "Public");
+var acc = nuevo(d, "AccionCalidad", "Enumeration", "", 760, 690, 160, 80); attr(acc, "RECHAZADA", "", "Public"); attr(acc, "ADVERTENCIA", "", "Public");
 var a1 = con(bit, rech, "Aggregation"); mult(a1, "1", "0..*");
 var u1 = con(bit, est, "Association", "estado"); mult(u1, "0..*", "1");
 var u2 = con(rech, acc, "Association", "accion"); mult(u2, "0..*", "1");
-var inv = tabla("fact_inventario", [["conteo_id","int"],["stock_sistema","int"],["stock_contado","int"],["diferencia","int"]], 40, 600, 220, 120);
-var dev = tabla("fact_devoluciones", [["origen_id","bigint"],["quantity","int"],["importe","decimal"],["motivo","nvarchar"]], 380, 620, 220, 120);
+var inv = tabla("fact_inventario", [["conteo_id","int"],["stock_sistema","int"],["stock_contado","int"],["diferencia","int"]], 1000, 20, 220, 120);
+var dev = tabla("fact_devoluciones", [["origen_id","bigint"],["quantity","int"],["importe","decimal"],["motivo","nvarchar"]], 1000, 230, 220, 120);
 var b1 = con(inv, D["dim_producto"], "Association"); mult(b1, "0..*", "1");
 var b2 = con(dev, D["dim_producto"], "Association"); mult(b2, "0..*", "1");
 save(d, "uml_clases_dw");
