@@ -668,11 +668,11 @@ Administrador & técnico & bitácora, calidad, ejecutar carga \\
 \end{table}
 \begin{figure}[H]\centering
 \includegraphics[width=0.72\linewidth]{app_gerente.jpg}
-\caption{Gerente: resumen del año y decisiones prioritarias}
+\caption{Gerente: resumen y decisiones prioritarias}
 \end{figure}
 \begin{figure}[H]\centering
 \includegraphics[width=0.72\linewidth]{app_finanzas.jpg}
-\caption{Gerente: ¿en qué invertir? (alternativas ordenadas)}
+\caption{Gerente: alternativas ordenadas por puntaje}
 \end{figure}
 \begin{figure}[H]\centering
 \includegraphics[width=0.72\linewidth]{app_vendedor.jpg}
@@ -680,7 +680,7 @@ Administrador & técnico & bitácora, calidad, ejecutar carga \\
 \end{figure}
 \begin{figure}[H]\centering
 \includegraphics[width=0.72\linewidth]{app_encargado.jpg}
-\caption{Encargado: meta de la tienda y productos de mayor salida}
+\caption{Encargado: meta de la tienda y más vendidos}
 \end{figure}
 \begin{figure}[H]\centering
 \includegraphics[width=0.72\linewidth]{app_compras.jpg}
@@ -691,7 +691,7 @@ Administrador & técnico & bitácora, calidad, ejecutar carga \\
 \caption{Administrador: estado de las cargas}
 \end{figure}
 \section{Visualización de KPIs}
-Cada pantalla abre con una frase que dice la conclusión, luego pocos KPIs grandes, un gráfico de apoyo y la lista de qué hacer. Las tablas técnicas quedan en «Ver detalle». El gerente tiene 5 pestañas (Resumen, Clientes, Decisiones, Análisis, Calidad de datos). Sistema visual propio sobre Tabler (MIT), accesible (WCAG 2.1 AA) y adaptado a celular; funciona sin internet.
+Diseño basado en referencias open source (shadcn/ui, MIT, y Tremor, Apache-2.0): barra lateral por rol, pocos KPIs grandes, listas con barras y la lista de qué hacer, con el mínimo de texto. Las tablas técnicas quedan en «Ver detalle». El gerente tiene 5 pestañas (Resumen, Clientes, Decisiones, Análisis, Calidad de datos). Formularios sobre Tabler (MIT), accesible (WCAG 2.1 AA) y adaptado a celular; funciona sin internet.
 
 \section{Plan de continuidad}
 Resumen: bitácora con estado, ETL incremental e idempotente, respaldo diario, servidor alterno; RTO 4 h y RPO 24 h. Plan completo en el Anexo B (ISO 22301).

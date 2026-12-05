@@ -3,6 +3,14 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones: [SemVer](https://semver.org/lang/es/).
 Los commits siguen [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/): `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `ci:`, `chore:`.
 
+## [1.4.0] - 2026-12-05 · Diseño basado en referencias open source
+
+### Cambiado
+- Nuevo diseño inspirado en shadcn/ui (MIT, ejemplo *dashboard*) y Tremor (Apache-2.0, *KPI card* y *BarList*): barra lateral por rol, tarjetas sobrias, cifras grandes.
+- Mucho menos texto: título corto y una etiqueta de fecha; sin frases introductorias ni subtítulos.
+- Listas con barra de fondo (BarList) en categorías, proveedores, alternativas y calidad de datos.
+- Números con separador de miles siempre (£ 8.622, no £ 8622).
+
 ## [1.3.0] - 2026-12-05 · Nuevo diseño de la app
 
 ### Cambiado

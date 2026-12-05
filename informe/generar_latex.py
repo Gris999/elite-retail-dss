@@ -329,11 +329,11 @@ fig("uml_componentes.png", "Componentes con interfaces ofrecidas (bola) y requer
 cap(1, "Aplicación por rol")
 tabla(["Rol", "Nivel", "Qué ve y decide"], [("Vendedor", "operativo", "ventas vs meta, clientes a contactar"), ("Encargado", "operativo/táctico", "meta de la tienda; registra conteos y devoluciones"),
       ("Compras", "táctico", "proveedores, categorías, precios y promociones"), ("Gerente", "estratégico", "resumen, clientes, en qué invertir, análisis y calidad de datos"), ("Administrador", "técnico", "bitácora, calidad, ejecutar carga")], "llX", "Roles y nivel de decisión")
-for img, c in [("app_gerente.jpg", "Gerente: resumen del año y decisiones prioritarias"), ("app_finanzas.jpg", "Gerente: ¿en qué invertir? (alternativas ordenadas)"), ("app_vendedor.jpg", "Vendedor: meta del mes y clientes para llamar"),
-               ("app_encargado.jpg", "Encargado: meta de la tienda y productos de mayor salida"), ("app_compras.jpg", "Compras: proveedores, categorías y qué hacer"), ("app_admin.jpg", "Administrador: estado de las cargas")]:
+for img, c in [("app_gerente.jpg", "Gerente: resumen y decisiones prioritarias"), ("app_finanzas.jpg", "Gerente: alternativas ordenadas por puntaje"), ("app_vendedor.jpg", "Vendedor: meta del mes y clientes para llamar"),
+               ("app_encargado.jpg", "Encargado: meta de la tienda y más vendidos"), ("app_compras.jpg", "Compras: proveedores, categorías y qué hacer"), ("app_admin.jpg", "Administrador: estado de las cargas")]:
     fig(img, c, 0.72)
 cap(1, "Visualización de KPIs")
-p("Cada pantalla abre con una frase que dice la conclusión, luego pocos KPIs grandes, un gráfico de apoyo y la lista de qué hacer. Las tablas técnicas quedan en «Ver detalle». El gerente tiene 5 pestañas (Resumen, Clientes, Decisiones, Análisis, Calidad de datos). Sistema visual propio sobre Tabler (MIT), accesible (WCAG 2.1 AA) y adaptado a celular; funciona sin internet.")
+p("Diseño basado en referencias open source (shadcn/ui, MIT, y Tremor, Apache-2.0): barra lateral por rol, pocos KPIs grandes, listas con barras y la lista de qué hacer, con el mínimo de texto. Las tablas técnicas quedan en «Ver detalle». El gerente tiene 5 pestañas (Resumen, Clientes, Decisiones, Análisis, Calidad de datos). Formularios sobre Tabler (MIT), accesible (WCAG 2.1 AA) y adaptado a celular; funciona sin internet.")
 cap(1, "Plan de continuidad")
 p("Resumen: bitácora con estado, ETL incremental e idempotente, respaldo diario, servidor alterno; RTO 4 h y RPO 24 h. Plan completo en el Anexo B (ISO 22301).")
 
