@@ -16,6 +16,9 @@ Los commits siguen [Conventional Commits](https://www.conventionalcommits.org/es
 - 17 diagramas UML 2.5 y C4 en Enterprise Architect (casos de uso, despliegue, paquetes en 4 capas, C4 niveles 1–4, clases, 4 secuencias, 3 máquinas de estados, actividad y componentes) con inventario y evidencia en `docs/DIAGRAMAS.md`.
 - Casos de uso renumerados CU01–CU12.
 
+### Cambiado
+- Textos de la app en lenguaje de negocio por rol (sin DW, ETL, R², β, CLV ni RFM en las vistas de vendedor, encargado, compras y gerente); las cifras estadísticas quedan en una nota "Detalle técnico".
+
 ### Agregado
 - Cron nocturno instalado (`etl/cron_etl.sh`, `etl/crontab.txt`, registro en `logs/etl_cron.log`).
 - Acceso desde el celular por la Wi-Fi: Caddy con `APP_DOMINIO`/`APP_SNI` y barra de navegación adaptada a pantallas de 375 px.
