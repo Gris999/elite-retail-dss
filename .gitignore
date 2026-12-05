@@ -15,3 +15,5 @@ informe/latex/informe.pdf
 .claude/settings.local.json
 capturas/
 node_modules/
+logs/
+movil/

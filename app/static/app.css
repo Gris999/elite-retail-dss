@@ -46,3 +46,6 @@ canvas{max-height:300px}
 :focus-visible,.btn:focus-visible,.form-control:focus-visible,.form-select:focus-visible,#nav button:focus-visible{outline:3px solid #b45309 !important;outline-offset:2px}
 #main:focus{outline:none}
 .sug li:focus{background:#fef3c7}
+/* Celular: la barra pasa a dos filas (marca + usuario arriba, pestañas desplazables abajo) */
+@media(max-width:720px){.topbar .in{flex-wrap:wrap;height:auto;padding:8px 14px 0;gap:6px 12px}.topbar .brand{flex:1}#nav{order:3;flex:1 0 100%;height:42px;scrollbar-width:none}
+.who{gap:6px}#wniv{display:none}main,.page{padding-left:12px!important;padding-right:12px!important}body{overflow-x:hidden}}

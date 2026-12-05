@@ -20,8 +20,8 @@ services:
     build: .
     env_file: .env
     environment:
-      MSSQL_HOST: mssql
-      MSSQL_PORT: "1433"
+      MSSQL_HOST: ${MSSQL_HOST_DOCKER:-mssql}   # host.docker.internal si SQL Server ya corre fuera de compose
+      MSSQL_PORT: ${MSSQL_PORT_DOCKER:-1433}
       APP_HOST: 0.0.0.0
       APP_HTTPS: "1"
     expose:
@@ -31,6 +31,10 @@ services:
         condition: service_healthy
   caddy:
     image: caddy:2
+    environment:
+      # Para el celular en la misma Wi-Fi: APP_DOMINIO="localhost, 192.168.x.x"
+      APP_DOMINIO: ${APP_DOMINIO:-localhost}
+      APP_SNI: ${APP_SNI:-localhost}   # la IP de la Mac
     ports:
       - "443:443"
       - "80:80"

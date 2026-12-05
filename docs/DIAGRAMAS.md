@@ -23,25 +23,26 @@ Se siguen las reglas de `PROMPT_MAESTRO_DIAGRAMAS.md`: primero el inventario con
 | Usuarios de base `app_elite` / `etl_elite` | seguridad | dentro de SQL Server | — | `sql/03_usuario_app.sql` |
 | Dataset de Kaggle (Elite Retail Transaction Dataset) | **EXTERNO** | kaggle.com; se descarga a mano | HTTPS (descarga manual) | `datos/cargar_tps_oficial.py:15` |
 | GitHub (repositorio privado + Actions) | **EXTERNO** | github.com | HTTPS / git | `.github/workflows/ci.yml` |
-| Cron nocturno 02:00 | programador | **«propuesto»**: está documentado pero NO instalado (`crontab -l` vacío) | — | `etl/etl_elite_retail.py:7` |
-| Servidor de producción | dispositivo | **«propuesto»**: no existe; hoy no hay nada DESPLEGADO | — | — |
+| Cron nocturno 02:00 | programador | LOCAL: crontab de la Mac (`0 2 * * * etl/cron_etl.sh`), registro en `logs/etl_cron.log` | — | `etl/crontab.txt`, `etl/cron_etl.sh` |
+| Navegador del celular | cliente | LOCAL: celular en la misma Wi-Fi; entra a `https://<IP de la Mac>` | HTTPS :443 | `Caddyfile` (`default_sni`), `app/static/app.css` (`@media max-width:720px`) |
+| Servidor de producción | dispositivo | No se usa: por decisión del grupo, la defensa se hace desde la Mac | — | — |
 
 **Zonas:** DESPLEGADO = *ninguno todavía* · LOCAL = todo lo anterior · EXTERNO = Kaggle y GitHub.
-No hay app móvil (no existe APK/IPA): solo el navegador. El diseño es responsive, pero en el celular no se probó.
+No hay app móvil (no existe APK/IPA): el celular usa el navegador. Las 9 vistas se probaron a 375 px sin desbordes.
 
-## 2. Dudas para confirmar (todo lo «propuesto»)
+## 2. Decisiones confirmadas
 
-1. **Servidor de producción**: ¿se publica en algún servidor o nube (ej. VPS con Docker) o la defensa es en la Mac? Hoy todo es LOCAL.
-2. **Cron nocturno**: ¿se instala (`0 2 * * *`) en la Mac o en el servidor? Mientras no exista, "Programador de tareas" es un actor «propuesto».
-3. **Navegador del celular**: ¿se debe demostrar? No se probó en un teléfono real.
-4. **GitHub Actions**: la primera ejecución terminó en `startup_failure` sin llegar a correr ningún job. Revisar los minutos y la facturación de Actions de la cuenta.
+1. **Servidor**: no hay servidor de producción; la defensa se hace desde la Mac (todo LOCAL).
+2. **Cron**: instalado en la Mac (`crontab etl/crontab.txt`). La Mac debe estar encendida y despierta a las 02:00.
+3. **Celular**: se muestra con el navegador del celular en la misma Wi-Fi (ver `LEEME.md`).
+4. **GitHub Actions**: la ejecución termina en `startup_failure`; revisar los minutos y la facturación de Actions de la cuenta.
 
 ## 3. Diagramas (imágenes en `informe/img/`)
 
 | # | Diagrama | Archivo | (a) Propósito | (d) Disposición |
 |---|---|---|---|---|
-| 1 | Casos de uso | `uml_casos_uso.png` | Qué hace cada rol con el sistema (CU01–CU12) | Actores principales a la izquierda, el cron «propuesto» a la derecha; «include» → CU12 |
-| 2 | Despliegue | `uml_despliegue.png` | Dónde corre cada pieza (todo LOCAL en la Mac) | Usuario a la izquierda; Mac → Docker → caddy / app / elite_mssql; venv y cron abajo; Kaggle y GitHub fuera, a la derecha |
+| 1 | Casos de uso | `uml_casos_uso.png` | Qué hace cada rol con el sistema (CU01–CU12) | Actores principales a la izquierda, el cron a la derecha; «include» → CU12 |
+| 2 | Despliegue | `uml_despliegue.png` | Dónde corre cada pieza (todo LOCAL en la Mac) | PC y celular a la izquierda; Mac → Docker → caddy / app / elite_mssql; venv y cron abajo; Kaggle y GitHub fuera, a la derecha |
 | 3 | Paquetes en 4 capas | `uml_paquetes.png` | Organización del código | 4 capas de arriba abajo con «use» punteado hacia abajo |
 | 4 | C4 nivel 1 a 4 | `c4_1_contexto.png` … `c4_4_codigo.png` | Zoom: sistema → contenedores → componentes de la API → código de `seguridad.py` | Usuarios arriba, sistema al centro, externos a los lados |
 | 5 | Clases del DW | `uml_clases_dw.png` | Modelo estrella con multiplicidades y «enumeration» | Hechos al centro, dimensiones alrededor |
@@ -54,9 +55,9 @@ No hay app móvil (no existe APK/IPA): solo el navegador. El diseño es responsi
 
 ### Autoverificación (todos los diagramas)
 
-- [x] Cada elemento tiene evidencia o está marcado «propuesto» (cron, servidor de producción)
+- [x] Cada elemento tiene evidencia o está sin elementos «propuesto» pendientes
 - [x] Zonas respetadas: nada DESPLEGADO; LOCAL = Mac; EXTERNO = Kaggle, GitHub
-- [x] Celular = navegador (no hay app nativa)
+- [x] Celular = navegador del celular (no hay app nativa)
 - [x] Proxy Caddy con :443/:80 → app:8800; TDS :1433/:14333
 - [x] Estereotipos UML («device», «executionEnvironment», «artifact», «database», «external»); sin íconos de laptop
 - [x] Multiplicidades en ambos extremos en clases; respuestas punteadas en secuencias

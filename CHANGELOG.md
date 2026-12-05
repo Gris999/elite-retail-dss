@@ -14,7 +14,11 @@ Los commits siguen [Conventional Commits](https://www.conventionalcommits.org/es
 
 ### Documentación
 - 17 diagramas UML 2.5 y C4 en Enterprise Architect (casos de uso, despliegue, paquetes en 4 capas, C4 niveles 1–4, clases, 4 secuencias, 3 máquinas de estados, actividad y componentes) con inventario y evidencia en `docs/DIAGRAMAS.md`.
-- Casos de uso renumerados CU01–CU12; el cron nocturno queda marcado «propuesto».
+- Casos de uso renumerados CU01–CU12.
+
+### Agregado
+- Cron nocturno instalado (`etl/cron_etl.sh`, `etl/crontab.txt`, registro en `logs/etl_cron.log`).
+- Acceso desde el celular por la Wi-Fi: Caddy con `APP_DOMINIO`/`APP_SNI` y barra de navegación adaptada a pantallas de 375 px.
 
 ### Corregido
 - Segmentación RFM reproducible: el orden de la consulta ahora es fijo, así los empates de los cuartiles no cambian entre corridas.

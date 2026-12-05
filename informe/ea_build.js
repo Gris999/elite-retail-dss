@@ -25,7 +25,7 @@ nuevo(d, "Sistema de soporte a decisiones Elite Retail", "Boundary", "", 230, 15
 var A = {}, U = {};
 var izq = [["Vendedor",70],["Encargado de tienda",250],["Jefe de compras",420],["Gerente general",560],["Administrador",690]];
 for (var i in izq){ A[izq[i][0]] = nuevo(d, izq[i][0], "Actor", "", 70, izq[i][1], 40, 70); }
-A.prog = nuevo(d, "Programador de tareas (cron)", "Actor", "propuesto", 800, 665, 40, 70);
+A.prog = nuevo(d, "Programador de tareas (cron)", "Actor", "", 800, 665, 40, 70);
 var cus = [["CU01","Consultar desempe\u00f1o y meta",260,50],["CU02","Consultar clientes a contactar",260,115],
   ["CU03","Consultar tablero de la tienda",260,200],["CU04","Registrar conteo de inventario",260,265],["CU05","Registrar devoluci\u00f3n",260,330],
   ["CU06","Analizar proveedores y categor\u00edas",260,405],["CU09","Consultar modelos estad\u00edsticos",260,470],
@@ -39,7 +39,7 @@ for (var i in rel) con(A[rel[i][0]], U[rel[i][1]], "Association");
 con(A.prog, U["CU10"], "Association");
 var inc = ["CU04","CU05","CU10"]; for (var i in inc) con(U[inc[i]], U["CU12"], "Dependency", "", "include");
 nota(d, "El Gerente general puede ver todos los tableros (el decorador @rol deja pasar al gerente)." + NL + "Todas las consultas tambi\u00e9n validan sesi\u00f3n y rol; el \u00abinclude\u00bb se dibuja en las que escriben datos.", 720, 60, 230, 110);
-nota(d, "\u00abpropuesto\u00bb: el cron 02:00 est\u00e1 documentado pero no instalado.", 740, 560, 200, 60);
+nota(d, "El cron de la Mac ejecuta la carga cada noche:" + NL + "0 2 * * * etl/cron_etl.sh", 740, 560, 200, 60);
 save(d, "uml_casos_uso");
 
 // ============ 2. DESPLIEGUE ============
@@ -47,6 +47,9 @@ pkg("02 Despliegue"); d = dia("Despliegue (docker compose, verificado en la Mac)
 var pc = nuevo(d, "Equipo del usuario (PC o Mac)", "Device", "device", 20, 60, 230, 170);
 var nav = nuevo(d, "Navegador web (Chrome / Safari)", "ExecutionEnvironment", "executionEnvironment", 35, 105, 200, 110);
 nuevo(d, "SPA: index.html, app.js, app.css" + NL + "Tabler 1.0 + Chart.js 4.4", "Artifact", "artifact", 45, 150, 180, 55);
+var cel = nuevo(d, "Celular del usuario (Android / iPhone)", "Device", "device", 20, 290, 230, 170);
+var nav2 = nuevo(d, "Navegador (Chrome / Safari)", "ExecutionEnvironment", "executionEnvironment", 35, 335, 200, 110);
+nuevo(d, "SPA (misma app, vista responsive)", "Artifact", "artifact", 45, 380, 180, 50);
 var mac = nuevo(d, "Mac del desarrollador (macOS)", "Device", "device", 290, 20, 520, 580);
 var dock = nuevo(d, "Docker Desktop (red interna de compose)", "ExecutionEnvironment", "executionEnvironment", 305, 60, 490, 420);
 var cad = nuevo(d, "caddy  [caddy:2]  :443 HTTPS / :80", "ExecutionEnvironment", "executionEnvironment", 320, 100, 210, 90);
@@ -60,16 +63,18 @@ nuevo(d, "usuario sin privilegios: elite", "Artifact", "artifact", 330, 410, 190
 var sqlc = nuevo(d, "elite_mssql  [SQL Server 2022]  :1433 (:14333 en la Mac)", "ExecutionEnvironment", "executionEnvironment", 550, 100, 230, 200);
 nuevo(d, "TPS_Elite_Retail", "Artifact", "database", 565, 160, 200, 50);
 nuevo(d, "DW_Elite_Retail_Destino", "Artifact", "database", 565, 230, 200, 50);
-var cron = nuevo(d, "cron 02:00 (propuesto)", "ExecutionEnvironment", "propuesto", 305, 500, 230, 75);
+var cron = nuevo(d, "cron de macOS (02:00)", "ExecutionEnvironment", "executionEnvironment", 305, 495, 230, 90);
+nuevo(d, "etl/cron_etl.sh", "Artifact", "artifact", 320, 540, 200, 38);
 var venv = nuevo(d, "Python 3.12 venv", "ExecutionEnvironment", "executionEnvironment", 550, 495, 245, 90);
-nuevo(d, "cargar_tps_oficial.py, preparar_base.py, analisis.py", "Artifact", "artifact", 560, 540, 225, 38);
+nuevo(d, "etl_elite_retail.py, analisis.py," + NL + "cargar_tps_oficial.py, preparar_base.py", "Artifact", "artifact", 560, 540, 225, 38);
 var kag = nuevo(d, "Kaggle (dataset Elite Retail)", "Node", "external", 880, 600, 170, 80);
 var gh = nuevo(d, "GitHub (repositorio + Actions)", "Node", "external", 870, 150, 170, 80);
 con(nav, cad, "Association", "HTTPS :443");
 con(cad, app, "Association", "HTTP :8800");
 con(app, sqlc, "Association", "TDS :1433 (app_elite / etl_elite)");
 con(venv, sqlc, "Association", "TDS :14333");
-con(cron, app, "Dependency", "ejecuta ETL (propuesto)");
+con(cron, venv, "Dependency", "ejecuta");
+con(nav2, cad, "Association", "HTTPS :443 (Wi-Fi)");
 con(kag, venv, "Dependency", "HTTPS (opcional)");
 con(mac, gh, "Dependency", "HTTPS: git push / CI");
 save(d, "uml_despliegue");

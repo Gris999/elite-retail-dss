@@ -286,22 +286,22 @@ fig("diag_arquitectura.png", "Arquitectura: TPS → ETL → Data Warehouse → a
 cap(1, "Actores")
 tabla(["Actor", "Descripción"], [("Vendedor", "registra ventas y consulta su desempeño y clientes"), ("Encargado de tienda", "controla la meta de la tienda y registra conteos y devoluciones"),
  ("Jefe de compras", "analiza proveedores, categorías y modelos"), ("Gerente general", "consulta KPIs, modelos y decide entre alternativas"), ("Administrador", "supervisa la carga y la calidad de datos"),
- ("Programador de tareas (cron) «propuesto»", "dispararía la carga nocturna del ETL a las 02:00; hoy no está instalado")], "lX", "Actores del sistema")
+ ("Programador de tareas (cron)", "dispara la carga nocturna del ETL a las 02:00 (crontab de la Mac)")], "lX", "Actores del sistema")
 cap(1, "Lista de casos de uso priorizada")
 tabla(["CU", "Nombre", "Actor", "Prioridad"], [("CU01", "Consultar desempeño y meta", "Vendedor", "Alta"), ("CU02", "Consultar clientes a contactar", "Vendedor", "Media"),
  ("CU03", "Consultar tablero de la tienda", "Encargado de tienda", "Alta"), ("CU04", "Registrar conteo de inventario", "Encargado de tienda", "Alta"), ("CU05", "Registrar devolución", "Encargado de tienda", "Media"),
  ("CU06", "Analizar proveedores y categorías", "Jefe de compras", "Media"), ("CU07", "Consultar KPIs y calidad de datos", "Gerente general", "Alta"), ("CU08", "Evaluar alternativas de decisión", "Gerente general", "Alta"),
- ("CU09", "Consultar modelos estadísticos", "Jefe de compras / Gerente general", "Media"), ("CU10", "Ejecutar carga ETL", "Administrador / Programador de tareas «propuesto»", "Alta"),
+ ("CU09", "Consultar modelos estadísticos", "Jefe de compras / Gerente general", "Media"), ("CU10", "Ejecutar carga ETL", "Administrador / Programador de tareas", "Alta"),
  ("CU11", "Revisar bitácora y control de calidad", "Administrador", "Media"), ("CU12", "Validar sesión y rol", "(incluido por CU04, CU05 y CU10)", "Alta")], "llXc", "Casos de uso priorizados")
 cap(1, "Especificación: CU04 Registrar conteo de inventario")
 tabla(["Campo", "Contenido"], [("Actor", "Encargado de tienda"), ("Propósito", "registrar el stock contado para compararlo con el del sistema"),
  ("Precondición", "sesión iniciada con rol encargado (incluye CU12)"), ("Flujo principal", "1. elige producto; 2. escribe cantidad contada; 3. el sistema guarda el conteo en el TPS; 4. el ETL lo carga a fact_inventario; 5. se muestra la diferencia"),
  ("Alternativo", "cantidad negativa o producto inexistente: el sistema rechaza y muestra el motivo"), ("Postcondición", "conteo guardado y diferencia visible en el tablero")], "lX", "Especificación del caso de uso CU04")
-p("Los diagramas se hicieron en Enterprise Architect 17.2 (versión de prueba, por eso la marca de agua) con UML 2.5 y C4. El inventario con evidencia y las dudas están en docs/DIAGRAMAS.md; lo que no existe en el código se marca «propuesto».")
+p("Los diagramas se hicieron en Enterprise Architect 17.2 (versión de prueba, por eso la marca de agua) con UML 2.5 y C4. El inventario con evidencia y las dudas están en docs/DIAGRAMAS.md; lo que no existe en el código se marca «propuesto». La demostración se hace desde la Mac; el celular entra con su navegador por la Wi-Fi.")
 cap(1, "Diagrama de casos de uso")
-fig("uml_casos_uso.png", "Casos de uso (UML 2.5). Actores principales a la izquierda; el cron es secundario y «propuesto»")
+fig("uml_casos_uso.png", "Casos de uso (UML 2.5). Actores principales a la izquierda; el cron es actor secundario")
 cap(1, "Diagrama de despliegue")
-fig("uml_despliegue.png", "Despliegue real: todo corre LOCAL en la Mac (Docker Compose); Kaggle y GitHub son EXTERNOS")
+fig("uml_despliegue.png", "Despliegue real: todo corre LOCAL en la Mac (Docker Compose y cron); PC y celular entran por HTTPS; Kaggle y GitHub son EXTERNOS")
 cap(1, "Diagrama de paquetes en 4 capas")
 fig("uml_paquetes.png", "Paquetes en 4 capas con dependencias «use» hacia abajo")
 cap(1, "Modelo C4")

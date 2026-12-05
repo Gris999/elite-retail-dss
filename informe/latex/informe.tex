@@ -528,7 +528,7 @@ Encargado de tienda & controla la meta de la tienda y registra conteos y devoluc
 Jefe de compras & analiza proveedores, categorías y modelos \\
 Gerente general & consulta KPIs, modelos y decide entre alternativas \\
 Administrador & supervisa la carga y la calidad de datos \\
-Programador de tareas (cron) «propuesto» & dispararía la carga nocturna del ETL a las 02:00; hoy no está instalado \\
+Programador de tareas (cron) & dispara la carga nocturna del ETL a las 02:00 (crontab de la Mac) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -548,7 +548,7 @@ CU06 & Analizar proveedores y categorías & Jefe de compras & Media \\
 CU07 & Consultar KPIs y calidad de datos & Gerente general & Alta \\
 CU08 & Evaluar alternativas de decisión & Gerente general & Alta \\
 CU09 & Consultar modelos estadísticos & Jefe de compras / Gerente general & Media \\
-CU10 & Ejecutar carga ETL & Administrador / Programador de tareas «propuesto» & Alta \\
+CU10 & Ejecutar carga ETL & Administrador / Programador de tareas & Alta \\
 CU11 & Revisar bitácora y control de calidad & Administrador & Media \\
 CU12 & Validar sesión y rol & (incluido por CU04, CU05 y CU10) & Alta \\
 \bottomrule
@@ -570,17 +570,17 @@ Postcondición & conteo guardado y diferencia visible en el tablero \\
 \bottomrule
 \end{tabularx}
 \end{table}
-Los diagramas se hicieron en Enterprise Architect 17.2 (versión de prueba, por eso la marca de agua) con UML 2.5 y C4. El inventario con evidencia y las dudas están en docs/DIAGRAMAS.md; lo que no existe en el código se marca «propuesto».
+Los diagramas se hicieron en Enterprise Architect 17.2 (versión de prueba, por eso la marca de agua) con UML 2.5 y C4. El inventario con evidencia y las dudas están en docs/DIAGRAMAS.md; lo que no existe en el código se marca «propuesto». La demostración se hace desde la Mac; el celular entra con su navegador por la Wi-Fi.
 
 \section{Diagrama de casos de uso}
 \begin{figure}[H]\centering
 \includegraphics[width=0.95\linewidth]{uml_casos_uso.png}
-\caption{Casos de uso (UML 2.5). Actores principales a la izquierda; el cron es secundario y «propuesto»}
+\caption{Casos de uso (UML 2.5). Actores principales a la izquierda; el cron es actor secundario}
 \end{figure}
 \section{Diagrama de despliegue}
 \begin{figure}[H]\centering
 \includegraphics[width=0.95\linewidth]{uml_despliegue.png}
-\caption{Despliegue real: todo corre LOCAL en la Mac (Docker Compose); Kaggle y GitHub son EXTERNOS}
+\caption{Despliegue real: todo corre LOCAL en la Mac (Docker Compose y cron); PC y celular entran por HTTPS; Kaggle y GitHub son EXTERNOS}
 \end{figure}
 \section{Diagrama de paquetes en 4 capas}
 \begin{figure}[H]\centering

@@ -1,0 +1,1 @@
+0 2 * * * /Users/pedroalaca/Documents/Proyecto-Elite-Retail/etl/cron_etl.sh
