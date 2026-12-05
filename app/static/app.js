@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s), api=async(u,o={})=>{const r=await fetch(u,
 const GBP=n=>n==null?'—':'£ '+Math.round(n).toLocaleString('es-ES'), N=n=>Math.round(n).toLocaleString('es-ES'), P=n=>(n>0?'+':'')+n.toFixed(1)+' %';
 const ym=k=>{const m=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];return m[k%100-1]+' '+String(Math.floor(k/100)).slice(2)};
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),3200)};
-Chart.defaults.font.family='system-ui';Chart.defaults.color='#78716c';Chart.defaults.borderColor='#f0efee';Chart.defaults.plugins.legend.labels.boxWidth=10;
+Chart.defaults.font.family='system-ui';Chart.defaults.color='#78716c';Chart.defaults.borderColor='#f0efee';Chart.defaults.plugins.legend.labels.boxWidth=10;Chart.defaults.animation=matchMedia('(prefers-reduced-motion: reduce)').matches?false:{duration:250,easing:'easeOutQuart'};
 const C={a:'#b45309',b:'#57534e',g:'#15803d',w:'#a8a29e',r:'#b91c1c',s:'#d6d3d1'}, charts=[];
 const chart=(id,cfg)=>{const c=new Chart(document.getElementById(id),cfg);charts.push(c);return c};
 const kill=()=>{while(charts.length)charts.pop().destroy()};
@@ -24,7 +24,7 @@ let U=null;
 async function start(u){U=u;$('#login').style.display='none';$('#app').style.display='grid';$('#wrol').textContent=u.rol;$('#wnom').textContent=u.nombre;$('#wniv').textContent=VISTAS[u.rol].niv;
  $('#nav').innerHTML=VISTAS[u.rol].tabs.map((t,i)=>`<button type="button" data-i="${i}" class="${i?'':'on'}"${i?'':' aria-current="page"'}>${t[0]}</button>`).join('');
  $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{const a=$('#nav .on');a.classList.remove('on');a.removeAttribute('aria-current');b.classList.add('on');b.setAttribute('aria-current','page');go(+b.dataset.i).then(()=>$('#main').focus())});go(0)}
-async function go(i){kill();$('#main').innerHTML='<div class="mut">Cargando…</div>';try{await VISTAS[U.rol].tabs[i][1]()}catch(e){$('#main').innerHTML=`<div class="insight b">${esc(e.message)}</div>`}}
+async function go(i){kill();$('#main').innerHTML='<div class="mut">Cargando…</div>';try{await VISTAS[U.rol].tabs[i][1]()}catch(e){$('#main').innerHTML=`<div class="insight b">${esc(e.message)}</div>`}const m=$('#main');m.classList.remove('entra');void m.offsetWidth;m.classList.add('entra')}
 
 /* ---------- VENDEDOR ---------- */
 async function vVendedor(){const d=await api('/api/vendedor'),a=d.actual,cum=a?100*a.ventas/a.meta:0;
@@ -48,7 +48,7 @@ async function vEncargado(){const d=await api('/api/encargado'),last=d.mes.find(
  const m=d.mes;chart('e1',{type:'line',data:{labels:m.map(r=>ym(r.tiempo_key)),datasets:[{label:'Ventas',data:m.map(r=>r.ventas),borderColor:C.a,backgroundColor:'rgba(180,83,9,.06)',fill:true,tension:.3},{label:'Meta',data:m.map(r=>r.meta),borderColor:C.w,borderDash:[5,4],pointRadius:0}]}})}
 async function vRegistro(){const d=await api('/api/encargado');
  const f=(id,extra)=>`<div class="form" id="${id}"><div class="sug"><label for="${id}-q">Producto (SKU o nombre)</label><input id="${id}-q" class="form-control q" autocomplete="off" placeholder="Ej.: RD-7904 o dynamic"><ul hidden></ul></div>${extra}<button class="btn btn-primary">Registrar</button></div>`;
- $('#main').innerHTML=hdr('Registrar en tienda',d.mercado,'Alimenta el Data Warehouse')+
+ $('#main').innerHTML=hdr('Registrar en tienda',d.mercado,'Se ve en los tableros al día siguiente')+
  `<div class="insight g">Esto cubre lo que el sistema original no tenía: <b>inventario</b> y <b>devoluciones</b>. Lo que registres aparece en los tableros al día siguiente (la actualización es automática cada noche).</div>
  <div class="grid">${card('s12','Conteo de inventario','Compare el stock del sistema con lo que realmente hay en el estante',f('fc','<div><label for="fc-s">Stock sistema</label><input id="fc-s" class="form-control s" type="number" min="0"></div><div><label for="fc-k">Stock contado</label><input id="fc-k" class="form-control k" type="number" min="0"></div>'))}
  ${card('s12','Devolución recibida','Registre producto, cantidad y motivo',f('fd','<div><label for="fd-k">Cantidad</label><input id="fd-k" class="form-control k" type="number" min="1" value="1"></div><div><label for="fd-m">Motivo</label><select id="fd-m" class="form-select m"><option>Producto dañado</option><option>No era lo pedido</option><option>Llegó tarde</option><option>Cliente cambió de opinión</option></select></div>'))}

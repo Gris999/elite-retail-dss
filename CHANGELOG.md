@@ -19,6 +19,9 @@ Los commits siguen [Conventional Commits](https://www.conventionalcommits.org/es
 ### Cambiado
 - Textos de la app en lenguaje de negocio por rol (sin DW, ETL, R², β, CLV ni RFM en las vistas de vendedor, encargado, compras y gerente); las cifras estadísticas quedan en una nota "Detalle técnico".
 
+- Pulido de interacción: respuesta al presionar botones, aviso y lista de sugerencias con entrada suave, cambio de pestaña con transición corta, gráficos en 250 ms, hover solo con mouse y respeto a "reducir movimiento".
+- La barra superior pasa a dos filas hasta 980 px (tablet sin desbordes).
+
 ### Agregado
 - Cron nocturno instalado (`etl/cron_etl.sh`, `etl/crontab.txt`, registro en `logs/etl_cron.log`).
 - Acceso desde el celular por la Wi-Fi: Caddy con `APP_DOMINIO`/`APP_SNI` y barra de navegación adaptada a pantallas de 375 px.
