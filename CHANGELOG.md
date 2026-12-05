@@ -3,6 +3,15 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones: [SemVer](https://semver.org/lang/es/).
 Los commits siguen [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/): `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `ci:`, `chore:`.
 
+## [1.3.0] - 2026-12-05 · Nuevo diseño de la app
+
+### Cambiado
+- Rediseño completo del frontend: sistema visual propio (tipografía del sistema, una escala de tamaños, un solo color de acento, tarjetas con aire).
+- Cada pantalla abre con una frase que dice la conclusión; las tarjetas se titulan con la pregunta o la decisión.
+- Las tablas pasan a listas simples; el detalle técnico queda en «Ver detalle».
+- Gerente: de 9 a 5 pestañas (Resumen, Clientes, Decisiones, Análisis, Calidad de datos); se quitan las vistas repetidas de otros roles.
+- Se eliminan avisos repetidos (calidad de datos aparecía en 4 pantallas).
+
 ## [1.2.0] - 2026-12-05 · Sin `sa` y accesibilidad
 
 ### Seguridad
@@ -10,7 +19,7 @@ Los commits siguen [Conventional Commits](https://www.conventionalcommits.org/es
 
 ### Accesibilidad (WCAG 2.1 AA)
 - Etiquetas asociadas a los campos, enlace "Saltar al contenido", foco visible, `aria-current`, `aria-live`, texto alternativo en los gráficos y lista de productos usable con teclado.
-- Auditoría automática con axe-core: 0 incumplimientos en 16 vistas (`tests/accesibilidad/`).
+- Auditoría automática con axe-core: 0 incumplimientos en 12 vistas (`tests/accesibilidad/`).
 
 ### Documentación
 - 17 diagramas UML 2.5 y C4 en Enterprise Architect (casos de uso, despliegue, paquetes en 4 capas, C4 niveles 1–4, clases, 4 secuencias, 3 máquinas de estados, actividad y componentes) con inventario y evidencia en `docs/DIAGRAMAS.md`.
