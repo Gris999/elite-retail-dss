@@ -408,7 +408,7 @@ Método: matriz multicriterio. Puntaje = 50 \% ROI (normalizado 1-5) + 25 \% rie
 \midrule
 Validar en caja empleado + tienda + producto activo & 60.000 & 32.236.934 & 53.628 \% & 3.82 \\
 Consolidar proveedores (100 → 40) & 80.000 & 65.225.270 & 81.432 \% & 3.5 \\
-Reactivar clientes «en riesgo» & 1.034.000 & 162.635.531 & 15.629 \% & 3.13 \\
+Reactivar clientes «en riesgo» & 1.033.950 & 162.595.934 & 15.626 \% & 3.13 \\
 Rediseñar programa de fidelidad & 43.101.265 & 64.464.075 & 50 \% & 2.0 \\
 Cerrar / reducir la tienda con menor venta por m² & 250.000 & 1.200.000 & 380 \% & 1.26 \\
 \bottomrule
@@ -426,7 +426,7 @@ Cerrar / reducir la tienda con menor venta por m² & 250.000 & 1.200.000 & 380 \
 \caption{Puntaje por alternativa}
 \end{figure}
 \section{Impacto financiero de las decisiones}
-Mejor alternativa: «Validar en caja empleado + tienda + producto activo». No es la de mayor ROI, pero combina ROI alto, bajo riesgo y facilidad, y corrige la causa raíz que hoy impide medir las demás. Recuperar el 10 \% del gasto de los clientes «en riesgo» equivale a unas £ 217.479.180.
+Mejor alternativa: «Validar en caja empleado + tienda + producto activo». No es la de mayor ROI, pero combina ROI alto, bajo riesgo y facilidad, y corrige la causa raíz que hoy impide medir las demás. Recuperar el 10 \% del gasto de los clientes «en riesgo» equivale a unas £ 217.426.229.
 
 \section{Análisis de clientes y segmentación}
 \begin{figure}[H]\centering
@@ -439,11 +439,11 @@ Mejor alternativa: «Validar en caja empleado + tienda + producto activo». No e
 \toprule
 \textbf{Segmento} & \textbf{Clientes} & \textbf{\% ventas} & \textbf{Decisión} \\
 \midrule
-Campeones & 24.522 & 33.0 \% & programa VIP, preventa \\
-En riesgo (eran buenos) & 20.680 & 25.0 \% & contacto del vendedor + incentivo \\
-Nuevos / prometedores & 20.680 & 16.0 \% & incentivo a la segunda compra \\
-Necesitan atención & 17.288 & 14.0 \% & campaña por email \\
-Perdidos & 16.826 & 12.0 \% & campaña masiva de bajo costo \\
+Campeones & 24.516 & 33.0 \% & programa VIP, preventa \\
+En riesgo (eran buenos) & 20.679 & 25.0 \% & contacto del vendedor + incentivo \\
+Nuevos / prometedores & 20.679 & 16.0 \% & incentivo a la segunda compra \\
+Necesitan atención & 17.300 & 14.0 \% & campaña por email \\
+Perdidos & 16.822 & 12.0 \% & campaña masiva de bajo costo \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -470,7 +470,7 @@ CLV = gasto anual × margen × vida esperada (1 / abandono, máx. 5 años). El g
 \section{Oportunidades comerciales}
 \begin{itemize}
 \item Rediseñar la fidelidad con beneficios reales por nivel.
-\item Reactivar a los 20.680 clientes en riesgo.
+\item Reactivar a los 20.679 clientes en riesgo.
 \item Depurar el catálogo (productos inactivos) y la base de clientes (emails repetidos).
 \item Medir promociones guardando el precio cobrado.
 \end{itemize}
@@ -528,7 +528,7 @@ Encargado de tienda & controla la meta de la tienda y registra conteos y devoluc
 Jefe de compras & analiza proveedores, categorías y modelos \\
 Gerente general & consulta KPIs, modelos y decide entre alternativas \\
 Administrador & supervisa la carga y la calidad de datos \\
-Programador de tareas & dispara la carga nocturna del ETL (02:00) \\
+Programador de tareas (cron) «propuesto» & dispararía la carga nocturna del ETL a las 02:00; hoy no está instalado \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -539,17 +539,18 @@ Programador de tareas & dispara la carga nocturna del ETL (02:00) \\
 \toprule
 \textbf{CU} & \textbf{Nombre} & \textbf{Actor} & \textbf{Prioridad} \\
 \midrule
-CU02 & Consultar desempeño y meta & Vendedor / Encargado & Alta \\
-CU03 & Consultar clientes a contactar & Vendedor & Media \\
-CU04 & Registrar conteo de inventario & Encargado & Alta \\
-CU05 & Registrar devolución & Encargado & Media \\
+CU01 & Consultar desempeño y meta & Vendedor & Alta \\
+CU02 & Consultar clientes a contactar & Vendedor & Media \\
+CU03 & Consultar tablero de la tienda & Encargado de tienda & Alta \\
+CU04 & Registrar conteo de inventario & Encargado de tienda & Alta \\
+CU05 & Registrar devolución & Encargado de tienda & Media \\
 CU06 & Analizar proveedores y categorías & Jefe de compras & Media \\
 CU07 & Consultar KPIs y calidad de datos & Gerente general & Alta \\
 CU08 & Evaluar alternativas de decisión & Gerente general & Alta \\
-CU09 & Consultar modelos estadísticos & Gerente / Compras & Media \\
-CU10 & Ejecutar carga ETL & Administrador / Programador & Alta \\
+CU09 & Consultar modelos estadísticos & Jefe de compras / Gerente general & Media \\
+CU10 & Ejecutar carga ETL & Administrador / Programador de tareas «propuesto» & Alta \\
 CU11 & Revisar bitácora y control de calidad & Administrador & Media \\
-CU12 & Validar permiso del rol & (incluido) & Alta \\
+CU12 & Validar sesión y rol & (incluido por CU04, CU05 y CU10) & Alta \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -569,40 +570,84 @@ Postcondición & conteo guardado y diferencia visible en el tablero \\
 \bottomrule
 \end{tabularx}
 \end{table}
+Los diagramas se hicieron en Enterprise Architect 17.2 (versión de prueba, por eso la marca de agua) con UML 2.5 y C4. El inventario con evidencia y las dudas están en docs/DIAGRAMAS.md; lo que no existe en el código se marca «propuesto».
+
 \section{Diagrama de casos de uso}
 \begin{figure}[H]\centering
 \includegraphics[width=0.95\linewidth]{uml_casos_uso.png}
-\caption{Diagrama de casos de uso (UML 2.5, Enterprise Architect)}
-\end{figure}
-\section{Diagrama de secuencia}
-\begin{figure}[H]\centering
-\includegraphics[width=0.95\linewidth]{uml_secuencia.png}
-\caption{Secuencia: registrar un conteo de inventario (UML 2.5)}
-\end{figure}
-\section{Diagrama de actividad}
-\begin{figure}[H]\centering
-\includegraphics[width=0.85\linewidth]{uml_actividad_etl.png}
-\caption{Actividad: carga nocturna del ETL (UML 2.5)}
-\end{figure}
-\section{Diagrama de componentes}
-\begin{figure}[H]\centering
-\includegraphics[width=0.95\linewidth]{uml_componentes.png}
-\caption{Componentes de la solución (UML 2.5)}
+\caption{Casos de uso (UML 2.5). Actores principales a la izquierda; el cron es secundario y «propuesto»}
 \end{figure}
 \section{Diagrama de despliegue}
 \begin{figure}[H]\centering
 \includegraphics[width=0.95\linewidth]{uml_despliegue.png}
-\caption{Despliegue: nodos, entornos y artefactos (UML 2.5)}
+\caption{Despliegue real: todo corre LOCAL en la Mac (Docker Compose); Kaggle y GitHub son EXTERNOS}
+\end{figure}
+\section{Diagrama de paquetes en 4 capas}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{uml_paquetes.png}
+\caption{Paquetes en 4 capas con dependencias «use» hacia abajo}
+\end{figure}
+\section{Modelo C4}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{c4_1_contexto.png}
+\caption{C4 nivel 1: contexto}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{c4_2_contenedores.png}
+\caption{C4 nivel 2: contenedores}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{c4_3_componentes.png}
+\caption{C4 nivel 3: componentes de la API web}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{c4_4_codigo.png}
+\caption{C4 nivel 4: código del módulo de seguridad}
 \end{figure}
 \section{Diagrama de clases del Data Warehouse}
 \begin{figure}[H]\centering
 \includegraphics[width=0.95\linewidth]{uml_clases_dw.png}
-\caption{Modelo lógico estrella como clases «table» (UML 2.5)}
+\caption{Modelo estrella como clases con multiplicidades y «enumeration»}
 \end{figure}
-\section{Diagrama de paquetes}
+\section{Diagramas de secuencia}
 \begin{figure}[H]\centering
-\includegraphics[width=0.8\linewidth]{uml_paquetes.png}
-\caption{Organización en paquetes (UML 2.5)}
+\includegraphics[width=0.95\linewidth]{uml_sec_login.png}
+\caption{SD1 Iniciar sesión (CU12)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{uml_sec_conteo.png}
+\caption{SD2 Registrar conteo de inventario (CU04)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{uml_sec_etl.png}
+\caption{SD3 Ejecutar carga ETL (CU10)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{uml_sec_gerente.png}
+\caption{SD4 Consultar KPIs del gerente (CU07)}
+\end{figure}
+\section{Máquinas de estados}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{uml_est_carga.png}
+\caption{ST1 Carga del ETL (etl\_bitacora)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{uml_est_venta.png}
+\caption{ST2 Venta del TPS dentro del ETL}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{uml_est_sesion.png}
+\caption{ST3 Sesión del usuario}
+\end{figure}
+\section{Diagrama de actividad}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{uml_actividad_etl.png}
+\caption{Actividad con carriles: de la tienda a la decisión}
+\end{figure}
+\section{Diagrama de componentes e interfaces}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{uml_componentes.png}
+\caption{Componentes con interfaces ofrecidas (bola) y requeridas (enchufe)}
 \end{figure}
 \section{Aplicación por rol}
 \begin{table}[H]\centering\small

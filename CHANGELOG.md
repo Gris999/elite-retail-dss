@@ -12,6 +12,10 @@ Los commits siguen [Conventional Commits](https://www.conventionalcommits.org/es
 - Etiquetas asociadas a los campos, enlace "Saltar al contenido", foco visible, `aria-current`, `aria-live`, texto alternativo en los gráficos y lista de productos usable con teclado.
 - Auditoría automática con axe-core: 0 incumplimientos en 16 vistas (`tests/accesibilidad/`).
 
+### Documentación
+- 17 diagramas UML 2.5 y C4 en Enterprise Architect (casos de uso, despliegue, paquetes en 4 capas, C4 niveles 1–4, clases, 4 secuencias, 3 máquinas de estados, actividad y componentes) con inventario y evidencia en `docs/DIAGRAMAS.md`.
+- Casos de uso renumerados CU01–CU12; el cron nocturno queda marcado «propuesto».
+
 ### Corregido
 - Segmentación RFM reproducible: el orden de la consulta ahora es fijo, así los empates de los cuartiles no cambian entre corridas.
 

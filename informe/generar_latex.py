@@ -286,30 +286,44 @@ fig("diag_arquitectura.png", "Arquitectura: TPS → ETL → Data Warehouse → a
 cap(1, "Actores")
 tabla(["Actor", "Descripción"], [("Vendedor", "registra ventas y consulta su desempeño y clientes"), ("Encargado de tienda", "controla la meta de la tienda y registra conteos y devoluciones"),
  ("Jefe de compras", "analiza proveedores, categorías y modelos"), ("Gerente general", "consulta KPIs, modelos y decide entre alternativas"), ("Administrador", "supervisa la carga y la calidad de datos"),
- ("Programador de tareas", "dispara la carga nocturna del ETL (02:00)")], "lX", "Actores del sistema")
+ ("Programador de tareas (cron) «propuesto»", "dispararía la carga nocturna del ETL a las 02:00; hoy no está instalado")], "lX", "Actores del sistema")
 cap(1, "Lista de casos de uso priorizada")
-tabla(["CU", "Nombre", "Actor", "Prioridad"], [("CU02", "Consultar desempeño y meta", "Vendedor / Encargado", "Alta"), ("CU03", "Consultar clientes a contactar", "Vendedor", "Media"),
- ("CU04", "Registrar conteo de inventario", "Encargado", "Alta"), ("CU05", "Registrar devolución", "Encargado", "Media"), ("CU06", "Analizar proveedores y categorías", "Jefe de compras", "Media"),
- ("CU07", "Consultar KPIs y calidad de datos", "Gerente general", "Alta"), ("CU08", "Evaluar alternativas de decisión", "Gerente general", "Alta"), ("CU09", "Consultar modelos estadísticos", "Gerente / Compras", "Media"),
- ("CU10", "Ejecutar carga ETL", "Administrador / Programador", "Alta"), ("CU11", "Revisar bitácora y control de calidad", "Administrador", "Media"), ("CU12", "Validar permiso del rol", "(incluido)", "Alta")], "llXc", "Casos de uso priorizados")
+tabla(["CU", "Nombre", "Actor", "Prioridad"], [("CU01", "Consultar desempeño y meta", "Vendedor", "Alta"), ("CU02", "Consultar clientes a contactar", "Vendedor", "Media"),
+ ("CU03", "Consultar tablero de la tienda", "Encargado de tienda", "Alta"), ("CU04", "Registrar conteo de inventario", "Encargado de tienda", "Alta"), ("CU05", "Registrar devolución", "Encargado de tienda", "Media"),
+ ("CU06", "Analizar proveedores y categorías", "Jefe de compras", "Media"), ("CU07", "Consultar KPIs y calidad de datos", "Gerente general", "Alta"), ("CU08", "Evaluar alternativas de decisión", "Gerente general", "Alta"),
+ ("CU09", "Consultar modelos estadísticos", "Jefe de compras / Gerente general", "Media"), ("CU10", "Ejecutar carga ETL", "Administrador / Programador de tareas «propuesto»", "Alta"),
+ ("CU11", "Revisar bitácora y control de calidad", "Administrador", "Media"), ("CU12", "Validar sesión y rol", "(incluido por CU04, CU05 y CU10)", "Alta")], "llXc", "Casos de uso priorizados")
 cap(1, "Especificación: CU04 Registrar conteo de inventario")
 tabla(["Campo", "Contenido"], [("Actor", "Encargado de tienda"), ("Propósito", "registrar el stock contado para compararlo con el del sistema"),
  ("Precondición", "sesión iniciada con rol encargado (incluye CU12)"), ("Flujo principal", "1. elige producto; 2. escribe cantidad contada; 3. el sistema guarda el conteo en el TPS; 4. el ETL lo carga a fact_inventario; 5. se muestra la diferencia"),
  ("Alternativo", "cantidad negativa o producto inexistente: el sistema rechaza y muestra el motivo"), ("Postcondición", "conteo guardado y diferencia visible en el tablero")], "lX", "Especificación del caso de uso CU04")
+p("Los diagramas se hicieron en Enterprise Architect 17.2 (versión de prueba, por eso la marca de agua) con UML 2.5 y C4. El inventario con evidencia y las dudas están en docs/DIAGRAMAS.md; lo que no existe en el código se marca «propuesto».")
 cap(1, "Diagrama de casos de uso")
-fig("uml_casos_uso.png", "Diagrama de casos de uso (UML 2.5, Enterprise Architect)", 0.95)
-cap(1, "Diagrama de secuencia")
-fig("uml_secuencia.png", "Secuencia: registrar un conteo de inventario (UML 2.5)")
-cap(1, "Diagrama de actividad")
-fig("uml_actividad_etl.png", "Actividad: carga nocturna del ETL (UML 2.5)", 0.85)
-cap(1, "Diagrama de componentes")
-fig("uml_componentes.png", "Componentes de la solución (UML 2.5)")
+fig("uml_casos_uso.png", "Casos de uso (UML 2.5). Actores principales a la izquierda; el cron es secundario y «propuesto»")
 cap(1, "Diagrama de despliegue")
-fig("uml_despliegue.png", "Despliegue: nodos, entornos y artefactos (UML 2.5)")
+fig("uml_despliegue.png", "Despliegue real: todo corre LOCAL en la Mac (Docker Compose); Kaggle y GitHub son EXTERNOS")
+cap(1, "Diagrama de paquetes en 4 capas")
+fig("uml_paquetes.png", "Paquetes en 4 capas con dependencias «use» hacia abajo")
+cap(1, "Modelo C4")
+fig("c4_1_contexto.png", "C4 nivel 1: contexto")
+fig("c4_2_contenedores.png", "C4 nivel 2: contenedores")
+fig("c4_3_componentes.png", "C4 nivel 3: componentes de la API web")
+fig("c4_4_codigo.png", "C4 nivel 4: código del módulo de seguridad")
 cap(1, "Diagrama de clases del Data Warehouse")
-fig("uml_clases_dw.png", "Modelo lógico estrella como clases «table» (UML 2.5)")
-cap(1, "Diagrama de paquetes")
-fig("uml_paquetes.png", "Organización en paquetes (UML 2.5)", 0.8)
+fig("uml_clases_dw.png", "Modelo estrella como clases con multiplicidades y «enumeration»")
+cap(1, "Diagramas de secuencia")
+fig("uml_sec_login.png", "SD1 Iniciar sesión (CU12)")
+fig("uml_sec_conteo.png", "SD2 Registrar conteo de inventario (CU04)")
+fig("uml_sec_etl.png", "SD3 Ejecutar carga ETL (CU10)")
+fig("uml_sec_gerente.png", "SD4 Consultar KPIs del gerente (CU07)")
+cap(1, "Máquinas de estados")
+fig("uml_est_carga.png", "ST1 Carga del ETL (etl_bitacora)")
+fig("uml_est_venta.png", "ST2 Venta del TPS dentro del ETL")
+fig("uml_est_sesion.png", "ST3 Sesión del usuario")
+cap(1, "Diagrama de actividad")
+fig("uml_actividad_etl.png", "Actividad con carriles: de la tienda a la decisión")
+cap(1, "Diagrama de componentes e interfaces")
+fig("uml_componentes.png", "Componentes con interfaces ofrecidas (bola) y requeridas (enchufe)")
 cap(1, "Aplicación por rol")
 tabla(["Rol", "Nivel", "Qué ve y decide"], [("Vendedor", "operativo", "ventas vs meta, clientes a contactar"), ("Encargado", "operativo/táctico", "meta de la tienda; registra conteos y devoluciones"),
       ("Compras", "táctico", "proveedores, categorías, inactivos, precio vs demanda"), ("Gerente", "estratégico", "KPIs, calidad, finanzas, matriz, modelos"), ("Administrador", "técnico", "bitácora, calidad, ejecutar carga")], "llX", "Roles y nivel de decisión")
