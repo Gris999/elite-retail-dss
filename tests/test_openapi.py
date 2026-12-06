@@ -1,3 +1,4 @@
+import re
 """La documentación de la API (docs/openapi.yaml) es válida y cubre todas las rutas del servidor."""
 
 import os
@@ -16,7 +17,7 @@ def test_openapi_valido():
 
 def test_todas_las_rutas_documentadas():
     rutas = {
-        (r.rule[len("/api/v1") :], m.lower())
+        (re.sub(r"<(?:\w+:)?(\w+)>", r"{\1}", r.rule[len("/api/v1") :]), m.lower())
         for r in servidor.app.url_map.iter_rules()
         if r.rule.startswith("/api/v1/")
         for m in r.methods - {"HEAD", "OPTIONS"}

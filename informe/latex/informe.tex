@@ -1,47 +1,69 @@
 \documentclass[11pt,a4paper,oneside]{report}
-\usepackage{fontspec}\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
-\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
-\usepackage[spanish,es-noshorthands]{babel}\usepackage[margin=2.5cm]{geometry}
-\usepackage[table]{xcolor}\usepackage{graphicx,booktabs,tabularx,float,caption,enumitem,fancyhdr}
-\usepackage[hidelinks]{hyperref}
-\definecolor{acento}{HTML}{B45309}\definecolor{tinta}{HTML}{1C1917}
+\usepackage{merriweather}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage[top=2.4cm,bottom=3.4cm,left=2.6cm,right=2.4cm]{geometry}
+\usepackage[table]{xcolor}\usepackage{graphicx,booktabs,tabularx,float,caption,enumitem,tikz,eso-pic,array,colortbl}
+\usepackage{amsmath}\usepackage[hidelinks]{hyperref}
+\definecolor{acento}{HTML}{C2410C}\definecolor{oscuro}{HTML}{9A3412}\definecolor{claro}{HTML}{FB923C}
+\definecolor{suave}{HTML}{FDBA74}\definecolor{crema}{HTML}{FED7AA}\definecolor{tinta}{HTML}{1C1917}
+% --- barra inferior y figuras de la esquina, en TODAS las páginas ---
+\newcommand{\decoracion}{\begin{tikzpicture}[remember picture,overlay]
+  \fill[claro]  ([xshift=-6.4cm,yshift=0.75cm]current page.south east) -- ([xshift=-4.4cm,yshift=2.75cm]current page.south east) -- ([xshift=-4.4cm,yshift=0.75cm]current page.south east) -- cycle;
+  \fill[suave]  ([xshift=-4.4cm,yshift=0.75cm]current page.south east) rectangle ([xshift=-2.3cm,yshift=2.75cm]current page.south east);
+  \fill[claro!85]([xshift=-2.3cm,yshift=0.75cm]current page.south east) rectangle ([yshift=2.75cm]current page.south east);
+  \fill[suave!70]([xshift=-2.3cm,yshift=2.75cm]current page.south east) -- ([yshift=0.95cm]current page.south east) -- ([yshift=2.75cm]current page.south east) -- cycle;
+  \fill[acento] ([xshift=4.2cm]current page.south west) rectangle ([yshift=0.75cm]current page.south east);
+  \node[text=white,font=\small\bfseries,anchor=west] at ([xshift=4.6cm,yshift=0.38cm]current page.south west) {\ifnum\value{page}>1 \thepage\fi};
+\end{tikzpicture}}
+\newcommand{\barralateral}{\begin{tikzpicture}[remember picture,overlay]
+  \fill[oscuro] (current page.south west) rectangle ([xshift=1.9cm]current page.north west);
+\end{tikzpicture}}
+\AddToShipoutPictureBG{\decoracion}
+\pagestyle{empty}\makeatletter\let\ps@plain\ps@empty\makeatother
 \usepackage{titlesec}
-\titleformat{\chapter}[display]{\sffamily\bfseries\color{tinta}}{\color{acento}\large\MakeUppercase{\chaptertitlename}\ \thechapter}{4pt}{\LARGE}
-\titleformat{\section}{\sffamily\bfseries\large\color{tinta}}{\color{acento}\thesection}{8pt}{}
-\titleformat{\subsection}{\sffamily\bfseries\color{tinta}}{\color{acento}\thesubsection}{8pt}{}
+\titleformat{\chapter}[display]{\bfseries\color{tinta}}{\color{acento}\large\MakeUppercase{\chaptertitlename}\ \thechapter}{4pt}{\LARGE}
+\titleformat{\section}{\bfseries\large\color{tinta}}{\color{acento}\thesection}{8pt}{}
+\titleformat{\subsection}{\bfseries\color{tinta}}{\color{acento}\thesubsection}{8pt}{}
 \titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\assignpagestyle{\chapter}{empty}
+% --- índice con el estilo del ejemplo: capítulos en negrita y mayúsculas, puntos guía ---
+\usepackage[titles]{tocloft}\addto\captionsspanish{\renewcommand{\contentsname}{\texorpdfstring{\hfill Índice\hfill\null}{Índice}}\renewcommand{\listfigurename}{\texorpdfstring{\hfill Índice de figuras\hfill\null}{Figuras}}\renewcommand{\listtablename}{\texorpdfstring{\hfill Índice de tablas\hfill\null}{Tablas}}}
+\renewcommand{\cfttoctitlefont}{\centering\LARGE\bfseries}\renewcommand{\cftloftitlefont}{\centering\LARGE\bfseries}\renewcommand{\cftlottitlefont}{\centering\LARGE\bfseries}\setlength{\cftbeforetoctitleskip}{0pt}
+\renewcommand{\cftchapfont}{\bfseries}\renewcommand{\cftchappagefont}{\bfseries}
+\renewcommand{\cftchapleader}{\bfseries\cftdotfill{1.2}}\renewcommand{\cftdotsep}{1.2}
+\setlength{\cftbeforechapskip}{7pt}\setlength{\cftbeforesecskip}{2pt}\setlength{\cftsecindent}{1.6em}\setlength{\cftsubsecindent}{3.4em}
+\renewcommand{\cftsecfont}{\normalsize}\renewcommand{\cftsubsecfont}{\small}\renewcommand{\cftsubsecpagefont}{\small}
 \captionsetup{font=small,labelfont={bf,color=acento}}
 \setlist{itemsep=2pt,topsep=4pt}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily Elite Retail UK · Sistema de soporte a decisiones}\fancyhead[R]{\small\sffamily\thepage}
-\renewcommand{\headrulewidth}{0.3pt}
 \graphicspath{{img/}}
 \setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.25}\setlength{\emergencystretch}{3em}\let\oldus\_\renewcommand{\_}{\oldus\allowbreak}
+\newcommand{\caja}[1]{\begin{center}\fcolorbox{acento}{crema!35}{\parbox{0.92\linewidth}{\vspace{3pt}#1\vspace{3pt}}}\end{center}}
 \begin{document}
-\begin{titlepage}\sffamily\centering
-\newgeometry{margin=2.5cm}
-{\large\bfseries UNIVERSIDAD AUTÓNOMA GABRIEL RENÉ MORENO}\\[10pt]
-{\color[HTML]{1F4E8C}\large\bfseries\itshape FACULTAD DE INGENIERÍA EN CIENCIAS DE LA\\ COMPUTACIÓN Y TELECOMUNICACIONES}\\[22pt]
-\includegraphics[width=4.2cm]{logo_ficct.png}\\[24pt]
-{\Large\bfseries Elite Retail UK: Sistema de Soporte a Decisiones\\[4pt] con Inteligencia de Negocios}\\[30pt]
-\raggedright
-\begin{tabular}{@{}l@{\hspace{6pt}}l}
-\textbf{MATERIA:} & Sistemas para el Soporte a la Toma de Decisiones\\[6pt]
-\textbf{DOCENTE:} & Ing. Jesús Bautista\\[6pt]
-\textbf{GESTIÓN:} & II-2026\\[6pt]
-\textbf{INTEGRANTES:} & \\
-\end{tabular}\\[6pt]
-\begin{tabular}{@{\hspace{1.2em}}l@{\hspace{3cm}}l}
-$\bullet$\ Alaca Pedro & 222007281\\
-$\bullet$\ Viveros Chávez Rodrigo Edgar & 222010371\\
+
+\begin{titlepage}\AddToShipoutPictureBG*{\barralateral}
+\newgeometry{left=3.2cm,right=2.4cm,top=2.2cm,bottom=3.4cm}\centering
+{\large\bfseries UNIVERSIDAD AUTÓNOMA GABRIEL RENÉ MORENO\\[2pt] FACULTAD DE INGENIERÍA EN CIENCIAS DE LA\\[2pt] COMPUTACIÓN Y TELECOMUNICACIONES}\\[14pt]
+\includegraphics[width=4.6cm]{logo_ficct.png}\\[18pt]
+{\large\bfseries\MakeUppercase{Elite Retail UK: sistema de soporte a decisiones con inteligencia de negocios}}\\[6pt]
+{\normalsize\bfseries\color{acento} Informe del Proyecto Integrador}\\[22pt]
+\arrayrulecolor{tinta}\setlength{\arrayrulewidth}{0.6pt}
+\begin{tabular}{|>{\columncolor{crema}}p{3.2cm}|p{9.2cm}|}\hline
+\textbf{Materia} & Sistemas para el Soporte a la Toma de Decisiones\\\hline
+\textbf{Docente} & Ing. Jesús Bautista\\\hline
 \end{tabular}\\[14pt]
-\textbf{FECHA:} diciembre de 2026
+\begin{tabular}{|p{3.2cm}|p{6.6cm}|p{2.2cm}|}\hline
+\cellcolor{crema}\textbf{Integrantes} & Alaca Pedro & 222007281\\\hline
+\cellcolor{crema} & Viveros Chávez Rodrigo Edgar & 222010371\\\hline
+\cellcolor{crema} & Fernández José Alberto & 222008301\\\hline
+\end{tabular}
 \vfill
-\centering{\bfseries Santa Cruz -- Bolivia}
+{\large\bfseries Santa Cruz -- Bolivia}\\[3pt]{Gestión II-2026}
 \restoregeometry
 \end{titlepage}
-\tableofcontents\listoffigures\listoftables
 
-\chapter*{Resumen ejecutivo}\addcontentsline{toc}{chapter}{Resumen ejecutivo}
+\tableofcontents\listoffigures\listoftables
+\chapter*{Resumen ejecutivo}\addcontentsline{toc}{chapter}{RESUMEN EJECUTIVO}
 Elite Retail UK es una cadena de 20 tiendas del Reino Unido con 1.000.000 de ventas en 2025 (£ 8.621.562.381), 100.000 clientes y 2.000 productos. El docente entregó el diseño de un Data Warehouse en SQL Server y el dataset oficial del sistema de ventas (TPS).
 
 Problema: el Data Warehouse estaba diseñado pero vacío, sin carga ni control de calidad, y el TPS acepta datos inconsistentes: el 96.2 \% de las ventas tiene al menos un problema (el 95.0 \% registrada por personal de otra tienda, 212 productos inactivos vendidos, 23.967 clientes con email repetido). La empresa no puede medir el resultado de sus decisiones.
@@ -50,7 +72,7 @@ Solución: un ETL nocturno automático que integra 1 millón de ventas en unos 3
 
 Resultados: el tamaño de la tienda no explica las ventas (p = 0.573); el precio no explica las unidades (p = 0.999); el programa de fidelidad no diferencia el gasto. La matriz de decisión recomienda «Validar en caja empleado + tienda + producto activo», porque corrige la causa raíz y permite medir todas las demás decisiones.
 
-\chapter{Presentación del caso}
+\chapter[PRESENTACIÓN DEL CASO]{Presentación del caso}
 \section{La empresa Elite Retail UK}
 Cadena minorista del Reino Unido con 20 tiendas (físicas, outlets y almacenes online), 2.000 productos en 10 categorías, 100 proveedores, 500 empleados y 100.000 clientes con niveles de fidelidad (Bronze, Silver, Gold y Platinum). Sus ventas se registran en un sistema transaccional (TPS).
 
@@ -73,7 +95,7 @@ Retroalimentación & lo registrado en tienda vuelve al DW y se mide el efecto de
 \bottomrule
 \end{tabularx}
 \end{center}
-\chapter{Metodología del proyecto}
+\chapter[METODOLOGÍA DEL PROYECTO]{Metodología del proyecto}
 Este es un proyecto de inteligencia de negocios, no de desarrollo de software a gran escala. Por eso se usan las metodologías propias de BI y, de la ingeniería de software, solo lo que aporta valor (UML para la aplicación y Scrum para organizar al equipo). La combinación de CRISP-DM con Kimball está documentada en la literatura (Oliveira, 2021).
 
 \section{Kimball: construcción del Data Warehouse}
@@ -209,7 +231,7 @@ De PUDS se toman la lista de actores y casos de uso priorizados y la especificac
 \item IEEE 830-1998: especificación de requisitos de software (Anexo A).
 \item ISO 22301:2019: continuidad del negocio (Anexo B).
 \end{itemize}
-\chapter{Fase 1 · Identificación del problema empresarial}
+\chapter[FASE 1 · IDENTIFICACIÓN DEL PROBLEMA EMPRESARIAL]{Fase 1 · Identificación del problema empresarial}
 \section{Diagnóstico del diseño del Data Warehouse}
 \begin{table}[H]\centering\small
 \caption{Hallazgos en el diseño entregado}
@@ -311,7 +333,7 @@ Exactitud de inventario & conteos sin diferencia / conteos & se mide desde la ap
 \section{Requisitos del sistema}
 Resumen: carga nocturna incremental, control de calidad con motivo, bitácora, acceso por rol, registro de inventario y devoluciones, tableros y modelos. Especificación completa en el Anexo A (IEEE 830).
 
-\chapter{Fase 2 · Construcción y organización de los datos}
+\chapter[FASE 2 · CONSTRUCCIÓN Y ORGANIZACIÓN DE LOS DATOS]{Fase 2 · Construcción y organización de los datos}
 \section{Fuentes de datos}
 \begin{table}[H]\centering\small
 \caption{Fuentes y destino}
@@ -344,7 +366,7 @@ Se conserva íntegro el modelo del docente y se agregan (02\_mejoras\_propuestas
 \section{Construcción del Data Warehouse}
 Capas de datos (nomenclatura de la industria): Bronce = tablas del TPS tal cual; Plata = datos validados por el ETL con advertencias y bitácora; Oro = modelo estrella listo para el análisis y la app.
 
-\chapter{Fase 3 · Análisis estadístico y modelización}
+\chapter[FASE 3 · ANÁLISIS ESTADÍSTICO Y MODELIZACIÓN]{Fase 3 · Análisis estadístico y modelización}
 \section{Análisis exploratorio}
 \begin{figure}[H]\centering
 \includegraphics[width=0.85\linewidth]{01_ventas_mensuales.png}
@@ -385,7 +407,7 @@ Que casi nada sea significativo es en sí un hallazgo: tiendas, precios, fidelid
 \section{Análisis de escenarios}
 Si los 3 proveedores principales (Sanchez, Wheeler and Harvey, James Group, Suarez LLC) suben su costo un 10 \%, el margen cae £ 9.666.388 (a 74.7 \%). El impacto es bajo porque las compras están dispersas.
 
-\chapter{Fase 4 · Análisis financiero y de marketing}
+\chapter[FASE 4 · ANÁLISIS FINANCIERO Y DE MARKETING]{Fase 4 · Análisis financiero y de marketing}
 \section{Indicadores financieros}
 \begin{center}\small
 \begin{tabularx}{\linewidth}{lrX}
@@ -476,7 +498,7 @@ CLV = gasto anual × margen × vida esperada (1 / abandono, máx. 5 años). El g
 \item Depurar el catálogo (productos inactivos) y la base de clientes (emails repetidos).
 \item Medir promociones guardando el precio cobrado.
 \end{itemize}
-\chapter{Fase 5 · Optimización y toma de decisiones}
+\chapter[FASE 5 · OPTIMIZACIÓN Y TOMA DE DECISIONES]{Fase 5 · Optimización y toma de decisiones}
 \section{Problema de decisión}
 Repartir £ 500.000 de promoción entre las 10 categorías para maximizar el margen neto.
 
@@ -512,7 +534,7 @@ Groceries & 73.7 & 25.000 \\
 \section{Mejor alternativa}
 Margen neto óptimo £ 255.400 frente a £ 247.600 con reparto igual. Se priorizan: Electronics, Home Appliances, Toys, Clothing.
 
-\chapter{Fase 6 · Integración y solución de Business Intelligence}
+\chapter[FASE 6 · INTEGRACIÓN Y SOLUCIÓN DE BUSINESS INTELLIGENCE]{Fase 6 · Integración y solución de Business Intelligence}
 \section{Arquitectura de la solución}
 \begin{figure}[H]\centering
 \includegraphics[width=0.95\linewidth]{diag_arquitectura.png}
@@ -667,36 +689,116 @@ Administrador & técnico & bitácora, calidad, ejecutar carga \\
 \end{tabularx}
 \end{table}
 \begin{figure}[H]\centering
-\includegraphics[width=0.72\linewidth]{app_gerente.jpg}
-\caption{Gerente: resumen y decisiones prioritarias}
+\includegraphics[width=0.9\linewidth]{web_resumen.jpg}
+\caption{Gerente (web): resumen con la cifra principal, ventas vs meta y decisiones prioritarias}
 \end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=0.72\linewidth]{app_finanzas.jpg}
-\caption{Gerente: alternativas ordenadas por puntaje}
+\includegraphics[width=0.9\linewidth]{web_clientes.jpg}
+\caption{Gerente (web): clientes, grupos y qué hacer con cada uno}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\linewidth]{web_decisiones.jpg}
+\caption{Gerente (web): registro de decisiones en 4 pasos}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\linewidth]{web_analisis.jpg}
+\caption{Gerente (web): análisis en lenguaje de negocio (el detalle técnico queda plegado)}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\linewidth]{web_calidad.jpg}
+\caption{Gerente (web): calidad de datos con alertas explicadas}
 \end{figure}
 \begin{figure}[H]\centering
 \includegraphics[width=0.72\linewidth]{app_vendedor.jpg}
-\caption{Vendedor: meta del mes y clientes para llamar}
+\caption{Vendedor: meta del mes y clientes para llamar (captura de la versión 1.4)}
 \end{figure}
 \begin{figure}[H]\centering
 \includegraphics[width=0.72\linewidth]{app_encargado.jpg}
-\caption{Encargado: meta de la tienda y más vendidos}
+\caption{Encargado: meta de la tienda y más vendidos (captura de la versión 1.4)}
 \end{figure}
 \begin{figure}[H]\centering
 \includegraphics[width=0.72\linewidth]{app_compras.jpg}
-\caption{Compras: proveedores, categorías y qué hacer}
+\caption{Compras: proveedores, categorías y qué hacer (captura de la versión 1.4)}
 \end{figure}
 \begin{figure}[H]\centering
 \includegraphics[width=0.72\linewidth]{app_admin.jpg}
-\caption{Administrador: estado de las cargas}
+\caption{Administrador: estado de las cargas (captura de la versión 1.4)}
 \end{figure}
 \section{Visualización de KPIs}
-Diseño basado en referencias open source (shadcn/ui, MIT, y Tremor, Apache-2.0): barra lateral por rol, pocos KPIs grandes, listas con barras y la lista de qué hacer, con el mínimo de texto. Las tablas técnicas quedan en «Ver detalle». El gerente tiene 5 pestañas (Resumen, Clientes, Decisiones, Análisis, Calidad de datos). Formularios sobre Tabler (MIT), accesible (WCAG 2.1 AA) y adaptado a celular; funciona sin internet.
+Diseño basado en referencias open source (shadcn/ui, MIT, y Tremor, Apache-2.0): barra lateral por rol, una tarjeta principal naranja con la cifra más importante de cada pantalla, pocos KPIs, listas con barras y la lista de qué hacer, con el mínimo de texto. Cada pantalla dice de cuándo son los datos («Datos al 5 dic 2026, 19:18»). Los números usan coma decimal (96,2 \%) y fechas legibles (31 mar 2026). Las tablas técnicas quedan plegadas en «Detalle técnico». Modo oscuro automático, accesible (WCAG 2.1 AA) y adaptado a celular.
 
 \section{Plan de continuidad}
 Resumen: bitácora con estado, ETL incremental e idempotente, respaldo diario, servidor alterno; RTO 4 h y RPO 24 h. Plan completo en el Anexo B (ISO 22301).
 
-\chapter{Conclusiones y recomendaciones}
+\chapter[DECIDIR, MEDIR Y LLEVARLO AL CELULAR (VERSIÓN 1.6)]{Decidir, medir y llevarlo al celular (versión 1.6)}
+Un sistema de soporte a decisiones no termina en el tablero: debe ayudar a decidir y luego medir si la decisión funcionó. Esta versión cierra ese ciclo y lleva el sistema al iPhone.
+
+\section{Registro y seguimiento de decisiones}
+El gerente elige una alternativa de la matriz y la aprueba asignando responsable, fecha límite, indicador (ventas del mes, margen \% o ticket promedio) y meta. El sistema guarda el valor inicial del indicador y calcula el avance:
+
+\[ \text{avance} = \frac{\text{valor actual} - \text{valor inicial}}{\text{meta} - \text{valor inicial}} \times 100 \]
+\begin{itemize}
+\item Estados: Aprobada → En curso → Hecha, o Descartada (con motivo obligatorio). Las transiciones inválidas se rechazan.
+\item Mediciones: automáticas desde el DW (último mes) o manuales con nota; todo cambio queda en un historial de auditoría (tabla decision\_eventos).
+\item Si el indicador empeora, el avance sale negativo y se muestra «Empeoró»; si pasa la fecha límite, se marca «vencida».
+\item Base de datos: sql/04\_decisiones.sql crea decisiones, decision\_eventos y decision\_mediciones con restricciones CHECK; la app solo puede insertar y cambiar el estado (mínimo privilegio).
+\end{itemize}
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\linewidth]{web_decisiones.jpg}
+\caption{Pantalla Decisiones: en seguimiento, por decidir y cerradas}
+\end{figure}
+\section{Aplicación nativa para iPhone}
+App «Elite Retail» hecha en SwiftUI (no es una copia de la web dentro del teléfono): mismas pestañas por rol que la web, gráficos con Swift Charts, modo oscuro, exportación a Excel (CSV) y UMA en 3D. Las credenciales se guardan en el Llavero de iOS y la conexión usa HTTPS con el certificado del servidor de la empresa.
+
+\begin{figure}[H]\centering\includegraphics[width=0.24\linewidth]{ios_resumen.jpg}\hfill\includegraphics[width=0.24\linewidth]{ios_decisiones.jpg}\hfill\includegraphics[width=0.24\linewidth]{ios_analisis.jpg}\hfill\includegraphics[width=0.24\linewidth]{ios_calidad.jpg}\caption{App iPhone: Resumen, Decisiones, Análisis y Calidad}\end{figure}
+\begin{itemize}
+\item Registrar (encargado): valida cantidades, desactiva Guardar si faltan datos y pide confirmación mostrando la diferencia antes de guardar.
+\item Decisiones: confirmación antes de cambiar el estado y motivo obligatorio al descartar; si falla, lo avisa (no falla en silencio).
+\item Cada pantalla indica la fecha de los datos y se puede actualizar deslizando hacia abajo.
+\end{itemize}
+\section{UMA: asistente con inteligencia artificial}
+UMA responde preguntas en lenguaje natural por chat o por voz. No inventa cifras: usa «herramientas» (funciones del servidor) que consultan el DW, y cada rol solo puede usar las suyas. Usa Gemini (en internet) y, si no hay conexión, un modelo local con Ollama.
+
+\begin{table}[H]\centering\small
+\caption{Modelos de IA entrenados por el equipo}
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+\textbf{Modelo entrenado} & \textbf{Qué hace} & \textbf{Resultado} \\
+\midrule
+Pronóstico estacional & proyecta las ventas de los próximos 3 meses con la estacionalidad de un minorista real del Reino Unido (UCI) & error 16,5 \% frente a 24,5 \% del método ingenuo \\
+Riesgo de abandono (Gradient Boosting) & probabilidad de que un cliente deje de comprar & AUC 0,80 con datos reales; 0,50 en Elite (datos sintéticos): se muestra como EXPERIMENTAL \\
+Anomalías (Isolation Forest) & detecta las ventas más raras para revisar & 4.991 líneas (0,5 \%) por £ 25,8 M \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section{Seguridad y calidad del software}
+\begin{itemize}
+\item Cada rol ve solo lo suyo, también el gerente (RF-04); probado con pruebas automáticas.
+\item Usuario de base de datos de mínimo privilegio: la app no puede leer datos personales ni borrar tablas.
+\item HTTPS (Caddy), token CSRF en toda escritura, CSP estricta, contraseñas con hash, límite de intentos de login.
+\item Validación de entradas (números finitos, fechas reales, meta distinta del valor inicial).
+\item 41 pruebas automáticas (unitarias, API, tableros, contrato OpenAPI e integración).
+\end{itemize}
+\section{Revisión externa y mejoras de experiencia de usuario}
+El trabajo se sometió a una revisión independiente con otro asistente de IA (Codex) en tres enfoques: técnico (nota 6,5/10, 19 hallazgos), diseño visual (6,5/10) y experiencia de usuario (5,5/10, evaluación heurística de Nielsen). Se corrigieron los hallazgos graves:
+
+\begin{table}[H]\centering\small
+\caption{Hallazgos de la revisión externa y su corrección}
+\begin{tabularx}{\linewidth}{XX}
+\toprule
+\textbf{Hallazgo} & \textbf{Corrección} \\
+\midrule
+El gerente heredaba los permisos de todos los roles & cada rol solo accede a lo suyo \\
+El modelo de abandono no funciona con datos sintéticos & se rotula experimental con advertencia \\
+Las decisiones no se podían medir ni auditar & mediciones, historial y transiciones válidas \\
+Registrar en iPhone guardaba 0 si el campo estaba vacío & validación y confirmación antes de guardar \\
+Números y textos técnicos (manager\_id, 96.2) & lenguaje de negocio y coma decimal \\
+No se sabía de cuándo eran los datos & fecha de la última carga en cada pantalla \\
+El botón de UMA tapaba datos en el iPhone & UMA pasa a la barra superior \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\chapter[CONCLUSIONES Y RECOMENDACIONES]{Conclusiones y recomendaciones}
 \section{Conclusiones}
 \begin{itemize}
 \item El problema no era la falta de datos, sino que no eran confiables ni llegaban a quien decide (96.2 \% de ventas con alguna advertencia).
@@ -717,7 +819,7 @@ Resumen: bitácora con estado, ETL incremental e idempotente, respaldo diario, s
 \item Los montos de la matriz de decisión son supuestos a validar.
 \item Trabajo futuro: historia de cambios (SCD2), pronóstico de demanda e integración con el TPS en tiempo real.
 \end{itemize}
-\begin{thebibliography}{9}\addcontentsline{toc}{chapter}{Bibliografía}
+\begin{thebibliography}{9}\addcontentsline{toc}{chapter}{BIBLIOGRAFÍA}
 \bibitem{chapman} Chapman, P. et al. (2000). CRISP-DM 1.0: Step-by-step data mining guide. SPSS.
 \bibitem{chicaiza} Chicaiza Palate, C. (2022). Desarrollo de una propuesta de inteligencia de negocios en el área de ventas de la empresa Amnufarvet utilizando la metodología Kimball. UNACH.
 \bibitem{ieee830} IEEE (1998). IEEE Std 830-1998: Recommended Practice for Software Requirements Specifications.
@@ -728,7 +830,7 @@ Resumen: bitácora con estado, ETL incremental e idempotente, respaldo diario, s
 \bibitem{taylson} Taylson, N. (2025). Elite Retail Transaction Dataset – UK [Dataset]. Kaggle. CC BY 4.0.
 \end{thebibliography}
 \appendix
-\chapter{Especificación de requisitos (IEEE 830)}
+\chapter[ESPECIFICACIÓN DE REQUISITOS (IEEE 830)]{Especificación de requisitos (IEEE 830)}
 \section{Introducción}
 \begin{itemize}
 \item Propósito: definir los requisitos del sistema de soporte a decisiones de Elite Retail UK.
@@ -767,7 +869,7 @@ RNF-05 & Funciona sin internet & Media & librerías locales \\
 \bottomrule
 \end{tabularx}
 \end{table}
-\chapter{Plan de continuidad del negocio (ISO 22301)}
+\chapter[PLAN DE CONTINUIDAD DEL NEGOCIO (ISO 22301)]{Plan de continuidad del negocio (ISO 22301)}
 Estructura según el ciclo PDCA: contexto (cl. 4), liderazgo (cl. 5), planificación (cl. 6), operación (cl. 8), evaluación (cl. 9) y mejora (cl. 10).
 
 \section{Contexto, alcance y roles}
@@ -824,17 +926,19 @@ Ransomware & baja & alto & copia fuera de línea semanal \\
 \section{Evaluación y mejora}
 Simulacro de restauración cada semestre. Indicadores: tiempo real de recuperación vs RTO, cargas fallidas por mes, \% de ventas con advertencias. Las no conformidades generan acciones correctivas (PDCA).
 
-\chapter{Manual de uso de la aplicación}
+\chapter[MANUAL DE USO DE LA APLICACIÓN]{Manual de uso de la aplicación}
 \begin{enumerate}
-\item Abrir Docker Desktop (contenedor elite\_mssql encendido).
-\item Ejecutar: .venv/bin/python app/servidor.py y abrir http://localhost:8800.
+\item Abrir Docker Desktop (contenedores elite\_mssql, app y caddy encendidos).
+\item Abrir https://localhost en la computadora (o la IP de la Mac desde el celular, en la misma Wi-Fi).
 \item Elegir el rol de prueba e ingresar la contraseña (archivo .env, no se comparte).
 \item Vendedor: revisar la meta y la lista de clientes a contactar.
-\item Encargado: en «Registrar en tienda», buscar el producto, ingresar stock del sistema y contado, y pulsar Registrar.
-\item Administrador: en «Sistema», pulsar «Ejecutar carga ahora» y revisar la bitácora.
-\item Gerente: recorrer Resumen, Calidad, Finanzas y Modelos.
+\item Encargado: en «Registrar», buscar el producto, escribir el stock del sistema y el contado, revisar la diferencia y confirmar.
+\item Compras: revisar proveedores, categorías y precios.
+\item Gerente: Resumen → Clientes → Decisiones (aprobar una opción, iniciar, medir) → Análisis → Calidad de datos.
+\item Administrador: pulsar «Ejecutar carga ahora» y revisar la bitácora.
+\item iPhone: abrir la app Elite Retail, iniciar sesión y usar las pestañas; el botón de estrellitas (arriba) abre a UMA.
 \end{enumerate}
-\chapter{Archivos del proyecto}
+\chapter[ARCHIVOS DEL PROYECTO]{Archivos del proyecto}
 \begin{center}\small
 \begin{tabularx}{\linewidth}{lX}
 \toprule
@@ -844,7 +948,9 @@ sql/ & script original del docente y mejoras \\
 datos/cargar\_tps\_oficial.py & carga del dataset oficial en el TPS \\
 etl/etl\_elite\_retail.py & ETL incremental con control de calidad \\
 analisis/analisis.py & KPIs, regresiones, RFM, alternativas y optimización \\
-app/ & aplicación web por rol \\
+app/ & aplicación web por rol y asistente UMA \\
+ios/ & app nativa para iPhone (SwiftUI) \\
+tests/ & 41 pruebas automáticas \\
 informe/ & informe, presentación, guía de defensa y diagramas \\
 \bottomrule
 \end{tabularx}

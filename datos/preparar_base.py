@@ -79,6 +79,7 @@ if __name__ == "__main__":
     clave_etl = env.get("MSSQL_ETL_PASSWORD") or "Et1-" + secrets.token_urlsafe(24)
     crear_dw()
     crear_logins(clave_app, clave_etl)
+    ejecutar(open(f"{B}/sql/04_decisiones.sql", encoding="utf-8").read())
     crear_usuarios_app()
     guardar_en_env(
         {"MSSQL_APP_USER": "app_elite", "MSSQL_APP_PASSWORD": clave_app, "MSSQL_ETL_USER": "etl_elite", "MSSQL_ETL_PASSWORD": clave_etl}

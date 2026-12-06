@@ -26,7 +26,7 @@ struct PreguntarUMA: AppIntent {
 struct AtajosUMA: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(intent: PreguntarUMA(),
-                    phrases: ["Pregúntale a \(.applicationName)", "Oye \(.applicationName)", "Habla con \(.applicationName)", "Preguntar a \(.applicationName)"],
+                    phrases: ["Pregúntale a UMA en \(.applicationName)", "Pregúntale a \(.applicationName)", "Oye UMA de \(.applicationName)", "Preguntar a \(.applicationName)"],
                     shortTitle: "Preguntar a UMA",
                     systemImageName: "waveform")
     }

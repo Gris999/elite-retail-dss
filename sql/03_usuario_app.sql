@@ -1,5 +1,5 @@
 /* Mínimo privilegio (OWASP A01 / ISO 25010 seguridad): la aplicación web NO usa "sa".
-   app_elite solo puede LEER el DW y el TPS, y ESCRIBIR únicamente conteos y devoluciones.
+   app_elite solo puede LEER el DW y las tablas del TPS que usa, y ESCRIBIR únicamente conteos y devoluciones.
    La clave la pone datos/crear_usuario_app.py (se reemplaza @@CLAVE@@; nunca se guarda en el repositorio). */
 USE master;
 IF SUSER_ID('app_elite') IS NULL CREATE LOGIN app_elite WITH PASSWORD = '@@CLAVE@@', CHECK_POLICY = ON;
@@ -14,9 +14,12 @@ DENY SELECT ON dbo.dim_cliente(full_name, email, phone, street_address, postcode
 GO
 USE TPS_Elite_Retail;
 IF USER_ID('app_elite') IS NULL CREATE USER app_elite FOR LOGIN app_elite;
-GRANT SELECT ON SCHEMA::dbo TO app_elite;
-GRANT INSERT ON dbo.inventario_conteos TO app_elite;
-GRANT INSERT ON dbo.devoluciones_registradas TO app_elite;
+REVOKE SELECT ON SCHEMA::dbo FROM app_elite;      -- nada por defecto: solo las tablas que la app usa
+GRANT SELECT ON dbo.usuarios TO app_elite;          -- login (hash) y lista del admin
+GRANT SELECT ON dbo.staff_records(staff_id, store_id) TO app_elite;
+GRANT SELECT ON dbo.products_catalog(product_id, sku_code, product_name) TO app_elite;
+GRANT SELECT, INSERT ON dbo.inventario_conteos TO app_elite;
+GRANT SELECT, INSERT ON dbo.devoluciones_registradas TO app_elite;
 DENY SELECT ON dbo.customers_master TO app_elite;   -- datos personales: la app no los necesita
 GO
 

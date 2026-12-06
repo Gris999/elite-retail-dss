@@ -39,7 +39,7 @@ class Herramientas:
         "resumen_general": "Ventas, margen y clientes del año 2025 y ventas frente a la meta de los últimos meses.",
         "ventas_por_tienda": "Ventas de 2025 por tienda (mejores y peores). El encargado solo ve su tienda.",
         "pronostico_ventas": "Pronóstico de ventas de enero a marzo de 2026 (modelo entrenado), total y por tienda.",
-        "clientes_en_riesgo": "Clientes con alta probabilidad de dejar de comprar según el modelo de IA de riesgo.",
+        "clientes_en_riesgo": "Clientes que podrían dejar de comprar (modelo EXPERIMENTAL: en datos de Elite acierta como el azar; para decidir usa los grupos RFM).",
         "ventas_raras": "Líneas de venta anómalas detectadas por el modelo Isolation Forest (posibles errores de caja o fraude).",
         "compras_y_proveedores": "Mejores proveedores y reparto óptimo del presupuesto de promoción por categoría (optimización).",
         "mis_ventas": "Ventas del vendedor de la sesión frente a su meta, mes a mes.",
@@ -51,7 +51,7 @@ class Herramientas:
 
     def disponibles(self):
         r = self.u["rol"]
-        return [n for n, roles in self.ROLES.items() if r in roles or r == "gerente"]
+        return [n for n, roles in self.ROLES.items() if r in roles]
 
     def ejecutar(self, nombre, args):
         if nombre not in self.disponibles():
@@ -95,7 +95,10 @@ class Herramientas:
 
     def clientes_en_riesgo(self, cuantos=5):
         r = self.IA["riesgo"]
-        return dict(modelo=r["modelo"], en_riesgo_alto=r["en_riesgo_alto"], de_un_total=r["clientes_evaluados"],
+        return dict(advertencia=("EXPERIMENTAL: entrenado con otra tienda real (UCI); sobre los clientes de Elite su AUC es "
+                                 f"{r.get('auc_aplicado_a_elite', 0.5)}, igual que el azar. No usarlo como prueba; para decidir, usar los grupos RFM "
+                                 "(«En riesgo (eran buenos)»). Díselo al usuario."),
+                    modelo=r["modelo"], en_riesgo_alto=r["en_riesgo_alto"], de_un_total=r["clientes_evaluados"],
                     dinero_que_compraban=_gbp(r["monto_en_riesgo"]), por_nivel=r["por_nivel"],
                     ejemplos=r["top"][: max(1, min(int(cuantos), 10))])
 

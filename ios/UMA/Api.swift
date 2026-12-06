@@ -42,7 +42,7 @@ final class Api: NSObject, URLSessionDelegate, @unchecked Sendable {
     }
 
     private func pedir(_ ruta: String, metodo: String = "GET", cuerpo: [String: Any]? = nil) async throws -> Data {
-        var r = URLRequest(url: base.appending(path: ruta))
+        var r = URLRequest(url: URL(string: ruta, relativeTo: base.appendingPathComponent("/"))!.absoluteURL)
         r.httpMethod = metodo
         r.setValue("application/json", forHTTPHeaderField: "Content-Type")
         r.setValue(csrf, forHTTPHeaderField: "X-CSRF-Token")
@@ -87,6 +87,20 @@ final class Api: NSObject, URLSessionDelegate, @unchecked Sendable {
             _ = try await yo()
             return try JSONDecoder().decode(Respuesta.self, from: try await pedir("api/uma", metodo: "POST", cuerpo: cuerpo))
         }
+    }
+
+    /// Datos del tablero de cada rol (JSON tal cual).
+    func json(_ ruta: String) async throws -> [String: Any] {
+        do { return (try JSONSerialization.jsonObject(with: try await pedir(ruta)) as? [String: Any]) ?? [:] }
+        catch ErrorApi.sinSesion { _ = try await yo(); return (try JSONSerialization.jsonObject(with: try await pedir(ruta)) as? [String: Any]) ?? [:] }
+    }
+
+    func enviar(_ ruta: String, _ cuerpo: [String: Any]) async throws -> [String: Any] {
+        if csrf.isEmpty { _ = try await yo() }
+        return (try JSONSerialization.jsonObject(with: try await pedir(ruta, metodo: "POST", cuerpo: cuerpo)) as? [String: Any]) ?? [:]
+    }
+    func lista(_ ruta: String) async throws -> [[String: Any]] {
+        (try JSONSerialization.jsonObject(with: try await pedir(ruta)) as? [[String: Any]]) ?? []
     }
 
     func salir() async {

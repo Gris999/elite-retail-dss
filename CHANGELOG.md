@@ -4,6 +4,11 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones:
 Los commits siguen [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/): `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `ci:`, `chore:`.
 
 
+## 1.6.0 · Registro de decisiones y app móvil
+- **Decisiones**: el gerente aprueba una alternativa, asigna responsable, fecha límite e indicador con meta; la app guarda el valor inicial y muestra el avance real (tabla `decisiones` en el TPS, `sql/04_decisiones.sql`). Cierra el ciclo analizar → decidir → ejecutar → medir.
+- API `GET/POST /api/decisiones` y `POST /api/decisiones/{id}/estado` (solo gerente, validadas, con bitácora).
+- **App iPhone «Elite Retail»**: pantallas nativas por rol con las mismas pestañas que la web, exportación a Excel (CSV), UMA en 3D como botón flotante.
+
 ## 1.5.0 · UMA, asistente con IA
 - **UMA**: asistente con chat, voz («Oye UMA» y micrófono) y avatar animado en todas las pantallas.
 - Cerebro: Gemini (rápido, en internet) con respaldo automático a Ollama local (`qwen3:4b`, sin internet).

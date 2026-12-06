@@ -8,10 +8,13 @@ struct UMAApp: App {
             Group {
                 if sesion.cargando { ProgressView() }
                 else if sesion.yo == nil { Entrar() }
-                else { Chat() }
+                else {
+                    Tablero()
+                }
             }
             .environmentObject(sesion)
             .tint(naranja)
+            .fontDesign(.rounded)
             .task { await sesion.recuperar() }
         }
     }
@@ -22,6 +25,11 @@ final class Sesion: ObservableObject {
     @Published var yo: Yo?
     @Published var cargando = true
     func recuperar() async {
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["DEMO_JSON"] != nil {
+            yo = try? JSONDecoder().decode(Yo.self, from: Data(#"{"usuario":"demo","rol":"gerente","nombre":"Demo"}"#.utf8)); cargando = false; return
+        }
+        #endif
         yo = try? await Api.shared.yo()
         cargando = false
     }
@@ -42,7 +50,7 @@ struct Mensaje: Identifiable, Equatable {
 struct Entrar: View {
     @EnvironmentObject var sesion: Sesion
     @AppStorage("servidor") private var servidor = Api.servidorPorDefecto
-    @AppStorage("avatar") private var avatar = EstiloAvatar.orbe.rawValue
+    @AppStorage("avatar2") private var avatar = EstiloAvatar.tresD.rawValue
     @State private var usuario = ""
     @State private var clave = ""
     @State private var error = ""
@@ -51,9 +59,9 @@ struct Entrar: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 18) {
-                Avatar(estilo: EstiloAvatar(rawValue: avatar) ?? .orbe, estado: .lista).frame(width: 150).padding(.top, 40)
-                Text("UMA").font(.largeTitle.bold())
-                Text("La asistente de Elite Retail").foregroundStyle(.secondary)
+                Avatar(estilo: EstiloAvatar(rawValue: avatar) ?? .tresD, estado: .lista).frame(width: 150).padding(.top, 40)
+                Text("Elite Retail").font(.largeTitle.bold())
+                Text("Tus números en el bolsillo").foregroundStyle(.secondary)
                 VStack(spacing: 12) {
                     TextField("Usuario", text: $usuario).textContentType(.username).textInputAutocapitalization(.never).autocorrectionDisabled()
                     SecureField("Contraseña", text: $clave).textContentType(.password)
@@ -80,7 +88,7 @@ struct Entrar: View {
 struct Chat: View {
     @EnvironmentObject var sesion: Sesion
     @StateObject private var voz = Voz()
-    @AppStorage("avatar") private var avatar = EstiloAvatar.orbe.rawValue
+    @AppStorage("avatar2") private var avatar = EstiloAvatar.tresD.rawValue
     @AppStorage("hablar") private var hablar = true
     @State private var mensajes: [Mensaje] = []
     @State private var texto = ""
@@ -95,7 +103,7 @@ struct Chat: View {
         NavigationStack {
             VStack(spacing: 0) {
                 VStack(spacing: 6) {
-                    Avatar(estilo: EstiloAvatar(rawValue: avatar) ?? .orbe, estado: estado).frame(width: mensajes.isEmpty ? 190 : 110)
+                    Avatar(estilo: EstiloAvatar(rawValue: avatar) ?? .tresD, estado: estado).frame(width: mensajes.isEmpty ? 190 : 110)
                         .animation(.spring(duration: 0.35), value: mensajes.isEmpty)
                     Text(voz.escuchando && !voz.parcial.isEmpty ? voz.parcial : rotulo).font(.subheadline).foregroundStyle(.secondary).lineLimit(2).padding(.horizontal)
                 }
@@ -191,7 +199,7 @@ struct Burbuja: View {
 struct Ajustes: View {
     @EnvironmentObject var sesion: Sesion
     @Environment(\.dismiss) private var cerrar
-    @AppStorage("avatar") private var avatar = EstiloAvatar.orbe.rawValue
+    @AppStorage("avatar2") private var avatar = EstiloAvatar.tresD.rawValue
     @AppStorage("motor") private var motor = "auto"
     @AppStorage("hablar") private var hablar = true
     @AppStorage("servidor") private var servidor = Api.servidorPorDefecto
@@ -221,12 +229,13 @@ struct Ajustes: View {
                     }
                 }
                 Section {
-                    Label("Di «Oye Siri, pregúntale a UMA»", systemImage: "waveform")
+                    Label("Di «Oye Siri, pregúntale a UMA en Elite Retail»", systemImage: "waveform")
                     Text("Funciona con el iPhone bloqueado. Siri te pide la pregunta y UMA te responde en voz alta.").font(.footnote).foregroundStyle(.secondary)
                 } header: { Text("Siri") }
                 Section("Conexión") {
                     TextField("Servidor", text: $servidor).textInputAutocapitalization(.never).autocorrectionDisabled()
                     if let y = sesion.yo { LabeledContent("Sesión", value: "\(y.nombre) · \(y.rol)") }
+                    LabeledContent("Versión", value: (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "")
                     Button("Cerrar sesión", role: .destructive) { Task { await sesion.salir(); cerrar() } }
                 }
             }

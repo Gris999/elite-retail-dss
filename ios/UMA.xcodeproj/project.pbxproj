@@ -99,11 +99,11 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 10;
 				DEVELOPMENT_TEAM = 9K8XYD5JL3;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = UMA;
+				INFOPLIST_KEY_CFBundleDisplayName = "Elite Retail";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "UMA se conecta al servidor de Elite Retail en tu red Wi-Fi.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Para que puedas hablarle a UMA.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Para convertir tu voz en texto y enviársela a UMA.";
@@ -111,7 +111,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.6.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.pedroalaca.uma;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -125,11 +125,11 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 10;
 				DEVELOPMENT_TEAM = 9K8XYD5JL3;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = UMA;
+				INFOPLIST_KEY_CFBundleDisplayName = "Elite Retail";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "UMA se conecta al servidor de Elite Retail en tu red Wi-Fi.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Para que puedas hablarle a UMA.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Para convertir tu voz en texto y enviársela a UMA.";
@@ -137,7 +137,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.6.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.pedroalaca.uma;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;

@@ -110,3 +110,17 @@ def test_yo_devuelve_token(cliente):
     assert cliente.get("/api/yo").status_code == 401
     token = entrar(cliente, "gerente").get_json()["csrf"]
     assert cliente.get("/api/yo").get_json()["csrf"] == token
+
+
+def test_cada_rol_solo_lo_suyo(cliente):
+    """RF-04 sin herencia: el gerente no entra a admin, ni el admin a gerencia, ni nadie a decisiones salvo el gerente."""
+    entrar(cliente, "gerente")
+    assert cliente.get("/api/admin").status_code == 403
+    assert cliente.post("/api/admin/etl").status_code == 403
+    assert cliente.get("/api/compras").status_code == 403
+    assert cliente.post("/api/conteo", json={}).status_code == 403
+    cliente.post("/api/logout")
+    entrar(cliente, "admin")
+    assert cliente.get("/api/gerente").status_code == 403
+    assert cliente.get("/api/decisiones").status_code == 403
+    assert cliente.post("/api/decisiones", json={}).status_code == 403

@@ -2,7 +2,10 @@
 ISO/IEC 25010: seguridad e integridad · OWASP ASVS nivel 1: V2 (autenticación), V5 (validación de entradas).
 """
 
+import datetime as dt
+import math
 import os
+import re
 import time
 
 MOTIVOS = ("Producto dañado", "No era lo pedido", "Llegó tarde", "Cliente cambió de opinión")
@@ -65,6 +68,63 @@ def validar_devolucion(d):
     if motivo not in MOTIVOS:
         raise EntradaInvalida("Motivo no válido")
     return _entero(d, "product_id", 1), _entero(d, "quantity", 1), motivo
+
+
+KPIS_DECISION = {
+    "ventas_mes": "Ventas del mes",
+    "margen_pct": "Margen %",
+    "ticket": "Ticket promedio",
+}
+ESTADOS_DECISION = ("Aprobada", "En curso", "Hecha", "Descartada")
+
+
+def _texto(d, k, maximo, requerido=True):
+    v = str(d.get(k) or "").strip()
+    if requerido and not v:
+        raise EntradaInvalida(f"Falta {k}")
+    if len(v) > maximo:
+        raise EntradaInvalida(f"{k} es muy largo")
+    return v
+
+
+def validar_decision(d):
+    """Decisión del gerente: qué, quién, para cuándo y qué indicador la mide."""
+    if not isinstance(d, dict):
+        raise EntradaInvalida("Se esperaba un objeto JSON")
+    kpi = d.get("kpi")
+    if kpi not in KPIS_DECISION:
+        raise EntradaInvalida("Indicador no válido")
+    meta = _numero(d.get("meta"), "La meta")
+    limite = str(d.get("fecha_limite") or "").strip() or None
+    if limite:
+        try:
+            dt.date.fromisoformat(limite)
+        except ValueError:
+            raise EntradaInvalida("Fecha límite no válida") from None
+    return _texto(d, "alternativa", 200), _texto(d, "responsable", 100), limite, kpi, meta, _texto(d, "nota", 300, False) or None
+
+
+def _numero(v, nombre):
+    try:
+        n = float(str(v).replace(",", "."))
+    except (TypeError, ValueError):
+        raise EntradaInvalida(f"{nombre} debe ser un número") from None
+    if not math.isfinite(n) or abs(n) > 1e13:
+        raise EntradaInvalida(f"{nombre} está fuera de rango")
+    return n
+
+
+def validar_estado(d):
+    """Nuevo estado y comentario opcional (el motivo queda en el historial)."""
+    if not isinstance(d, dict) or d.get("estado") not in ESTADOS_DECISION:
+        raise EntradaInvalida("Estado no válido")
+    return d["estado"], _texto(d, "comentario", 300, False) or None
+
+
+def validar_medicion(d):
+    if not isinstance(d, dict):
+        raise EntradaInvalida("Se esperaba un objeto JSON")
+    return _numero(d.get("valor"), "El valor"), _texto(d, "nota", 300, False) or None
 
 
 def validar_busqueda(q):

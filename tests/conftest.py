@@ -23,7 +23,7 @@ class BaseFalsa:
 
     def Q(self, sql, params=None, name=None):
         if "FROM usuarios WHERE usuario" in sql:
-            roles = {"encargado": ("encargado", 1), "vendedor": ("vendedor", 1), "gerente": ("gerente", None), "admin": ("admin", None)}
+            roles = {"encargado": ("encargado", 1), "vendedor": ("vendedor", 1), "gerente": ("gerente", None), "admin": ("admin", None), "compras": ("compras", None)}
             if params[0] not in roles:
                 return pd.DataFrame()
             rol, st = roles[params[0]]

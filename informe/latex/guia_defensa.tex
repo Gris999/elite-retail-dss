@@ -1,0 +1,205 @@
+\documentclass[11pt,a4paper,oneside]{report}
+\usepackage{merriweather}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage[top=2.4cm,bottom=3.4cm,left=2.6cm,right=2.4cm]{geometry}
+\usepackage[table]{xcolor}\usepackage{graphicx,booktabs,tabularx,float,caption,enumitem,tikz,eso-pic,array,colortbl}
+\usepackage{amsmath}\usepackage[hidelinks]{hyperref}
+\definecolor{acento}{HTML}{C2410C}\definecolor{oscuro}{HTML}{9A3412}\definecolor{claro}{HTML}{FB923C}
+\definecolor{suave}{HTML}{FDBA74}\definecolor{crema}{HTML}{FED7AA}\definecolor{tinta}{HTML}{1C1917}
+% --- barra inferior y figuras de la esquina, en TODAS las páginas ---
+\newcommand{\decoracion}{\begin{tikzpicture}[remember picture,overlay]
+  \fill[claro]  ([xshift=-6.4cm,yshift=0.75cm]current page.south east) -- ([xshift=-4.4cm,yshift=2.75cm]current page.south east) -- ([xshift=-4.4cm,yshift=0.75cm]current page.south east) -- cycle;
+  \fill[suave]  ([xshift=-4.4cm,yshift=0.75cm]current page.south east) rectangle ([xshift=-2.3cm,yshift=2.75cm]current page.south east);
+  \fill[claro!85]([xshift=-2.3cm,yshift=0.75cm]current page.south east) rectangle ([yshift=2.75cm]current page.south east);
+  \fill[suave!70]([xshift=-2.3cm,yshift=2.75cm]current page.south east) -- ([yshift=0.95cm]current page.south east) -- ([yshift=2.75cm]current page.south east) -- cycle;
+  \fill[acento] ([xshift=4.2cm]current page.south west) rectangle ([yshift=0.75cm]current page.south east);
+  \node[text=white,font=\small\bfseries,anchor=west] at ([xshift=4.6cm,yshift=0.38cm]current page.south west) {\ifnum\value{page}>1 \thepage\fi};
+\end{tikzpicture}}
+\newcommand{\barralateral}{\begin{tikzpicture}[remember picture,overlay]
+  \fill[oscuro] (current page.south west) rectangle ([xshift=1.9cm]current page.north west);
+\end{tikzpicture}}
+\AddToShipoutPictureBG{\decoracion}
+\pagestyle{empty}\makeatletter\let\ps@plain\ps@empty\makeatother
+\usepackage{titlesec}
+\titleformat{\chapter}[display]{\bfseries\color{tinta}}{\color{acento}\large\MakeUppercase{\chaptertitlename}\ \thechapter}{4pt}{\LARGE}
+\titleformat{\section}{\bfseries\large\color{tinta}}{\color{acento}\thesection}{8pt}{}
+\titleformat{\subsection}{\bfseries\color{tinta}}{\color{acento}\thesubsection}{8pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\assignpagestyle{\chapter}{empty}
+% --- índice con el estilo del ejemplo: capítulos en negrita y mayúsculas, puntos guía ---
+\usepackage[titles]{tocloft}\addto\captionsspanish{\renewcommand{\contentsname}{\texorpdfstring{\hfill Índice\hfill\null}{Índice}}\renewcommand{\listfigurename}{\texorpdfstring{\hfill Índice de figuras\hfill\null}{Figuras}}\renewcommand{\listtablename}{\texorpdfstring{\hfill Índice de tablas\hfill\null}{Tablas}}}
+\renewcommand{\cfttoctitlefont}{\centering\LARGE\bfseries}\renewcommand{\cftloftitlefont}{\centering\LARGE\bfseries}\renewcommand{\cftlottitlefont}{\centering\LARGE\bfseries}\setlength{\cftbeforetoctitleskip}{0pt}
+\renewcommand{\cftchapfont}{\bfseries}\renewcommand{\cftchappagefont}{\bfseries}
+\renewcommand{\cftchapleader}{\bfseries\cftdotfill{1.2}}\renewcommand{\cftdotsep}{1.2}
+\setlength{\cftbeforechapskip}{7pt}\setlength{\cftbeforesecskip}{2pt}\setlength{\cftsecindent}{1.6em}\setlength{\cftsubsecindent}{3.4em}
+\renewcommand{\cftsecfont}{\normalsize}\renewcommand{\cftsubsecfont}{\small}\renewcommand{\cftsubsecpagefont}{\small}
+\captionsetup{font=small,labelfont={bf,color=acento}}
+\setlist{itemsep=2pt,topsep=4pt}
+\graphicspath{{img/}}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.25}\setlength{\emergencystretch}{3em}\let\oldus\_\renewcommand{\_}{\oldus\allowbreak}
+\newcommand{\caja}[1]{\begin{center}\fcolorbox{acento}{crema!35}{\parbox{0.92\linewidth}{\vspace{3pt}#1\vspace{3pt}}}\end{center}}
+\begin{document}
+
+\begin{titlepage}\AddToShipoutPictureBG*{\barralateral}
+\newgeometry{left=3.2cm,right=2.4cm,top=2.2cm,bottom=3.4cm}\centering
+{\large\bfseries UNIVERSIDAD AUTÓNOMA GABRIEL RENÉ MORENO\\[2pt] FACULTAD DE INGENIERÍA EN CIENCIAS DE LA\\[2pt] COMPUTACIÓN Y TELECOMUNICACIONES}\\[14pt]
+\includegraphics[width=4.6cm]{logo_ficct.png}\\[18pt]
+{\large\bfseries\MakeUppercase{Guía de defensa}}\\[6pt]
+{\normalsize\bfseries\color{acento} Guion, demostración y preguntas probables}\\[22pt]
+\arrayrulecolor{tinta}\setlength{\arrayrulewidth}{0.6pt}
+\begin{tabular}{|>{\columncolor{crema}}p{3.2cm}|p{9.2cm}|}\hline
+\textbf{Materia} & Sistemas para el Soporte a la Toma de Decisiones\\\hline
+\textbf{Docente} & Ing. Jesús Bautista\\\hline
+\end{tabular}\\[14pt]
+\begin{tabular}{|p{3.2cm}|p{6.6cm}|p{2.2cm}|}\hline
+\cellcolor{crema}\textbf{Integrantes} & Alaca Pedro & 222007281\\\hline
+\cellcolor{crema} & Viveros Chávez Rodrigo Edgar & 222010371\\\hline
+\cellcolor{crema} & Fernández José Alberto & 222008301\\\hline
+\end{tabular}
+\vfill
+{\large\bfseries Santa Cruz -- Bolivia}\\[3pt]{Gestión II-2026}
+\restoregeometry
+\end{titlepage}
+
+\tableofcontents
+\chapter[REGLA DE ORO PARA RESPONDER]{Regla de oro para responder}
+\caja{Evidencia (un dato o un archivo) → problema → solución → cómo se mide. Si no sabes algo: «eso lo dejamos como trabajo futuro y lo mediríamos así...».}
+\chapter[GUION DE EXPOSICIÓN POR INTEGRANTE]{Guion de exposición por integrante}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{lXr}
+\toprule
+\textbf{Integrante} & \textbf{Parte} & \textbf{Tiempo} \\
+\midrule
+Alaca Pedro & Caso, problema y solución técnica (ETL, DW, app, decisiones, iPhone, UMA) & 4 min \\
+Viveros Chávez Rodrigo Edgar & Datos y análisis estadístico (calidad, regresiones, RFM) & 3 min \\
+Fernández José Alberto & Finanzas, optimización, matriz de decisión y recomendaciones & 3 min \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section{Alaca Pedro: caso, problema y solución}
+\begin{itemize}
+\item Caso: Elite Retail UK, 20 tiendas, 2.000 productos, 100 mil clientes, 1 millón de ventas en 2025 (£ 8.621.562.381).
+\item Problema: el DW del docente estaba vacío y el TPS acepta datos malos: 96,2 \% de ventas con alguna alerta.
+\item Solución: ETL nocturno con control de calidad → DW mejorado → app por rol en web e iPhone → registro de decisiones que mide el resultado → UMA para preguntar en lenguaje natural.
+\end{itemize}
+\section{Viveros Chávez Rodrigo Edgar: datos y análisis}
+\begin{itemize}
+\item Calidad: 95,0 \% de ventas registradas por empleados de otra tienda; productos inactivos vendidos; emails repetidos.
+\item Regresión 1: el tamaño de la tienda no explica las ventas (p = 0,573).
+\item Regresión 2: el precio casi no cambia lo vendido (elasticidad -0,0).
+\item RFM: 20.679 clientes «en riesgo» que eran buenos.
+\end{itemize}
+\section{Fernández José Alberto: finanzas y decisión}
+\begin{itemize}
+\item Margen bruto 74,8 \%, CLV £ 322.382.
+\item Optimización: £ 255.400 vs £ 247.600 repartiendo igual.
+\item Matriz: gana «Validar en caja empleado + tienda + producto activo» (prioridad 3,82 de 5).
+\item Recomendación: piloto de 3 meses medido con el registro de decisiones.
+\end{itemize}
+\chapter[DEMOSTRACIÓN PASO A PASO]{Demostración paso a paso}
+\begin{enumerate}
+\item Antes: Docker Desktop abierto, https://localhost cargado, iPhone desbloqueado con la app abierta.
+\item Gerente → Resumen: «esta es la cifra principal; aquí la fecha de los datos».
+\item Gerente → Calidad: «el 96,2 \% tiene alguna alerta, pero ninguna venta se pierde».
+\item Gerente → Decisiones: aprobar una opción (responsable, fecha, indicador, meta) → Iniciar → Medir → Historial.
+\item Encargado → Registrar: conteo de un producto, confirmar, ver la diferencia.
+\item Administrador → Ejecutar carga y mostrar la bitácora (0 filas nuevas = no duplica).
+\item iPhone: mostrar las mismas pestañas, exportar a Excel y preguntarle a UMA «¿cómo van las ventas?».
+\end{enumerate}
+\section{Si algo falla en vivo}
+\begin{itemize}
+\item La web no carga: revisar que Docker esté encendido; usar las capturas del informe.
+\item UMA no responde: sin internet usa el modelo local; si tampoco, explicar con las capturas.
+\item El iPhone no conecta: debe estar en la misma Wi-Fi; mostrar la web en el celular como respaldo.
+\end{itemize}
+\chapter[NÚMEROS QUE HAY QUE SABER]{Números que hay que saber}
+\begin{table}[H]\centering\small
+\caption{Números clave}
+\begin{tabularx}{\linewidth}{Xr}
+\toprule
+\textbf{Dato} & \textbf{Valor} \\
+\midrule
+Ventas 2025 & £ 8.621.562.381 \\
+Ventas (transacciones) & 1.000.000 \\
+Clientes & 99.996 \\
+Margen bruto & 74,8 \% \\
+Ticket promedio & £ 8.622 \\
+Ventas con alguna alerta & 96,2 \% \\
+Tiempo de la carga & ≈ 33 s \\
+Tamaño tienda: p & 0,573 \\
+Elasticidad precio & -0,0 \\
+Clientes en riesgo & 20.679 \\
+CLV & £ 322.382 \\
+Pronóstico: error & 16,5 \% (vs 24,5 \%) \\
+Pruebas automáticas & 41 \\
+RTO / RPO & 4 h / 24 h \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\chapter[PREGUNTAS PROBABLES]{Preguntas probables}
+\textbf{¿De dónde salen los datos si no hay cajas?}
+
+Del dataset oficial del caso cargado en la base TPS\_Elite\_Retail, que hace de sistema de ventas. En una empresa real las cajas escribirían ahí; nuestro sistema empieza en ese punto.
+
+\textbf{¿Qué diferencia hay entre TPS y DW?}
+
+El TPS registra cada venta al momento; el DW guarda los datos ordenados e históricos para analizar.
+
+\textbf{¿Qué es el ETL y qué está automatizado?}
+
+Extrae, limpia y carga. Corre solo cada noche, carga solo lo nuevo, marca problemas y deja bitácora.
+
+\textbf{¿Por qué no rechazan las ventas con advertencia?}
+
+Porque son ventas reales: rechazarlas falsearía los totales. Se cargan marcadas y se reportan para corregir el origen.
+
+\textbf{¿Qué significa p = 0,4?}
+
+Que la relación puede ser casualidad: el tamaño de la tienda no explica las ventas.
+
+\textbf{¿Por qué casi nada sale significativo?}
+
+Porque todo rinde igual (dataset sintético). Eso mismo es un hallazgo: no hay gestión diferenciada.
+
+\textbf{¿Cómo sabe el sistema si una decisión funcionó?}
+
+Al aprobarla guarda el valor inicial del indicador y la meta; luego mide el valor actual desde el DW y calcula el avance. Todo queda en el historial.
+
+\textbf{¿Qué decisiones toma el gerente con esto?}
+
+Las 5 alternativas de la matriz: validar en caja, consolidar proveedores, reactivar clientes en riesgo, rediseñar fidelidad y cerrar/reducir la tienda con menor venta por m².
+
+\textbf{¿Por qué gana validar en caja?}
+
+Buena rentabilidad, bajo riesgo, fácil, y corrige la causa raíz: sin datos confiables no se puede medir ninguna otra decisión.
+
+\textbf{¿UMA puede inventar datos?}
+
+No: responde usando funciones del servidor que leen el DW, y cada rol solo usa las suyas.
+
+\textbf{¿Por qué el modelo de abandono dice experimental?}
+
+Con clientes reales tiene AUC 0,80, pero con el dataset sintético da 0,50 (azar). Lo decimos con honestidad en vez de esconderlo.
+
+\textbf{¿Cómo protegen los datos?}
+
+HTTPS, contraseñas con hash, roles sin herencia, token CSRF, CSP estricta y un usuario de base que no puede ver datos personales.
+
+\textbf{¿Qué pasa si se cae el servidor?}
+
+Plan ISO 22301: respaldo diario, restaurar, re-ejecutar el ETL (no duplica); volver en menos de 4 h perdiendo como máximo 24 h.
+
+\textbf{¿Por qué una app nativa y no solo la web?}
+
+Para el gerente y los encargados en movimiento: notificaciones, Siri, Llavero y exportar a Excel desde el teléfono.
+
+\textbf{¿Qué normas siguieron?}
+
+IEEE 830 (requisitos), ISO 22301 (continuidad), OWASP ASVS (seguridad), WCAG 2.1 AA (accesibilidad), ISO/IEC 25010 (calidad), UML 2.5; métodos Kimball, CRISP-DM y Scrum.
+
+\textbf{¿Limitaciones?}
+
+Dataset sintético y muy uniforme; no trae metas ni el precio cobrado; los montos de la matriz son supuestos a validar con un piloto.
+
+\end{document}

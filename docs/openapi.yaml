@@ -128,6 +128,70 @@ paths:
       responses:
         '200': {description: OK, content: {application/json: {schema: {type: object, properties: {gemini: {type: boolean}, ollama_modelo: {type: string}}}}}}
         '401': {$ref: '#/components/responses/E401'}
+  /decisiones:
+    get:
+      summary: Decisiones del gerente con su avance (valor inicial, actual y meta del indicador)
+      responses:
+        '200': {description: OK}
+        '401': {$ref: '#/components/responses/E401'}
+    post:
+      summary: Registrar una decisión (alternativa, responsable, fecha límite, indicador y meta)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [alternativa, responsable, kpi, meta]
+              properties:
+                alternativa: {type: string, maxLength: 200}
+                responsable: {type: string, maxLength: 100}
+                fecha_limite: {type: string, format: date}
+                kpi: {type: string, enum: [ventas_mes, margen_pct, ticket]}
+                meta: {type: number}
+                nota: {type: string, maxLength: 300}
+      responses:
+        '200': {description: Registrada}
+        '400': {description: Datos inválidos}
+        '401': {$ref: '#/components/responses/E401'}
+  /decisiones/{did}/estado:
+    post:
+      summary: Cambiar el estado de una decisión
+      parameters:
+        - {name: did, in: path, required: true, schema: {type: integer}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [estado], properties: {estado: {type: string, enum: [Aprobada, En curso, Hecha, Descartada]}, comentario: {type: string, maxLength: 300}}}
+      responses:
+        '200': {description: OK}
+        '400': {description: Transición o estado inválido (Aprobada→En curso|Descartada; En curso→Hecha|Descartada)}
+        '401': {$ref: '#/components/responses/E401'}
+        '404': {description: La decisión no existe}
+  /decisiones/{did}/historial:
+    get:
+      summary: Historial de estados y mediciones de una decisión (auditoría)
+      parameters:
+        - {name: did, in: path, required: true, schema: {type: integer}}
+      responses:
+        '200': {description: OK}
+        '401': {$ref: '#/components/responses/E401'}
+  /decisiones/{did}/medicion:
+    post:
+      summary: Registrar una medición fechada del indicador de la decisión
+      parameters:
+        - {name: did, in: path, required: true, schema: {type: integer}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [valor], properties: {valor: {type: number}, nota: {type: string, maxLength: 300}}}
+      responses:
+        '200': {description: Guardada}
+        '400': {description: Valor inválido}
+        '401': {$ref: '#/components/responses/E401'}
+        '404': {description: La decisión no existe}
   /producto:
     get:
       summary: Buscar producto por SKU o nombre (máx. 8 resultados)

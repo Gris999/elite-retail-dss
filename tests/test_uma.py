@@ -15,7 +15,9 @@ def test_vendedor_no_ve_datos_de_gerencia():
 
 
 def test_gerente_ve_todas():
-    assert set(H("gerente").disponibles()) == set(uma.Herramientas.ROLES)
+    # sin herencia: el gerente ve todo lo suyo, pero no las herramientas personales del vendedor
+    assert set(H("gerente").disponibles()) == {n for n, r in uma.Herramientas.ROLES.items() if "gerente" in r}
+    assert "mis_ventas" not in H("gerente").disponibles()
 
 
 def test_herramienta_inexistente():

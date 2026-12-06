@@ -123,7 +123,7 @@ def test_encargado_exactitud_y_meta(cliente, tableros):
 
 
 def test_compras_combina_sql_y_modelos(cliente, tableros):
-    entrar(cliente, "gerente")  # el gerente puede ver todos los tableros
+    entrar(cliente, "compras")
     d = cliente.get("/api/compras").get_json()
     assert d["proveedores"][0]["margen"] == 6.0
     assert {"regresion_precio", "optimizacion", "inactivos", "escenario"} <= d.keys()

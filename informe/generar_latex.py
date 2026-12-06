@@ -20,7 +20,7 @@ def e(x):  # escapa caracteres especiales de LaTeX
 f = lambda n: f"{n:,.0f}".replace(",", ".")
 L = []
 def w(*t): L.extend(t)
-def cap(n, t): w(rf"\chapter{{{t}}}") if n == 0 else w(rf"\{'sub' * (n - 1)}section{{{t}}}")
+def cap(n, t): w(rf"\chapter[{t.upper()}]{{{t}}}") if n == 0 else w(rf"\{'sub' * (n - 1)}section{{{t}}}")
 def p(t): w(e(t), "")
 def items(xs, env="itemize"): w(rf"\begin{{{env}}}", *[rf"\item {e(x)}" for x in xs], rf"\end{{{env}}}")
 def fig(img, capt, width=0.95):
@@ -33,53 +33,14 @@ def tabla(cols, rows, spec=None, capt=None):
     for r in rows: w(" & ".join(e(x) for x in r) + r" \\")
     w(r"\bottomrule", r"\end{tabularx}", r"\end{table}" if capt else r"\end{center}")
 
-# ---------------- preámbulo y portada ----------------
-w(r"""\documentclass[11pt,a4paper,oneside]{report}
-\usepackage{fontspec}\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
-\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
-\usepackage[spanish,es-noshorthands]{babel}\usepackage[margin=2.5cm]{geometry}
-\usepackage[table]{xcolor}\usepackage{graphicx,booktabs,tabularx,float,caption,enumitem,fancyhdr}
-\usepackage[hidelinks]{hyperref}
-\definecolor{acento}{HTML}{B45309}\definecolor{tinta}{HTML}{1C1917}
-\usepackage{titlesec}
-\titleformat{\chapter}[display]{\sffamily\bfseries\color{tinta}}{\color{acento}\large\MakeUppercase{\chaptertitlename}\ \thechapter}{4pt}{\LARGE}
-\titleformat{\section}{\sffamily\bfseries\large\color{tinta}}{\color{acento}\thesection}{8pt}{}
-\titleformat{\subsection}{\sffamily\bfseries\color{tinta}}{\color{acento}\thesubsection}{8pt}{}
-\titlespacing*{\chapter}{0pt}{0pt}{18pt}
-\captionsetup{font=small,labelfont={bf,color=acento}}
-\setlist{itemsep=2pt,topsep=4pt}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily Elite Retail UK · Sistema de soporte a decisiones}\fancyhead[R]{\small\sffamily\thepage}
-\renewcommand{\headrulewidth}{0.3pt}
-\graphicspath{{img/}}
-\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
-\begin{document}
-\begin{titlepage}\sffamily\centering
-\newgeometry{margin=2.5cm}
-{\large\bfseries UNIVERSIDAD AUTÓNOMA GABRIEL RENÉ MORENO}\\[10pt]
-{\color[HTML]{1F4E8C}\large\bfseries\itshape FACULTAD DE INGENIERÍA EN CIENCIAS DE LA\\ COMPUTACIÓN Y TELECOMUNICACIONES}\\[22pt]
-\includegraphics[width=4.2cm]{logo_ficct.png}\\[24pt]
-{\Large\bfseries Elite Retail UK: Sistema de Soporte a Decisiones\\[4pt] con Inteligencia de Negocios}\\[30pt]
-\raggedright
-\begin{tabular}{@{}l@{\hspace{6pt}}l}
-\textbf{MATERIA:} & Sistemas para el Soporte a la Toma de Decisiones\\[6pt]
-\textbf{DOCENTE:} & Ing. Jesús Bautista\\[6pt]
-\textbf{GESTIÓN:} & II-2026\\[6pt]
-\textbf{INTEGRANTES:} & \\
-\end{tabular}\\[6pt]
-\begin{tabular}{@{\hspace{1.2em}}l@{\hspace{3cm}}l}
-$\bullet$\ Alaca Pedro & 222007281\\
-$\bullet$\ Viveros Chávez Rodrigo Edgar & 222010371\\
-\end{tabular}\\[14pt]
-\textbf{FECHA:} diciembre de 2026
-\vfill
-\centering{\bfseries Santa Cruz -- Bolivia}
-\restoregeometry
-\end{titlepage}
-\tableofcontents\listoffigures\listoftables
-""")
+# ---------------- preámbulo y portada (estilo común: estilo_latex.py) ----------------
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from estilo_latex import preambulo, portada
+w(preambulo(), portada("Elite Retail UK: sistema de soporte a decisiones con inteligencia de negocios", "Informe del Proyecto Integrador"),
+  r"\tableofcontents\listoffigures\listoftables")
 
 # ---------------- resumen ejecutivo ----------------
-w(r"\chapter*{Resumen ejecutivo}\addcontentsline{toc}{chapter}{Resumen ejecutivo}")
+w(r"\chapter*{Resumen ejecutivo}\addcontentsline{toc}{chapter}{RESUMEN EJECUTIVO}")
 p(f"Elite Retail UK es una cadena de 20 tiendas del Reino Unido con 1.000.000 de ventas en 2025 (£ {f(K['ventas'])}), 100.000 clientes y 2.000 productos. "
   "El docente entregó el diseño de un Data Warehouse en SQL Server y el dataset oficial del sistema de ventas (TPS).")
 p(f"Problema: el Data Warehouse estaba diseñado pero vacío, sin carga ni control de calidad, y el TPS acepta datos inconsistentes: el {Q['ventas_con_algun_problema_pct']} % de las ventas "
@@ -329,13 +290,59 @@ fig("uml_componentes.png", "Componentes con interfaces ofrecidas (bola) y requer
 cap(1, "Aplicación por rol")
 tabla(["Rol", "Nivel", "Qué ve y decide"], [("Vendedor", "operativo", "ventas vs meta, clientes a contactar"), ("Encargado", "operativo/táctico", "meta de la tienda; registra conteos y devoluciones"),
       ("Compras", "táctico", "proveedores, categorías, precios y promociones"), ("Gerente", "estratégico", "resumen, clientes, en qué invertir, análisis y calidad de datos"), ("Administrador", "técnico", "bitácora, calidad, ejecutar carga")], "llX", "Roles y nivel de decisión")
-for img, c in [("app_gerente.jpg", "Gerente: resumen y decisiones prioritarias"), ("app_finanzas.jpg", "Gerente: alternativas ordenadas por puntaje"), ("app_vendedor.jpg", "Vendedor: meta del mes y clientes para llamar"),
-               ("app_encargado.jpg", "Encargado: meta de la tienda y más vendidos"), ("app_compras.jpg", "Compras: proveedores, categorías y qué hacer"), ("app_admin.jpg", "Administrador: estado de las cargas")]:
-    fig(img, c, 0.72)
+for img, c in [("web_resumen.jpg", "Gerente (web): resumen con la cifra principal, ventas vs meta y decisiones prioritarias"),
+               ("web_clientes.jpg", "Gerente (web): clientes, grupos y qué hacer con cada uno"),
+               ("web_decisiones.jpg", "Gerente (web): registro de decisiones en 4 pasos"),
+               ("web_analisis.jpg", "Gerente (web): análisis en lenguaje de negocio (el detalle técnico queda plegado)"),
+               ("web_calidad.jpg", "Gerente (web): calidad de datos con alertas explicadas")]:
+    fig(img, c, 0.9)
+for img, c in [("app_vendedor.jpg", "Vendedor: meta del mes y clientes para llamar"), ("app_encargado.jpg", "Encargado: meta de la tienda y más vendidos"),
+               ("app_compras.jpg", "Compras: proveedores, categorías y qué hacer"), ("app_admin.jpg", "Administrador: estado de las cargas")]:
+    fig(img, c + " (captura de la versión 1.4)", 0.72)
 cap(1, "Visualización de KPIs")
-p("Diseño basado en referencias open source (shadcn/ui, MIT, y Tremor, Apache-2.0): barra lateral por rol, pocos KPIs grandes, listas con barras y la lista de qué hacer, con el mínimo de texto. Las tablas técnicas quedan en «Ver detalle». El gerente tiene 5 pestañas (Resumen, Clientes, Decisiones, Análisis, Calidad de datos). Formularios sobre Tabler (MIT), accesible (WCAG 2.1 AA) y adaptado a celular; funciona sin internet.")
+p("Diseño basado en referencias open source (shadcn/ui, MIT, y Tremor, Apache-2.0): barra lateral por rol, una tarjeta principal naranja con la cifra más importante de cada pantalla, pocos KPIs, listas con barras y la lista de qué hacer, con el mínimo de texto. Cada pantalla dice de cuándo son los datos («Datos al 5 dic 2026, 19:18»). Los números usan coma decimal (96,2 %) y fechas legibles (31 mar 2026). Las tablas técnicas quedan plegadas en «Detalle técnico». Modo oscuro automático, accesible (WCAG 2.1 AA) y adaptado a celular.")
 cap(1, "Plan de continuidad")
 p("Resumen: bitácora con estado, ETL incremental e idempotente, respaldo diario, servidor alterno; RTO 4 h y RPO 24 h. Plan completo en el Anexo B (ISO 22301).")
+
+# ---------------- 8b. versión 1.6 ----------------
+cap(0, "Decidir, medir y llevarlo al celular (versión 1.6)")
+p("Un sistema de soporte a decisiones no termina en el tablero: debe ayudar a decidir y luego medir si la decisión funcionó. Esta versión cierra ese ciclo y lleva el sistema al iPhone.")
+cap(1, "Registro y seguimiento de decisiones")
+p("El gerente elige una alternativa de la matriz y la aprueba asignando responsable, fecha límite, indicador (ventas del mes, margen % o ticket promedio) y meta. El sistema guarda el valor inicial del indicador y calcula el avance:")
+w(r"\[ \text{avance} = \frac{\text{valor actual} - \text{valor inicial}}{\text{meta} - \text{valor inicial}} \times 100 \]")
+items(["Estados: Aprobada → En curso → Hecha, o Descartada (con motivo obligatorio). Las transiciones inválidas se rechazan.",
+       "Mediciones: automáticas desde el DW (último mes) o manuales con nota; todo cambio queda en un historial de auditoría (tabla decision_eventos).",
+       "Si el indicador empeora, el avance sale negativo y se muestra «Empeoró»; si pasa la fecha límite, se marca «vencida».",
+       "Base de datos: sql/04_decisiones.sql crea decisiones, decision_eventos y decision_mediciones con restricciones CHECK; la app solo puede insertar y cambiar el estado (mínimo privilegio)."])
+fig("web_decisiones.jpg", "Pantalla Decisiones: en seguimiento, por decidir y cerradas", 0.9)
+cap(1, "Aplicación nativa para iPhone")
+p("App «Elite Retail» hecha en SwiftUI (no es una copia de la web dentro del teléfono): mismas pestañas por rol que la web, gráficos con Swift Charts, modo oscuro, exportación a Excel (CSV) y UMA en 3D. Las credenciales se guardan en el Llavero de iOS y la conexión usa HTTPS con el certificado del servidor de la empresa.")
+w(r"\begin{figure}[H]\centering\includegraphics[width=0.24\linewidth]{ios_resumen.jpg}\hfill\includegraphics[width=0.24\linewidth]{ios_decisiones.jpg}\hfill\includegraphics[width=0.24\linewidth]{ios_analisis.jpg}\hfill\includegraphics[width=0.24\linewidth]{ios_calidad.jpg}\caption{App iPhone: Resumen, Decisiones, Análisis y Calidad}\end{figure}")
+items(["Registrar (encargado): valida cantidades, desactiva Guardar si faltan datos y pide confirmación mostrando la diferencia antes de guardar.",
+       "Decisiones: confirmación antes de cambiar el estado y motivo obligatorio al descartar; si falla, lo avisa (no falla en silencio).",
+       "Cada pantalla indica la fecha de los datos y se puede actualizar deslizando hacia abajo."])
+cap(1, "UMA: asistente con inteligencia artificial")
+p("UMA responde preguntas en lenguaje natural por chat o por voz. No inventa cifras: usa «herramientas» (funciones del servidor) que consultan el DW, y cada rol solo puede usar las suyas. Usa Gemini (en internet) y, si no hay conexión, un modelo local con Ollama.")
+tabla(["Modelo entrenado", "Qué hace", "Resultado"], [
+ ("Pronóstico estacional", "proyecta las ventas de los próximos 3 meses con la estacionalidad de un minorista real del Reino Unido (UCI)", "error 16,5 % frente a 24,5 % del método ingenuo"),
+ ("Riesgo de abandono (Gradient Boosting)", "probabilidad de que un cliente deje de comprar", "AUC 0,80 con datos reales; 0,50 en Elite (datos sintéticos): se muestra como EXPERIMENTAL"),
+ ("Anomalías (Isolation Forest)", "detecta las ventas más raras para revisar", "4.991 líneas (0,5 %) por £ 25,8 M")], "lXX", "Modelos de IA entrenados por el equipo")
+cap(1, "Seguridad y calidad del software")
+items(["Cada rol ve solo lo suyo, también el gerente (RF-04); probado con pruebas automáticas.",
+       "Usuario de base de datos de mínimo privilegio: la app no puede leer datos personales ni borrar tablas.",
+       "HTTPS (Caddy), token CSRF en toda escritura, CSP estricta, contraseñas con hash, límite de intentos de login.",
+       "Validación de entradas (números finitos, fechas reales, meta distinta del valor inicial).",
+       "41 pruebas automáticas (unitarias, API, tableros, contrato OpenAPI e integración)."])
+cap(1, "Revisión externa y mejoras de experiencia de usuario")
+p("El trabajo se sometió a una revisión independiente con otro asistente de IA (Codex) en tres enfoques: técnico (nota 6,5/10, 19 hallazgos), diseño visual (6,5/10) y experiencia de usuario (5,5/10, evaluación heurística de Nielsen). Se corrigieron los hallazgos graves:")
+tabla(["Hallazgo", "Corrección"], [
+ ("El gerente heredaba los permisos de todos los roles", "cada rol solo accede a lo suyo"),
+ ("El modelo de abandono no funciona con datos sintéticos", "se rotula experimental con advertencia"),
+ ("Las decisiones no se podían medir ni auditar", "mediciones, historial y transiciones válidas"),
+ ("Registrar en iPhone guardaba 0 si el campo estaba vacío", "validación y confirmación antes de guardar"),
+ ("Números y textos técnicos (manager_id, 96.2)", "lenguaje de negocio y coma decimal"),
+ ("No se sabía de cuándo eran los datos", "fecha de la última carga en cada pantalla"),
+ ("El botón de UMA tapaba datos en el iPhone", "UMA pasa a la barra superior")], "XX", "Hallazgos de la revisión externa y su corrección")
 
 # ---------------- 9. conclusiones ----------------
 cap(0, "Conclusiones y recomendaciones")
@@ -350,7 +357,7 @@ cap(1, "Limitaciones y trabajo futuro")
 items(["El dataset es sintético y muy uniforme; no trae metas ni precio cobrado.", "Los montos de la matriz de decisión son supuestos a validar.", "Trabajo futuro: historia de cambios (SCD2), pronóstico de demanda e integración con el TPS en tiempo real."])
 
 # ---------------- bibliografía ----------------
-w(r"\begin{thebibliography}{9}\addcontentsline{toc}{chapter}{Bibliografía}")
+w(r"\begin{thebibliography}{9}\addcontentsline{toc}{chapter}{BIBLIOGRAFÍA}")
 for k, b in [("chapman", "Chapman, P. et al. (2000). CRISP-DM 1.0: Step-by-step data mining guide. SPSS."),
              ("chicaiza", "Chicaiza Palate, C. (2022). Desarrollo de una propuesta de inteligencia de negocios en el área de ventas de la empresa Amnufarvet utilizando la metodología Kimball. UNACH."),
              ("ieee830", "IEEE (1998). IEEE Std 830-1998: Recommended Practice for Software Requirements Specifications."),
@@ -400,15 +407,16 @@ cap(1, "Evaluación y mejora")
 p("Simulacro de restauración cada semestre. Indicadores: tiempo real de recuperación vs RTO, cargas fallidas por mes, % de ventas con advertencias. Las no conformidades generan acciones correctivas (PDCA).")
 
 cap(0, "Manual de uso de la aplicación")
-items(["Abrir Docker Desktop (contenedor elite_mssql encendido).", "Ejecutar: .venv/bin/python app/servidor.py y abrir http://localhost:8800.",
+items(["Abrir Docker Desktop (contenedores elite_mssql, app y caddy encendidos).", "Abrir https://localhost en la computadora (o la IP de la Mac desde el celular, en la misma Wi-Fi).",
        "Elegir el rol de prueba e ingresar la contraseña (archivo .env, no se comparte).", "Vendedor: revisar la meta y la lista de clientes a contactar.",
-       "Encargado: en «Registrar en tienda», buscar el producto, ingresar stock del sistema y contado, y pulsar Registrar.",
-       "Administrador: en «Sistema», pulsar «Ejecutar carga ahora» y revisar la bitácora.", "Gerente: recorrer Resumen, Calidad, Finanzas y Modelos."], "enumerate")
+       "Encargado: en «Registrar», buscar el producto, escribir el stock del sistema y el contado, revisar la diferencia y confirmar.",
+       "Compras: revisar proveedores, categorías y precios.", "Gerente: Resumen → Clientes → Decisiones (aprobar una opción, iniciar, medir) → Análisis → Calidad de datos.",
+       "Administrador: pulsar «Ejecutar carga ahora» y revisar la bitácora.", "iPhone: abrir la app Elite Retail, iniciar sesión y usar las pestañas; el botón de estrellitas (arriba) abre a UMA."], "enumerate")
 
 cap(0, "Archivos del proyecto")
 tabla(["Carpeta / archivo", "Contenido"], [("sql/", "script original del docente y mejoras"), ("datos/cargar_tps_oficial.py", "carga del dataset oficial en el TPS"),
       ("etl/etl_elite_retail.py", "ETL incremental con control de calidad"), ("analisis/analisis.py", "KPIs, regresiones, RFM, alternativas y optimización"),
-      ("app/", "aplicación web por rol"), ("informe/", "informe, presentación, guía de defensa y diagramas")], "lX")
+      ("app/", "aplicación web por rol y asistente UMA"), ("ios/", "app nativa para iPhone (SwiftUI)"), ("tests/", "41 pruebas automáticas"), ("informe/", "informe, presentación, guía de defensa y diagramas")], "lX")
 w(r"\end{document}")
 
 open(f"{OUT}/informe.tex", "w").write("\n".join(L))

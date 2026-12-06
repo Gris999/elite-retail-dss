@@ -3,10 +3,11 @@ import SwiftUI
 enum EstadoUMA { case lista, escucha, piensa, habla }
 
 enum EstiloAvatar: String, CaseIterable, Identifiable {
-    case minimalista, ilustrada, orbe, robot
+    case tresD, minimalista, ilustrada, orbe, robot
     var id: String { rawValue }
     var nombre: String {
         switch self {
+        case .tresD: return "UMA 3D"
         case .minimalista: return "A · Minimalista"
         case .ilustrada: return "B · Ilustrada"
         case .orbe: return "C · Orbe tipo Siri"
@@ -24,6 +25,10 @@ struct Avatar: View {
     var estado: EstadoUMA
 
     var body: some View {
+        if estilo == .tresD { Avatar3D(estado: estado).aspectRatio(1, contentMode: .fit).accessibilityLabel("UMA") } else { plano }
+    }
+
+    private var plano: some View {
         TimelineView(.animation) { tl in
             let t = tl.date.timeIntervalSinceReferenceDate
             let parpado = (t.truncatingRemainder(dividingBy: 4.5)) > 4.35 ? 0.12 : 1.0
@@ -36,7 +41,7 @@ struct Avatar: View {
                     switch estilo {
                     case .minimalista: minimalista(s, parpado, boca, mirada)
                     case .ilustrada: ilustrada(s, parpado, boca, mirada)
-                    case .orbe: orbe(s, t)
+                    case .orbe, .tresD: orbe(s, t)
                     case .robot: robot(s, parpado, boca, mirada)
                     }
                 }

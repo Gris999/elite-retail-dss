@@ -24,6 +24,7 @@ from werkzeug.security import check_password_hash
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import uma
 from seguridad import EntradaInvalida, LimiteIntentos, CABECERAS, cargar_config, validar_conteo, validar_devolucion, validar_busqueda
+from seguridad import KPIS_DECISION, ESTADOS_DECISION, validar_decision, validar_estado, validar_medicion
 
 warnings.filterwarnings("ignore", category=UserWarning)  # aviso de pandas por usar DBAPI sin SQLAlchemy
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -98,7 +99,7 @@ def rol(*permitidos):
             u = session.get("u")
             if not u:
                 return jsonify(codigo=401, error="No autenticado"), 401
-            if u["rol"] not in permitidos and u["rol"] != "gerente":
+            if u["rol"] not in permitidos:  # sin herencia: cada rol solo lo suyo (RF-04)
                 return jsonify(codigo=403, error="Sin permiso para este rol"), 403
             return f(u, *a, **k)
 
@@ -194,7 +195,12 @@ def logout():
 def yo():
     if not session.get("u"):
         return jsonify(codigo=401, error="No autenticado"), 401
-    return jsonify(dict(session["u"], csrf=session.get("csrf", "")))
+    try:  # para que cada pantalla diga de cuándo son los datos (UX: visibilidad del estado)
+        r = Q("SELECT TOP 1 CONVERT(varchar(16),fin,120) fin FROM etl_bitacora WHERE fin IS NOT NULL ORDER BY carga_id DESC")
+        act = str(r.iloc[0]["fin"]) if len(r) else None
+    except Exception:
+        act = None
+    return jsonify(dict(session["u"], csrf=session.get("csrf", ""), actualizado=act))
 
 
 # ---------------- VENDEDOR (operativo) ----------------
@@ -407,6 +413,118 @@ def gerente(u):
         cliente_key) clientes, MAX(t.square_footage) m2, SUM(sales_amount)/MAX(t.square_footage) por_m2 FROM fact_ventas f
                JOIN dim_tienda t ON t.tienda_key=f.tienda_key GROUP BY t.store_name ORDER BY ventas DESC""")
     return jsonify(r=R, mes=recs(mes.merge(meta, on="tiempo_key", how="left")), mercados=recs(mer), corte=CORTE)
+
+
+# ---------------- DECISIONES (cerrar el ciclo: analizar → decidir → ejecutar → medir) ----------------
+def _valor_kpi(kpi):
+    """Valor del indicador en el último mes cargado en el DW: cuando el ETL trae datos nuevos, el avance se mueve solo."""
+    r = Q("""SELECT SUM(sales_amount) ventas, SUM(gross_margin) margen, COUNT(DISTINCT sale_id) facturas FROM fact_ventas
+             WHERE tiempo_key=(SELECT MAX(tiempo_key) FROM fact_ventas)""").iloc[0]
+    ventas = float(r.ventas or 0)
+    if kpi == "ventas_mes":
+        return ventas
+    if kpi == "margen_pct":
+        return round(100 * float(r.margen or 0) / ventas, 2) if ventas else 0.0
+    return round(ventas / float(r.facturas), 2) if r.facturas else 0.0  # ticket promedio
+
+
+TRANSICIONES = {"Aprobada": ("En curso", "Descartada"), "En curso": ("Hecha", "Descartada"), "Hecha": (), "Descartada": ()}
+
+
+def _avance(inicial, meta, actual):
+    """Avance real (puede ser <0 si empeora o >100 si se supera) y avance acotado solo para dibujar la barra.
+    Sirve para indicadores que deben subir (meta > inicial) o bajar (meta < inicial)."""
+    real = 100 * (actual - inicial) / (meta - inicial)
+    return round(real, 1), round(max(0.0, min(100.0, real)), 1)
+
+
+@app.get("/api/decisiones")
+@rol("gerente")
+def decisiones(u):
+    d = Q("""SELECT decision_id, CONVERT(varchar(10),fecha,23) fecha, alternativa, estado, responsable, CONVERT(varchar(10),fecha_limite,23) fecha_limite,
+             kpi, valor_inicial, meta, nota, decidido_por FROM decisiones ORDER BY decision_id DESC""", None, "TPS_Elite_Retail")
+    med = Q("""SELECT m.decision_id, m.valor, CONVERT(varchar(16),m.fecha,120) fecha, m.origen FROM decision_mediciones m
+               JOIN (SELECT decision_id, MAX(medicion_id) mx FROM decision_mediciones GROUP BY decision_id) u ON u.mx=m.medicion_id""", None, "TPS_Elite_Retail")
+    ultima = {int(r.decision_id): r for r in med.itertuples()}
+    actual = {k: _valor_kpi(k) for k in KPIS_DECISION}
+    hoy = time.strftime("%Y-%m-%d")
+    filas = recs(d)
+    for f in filas:
+        m = ultima.get(f["decision_id"])
+        f["valor_actual"] = float(m.valor) if m else actual[f["kpi"]]
+        f["medido"] = m.fecha if m else None
+        f["kpi_nombre"] = KPIS_DECISION[f["kpi"]]
+        f["avance_real"], f["avance_pct"] = _avance(f["valor_inicial"], f["meta"], f["valor_actual"])
+        f["vencida"] = bool(f["fecha_limite"] and f["estado"] in ("Aprobada", "En curso") and f["fecha_limite"] < hoy)
+        f["siguientes"] = list(TRANSICIONES[f["estado"]])
+    return jsonify(decisiones=filas, kpis=[{"id": k, "nombre": v, "actual": actual[k]} for k, v in KPIS_DECISION.items()],
+                   estados=ESTADOS_DECISION, aviso_datos="Los datos son del año 2025 (dataset fijo): el avance automático no cambia; registra mediciones para ver la evolución.")
+
+
+@app.get("/api/decisiones/<int:did>/historial")
+@rol("gerente")
+def historial_decision(u, did):
+    ev = Q("""SELECT CONVERT(varchar(16),fecha,120) fecha, estado_antes, estado_nuevo, comentario, usuario FROM decision_eventos
+              WHERE decision_id=%s ORDER BY evento_id""", (did,), "TPS_Elite_Retail")
+    me = Q("""SELECT CONVERT(varchar(16),fecha,120) fecha, valor, origen, nota, usuario FROM decision_mediciones
+              WHERE decision_id=%s ORDER BY medicion_id""", (did,), "TPS_Elite_Retail")
+    return jsonify(eventos=recs(ev), mediciones=recs(me))
+
+
+def _decision(did):
+    d = Q("SELECT estado, kpi FROM decisiones WHERE decision_id=%s", (did,), "TPS_Elite_Retail")
+    if d.empty:
+        return None
+    return d.iloc[0]
+
+
+@app.post("/api/decisiones")
+@rol("gerente")
+def nueva_decision(u):
+    alt, resp, limite, kpi, meta, nota = validar_decision(request.get_json(silent=True))
+    inicial = _valor_kpi(kpi)
+    if abs(meta - inicial) < 1e-9:
+        raise EntradaInvalida("La meta debe ser distinta del valor actual")
+    c = db("TPS_Elite_Retail")
+    try:
+        cur = c.cursor()
+        cur.execute(
+            "INSERT INTO decisiones(alternativa, responsable, fecha_limite, kpi, valor_inicial, meta, nota, decidido_por) OUTPUT INSERTED.decision_id VALUES(%s,%s,%s,%s,%s,%s,%s,%s)",
+            (alt, resp, limite, kpi, inicial, meta, nota, u["usuario"]),
+        )
+        did = cur.fetchone()[0]
+        cur.execute("INSERT INTO decision_eventos(decision_id, estado_antes, estado_nuevo, comentario, usuario) VALUES(%s,NULL,'Aprobada',%s,%s)", (did, nota, u["usuario"]))
+        cur.execute("INSERT INTO decision_mediciones(decision_id, valor, origen, nota, usuario) VALUES(%s,%s,'automatica','Valor inicial',%s)", (did, inicial, u["usuario"]))
+    finally:
+        c.close()
+    log.info("decision %s nueva por %s: %s", did, u["usuario"], alt[:60])
+    return jsonify(ok=True, id=int(did), mensaje="Decisión aprobada. Ya está en seguimiento.")
+
+
+@app.post("/api/decisiones/<int:did>/estado")
+@rol("gerente")
+def estado_decision(u, did):
+    e, comentario = validar_estado(request.get_json(silent=True))
+    d = _decision(did)
+    if d is None:
+        return jsonify(codigo=404, error="La decisión no existe"), 404
+    if e not in TRANSICIONES[d.estado]:
+        raise EntradaInvalida(f"No se puede pasar de «{d.estado}» a «{e}»")
+    _insertar("UPDATE decisiones SET estado=%s, actualizado=SYSDATETIME() WHERE decision_id=%s", (e, did))
+    _insertar("INSERT INTO decision_eventos(decision_id, estado_antes, estado_nuevo, comentario, usuario) VALUES(%s,%s,%s,%s,%s)", (did, d.estado, e, comentario, u["usuario"]))
+    log.info("decision %s: %s → %s por %s", did, d.estado, e, u["usuario"])
+    return jsonify(ok=True)
+
+
+@app.post("/api/decisiones/<int:did>/medicion")
+@rol("gerente")
+def medir_decision(u, did):
+    valor, nota = validar_medicion(request.get_json(silent=True))
+    if _decision(did) is None:
+        return jsonify(codigo=404, error="La decisión no existe"), 404
+    _insertar("INSERT INTO decision_mediciones(decision_id, valor, origen, nota, usuario) VALUES(%s,%s,'manual',%s,%s)", (did, valor, nota, u["usuario"]))
+    log.info("decision %s: medicion %s por %s", did, valor, u["usuario"])
+    return jsonify(ok=True, mensaje="Medición guardada")
 
 
 # ---------------- ADMIN (técnico · ISO 22301) ----------------
