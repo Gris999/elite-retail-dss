@@ -159,7 +159,7 @@ def _gemini(env, h, pregunta, historial):
     cont.append(dict(role="user", parts=[{"text": pregunta}]))
     usadas = []
     for _ in range(MAX_PASOS + 1):
-        r = _post(GEMINI_URL.format(m=env.get("GEMINI_MODELO", "gemini-2.5-flash")),
+        r = _post(GEMINI_URL.format(m=env.get("GEMINI_MODELO", "gemini-3.5-flash-lite")),
                   dict(system_instruction={"parts": [{"text": _sistema(h.u)}]}, contents=cont, tools=[{"functionDeclarations": decl}],
                        generationConfig={"temperature": 0.3}),
                   {"x-goog-api-key": clave}, 25)
