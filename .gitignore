@@ -18,3 +18,5 @@ node_modules/
 logs/
 movil/
 analisis/ia/
+ios/**/xcuserdata/
+ios/**/*.xcworkspace/xcuserdata/
