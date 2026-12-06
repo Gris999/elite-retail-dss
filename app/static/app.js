@@ -3,7 +3,7 @@ const F=new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'alwa
 const GM=n=>Math.abs(n)>=1e7?'£ '+F.format(n/1e6)+' M':GBP(n);
 const ym=k=>{const m=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];return m[k%100-1]+' '+String(Math.floor(k/100)).slice(2)};
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),3200)};
-Chart.defaults.font.family=getComputedStyle(document.body).fontFamily;Chart.defaults.font.size=12;Chart.defaults.color='#63636b';Chart.defaults.borderColor='#efefec';Chart.defaults.plugins.legend.labels.boxWidth=10;Chart.defaults.animation=matchMedia('(prefers-reduced-motion: reduce)').matches?false:{duration:250,easing:'easeOutQuart'};
+Chart.defaults.font.family=getComputedStyle(document.body).fontFamily;Chart.defaults.font.size=12;Chart.defaults.color='#63636b';Chart.defaults.borderColor='#efefec';Chart.defaults.plugins.legend.labels.boxWidth=10;if(matchMedia('(prefers-reduced-motion: reduce)').matches)Chart.defaults.animation=false;else{Chart.defaults.animation.duration=250;Chart.defaults.animation.easing='easeOutQuart'}
 const C={a:'#c2410c',b:'#52525b',g:'#15803d',w:'#a1a1aa',r:'#b91c1c',s:'#e4e4e7',c:'#fb923c'}, charts=[];
 const chart=(id,cfg)=>{const c=new Chart(document.getElementById(id),cfg);charts.push(c);return c};
 const kill=()=>{while(charts.length)charts.pop().destroy()};
