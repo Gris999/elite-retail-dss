@@ -30,6 +30,7 @@ final class Sesion: ObservableObject {
             yo = try? JSONDecoder().decode(Yo.self, from: Data(#"{"usuario":"demo","rol":"gerente","nombre":"Demo"}"#.utf8)); cargando = false; return
         }
         #endif
+        await Api.shared.buscarServidor()
         yo = try? await Api.shared.yo()
         cargando = false
     }

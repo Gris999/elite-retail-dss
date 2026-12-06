@@ -18,6 +18,24 @@ enum ErrorApi: LocalizedError {
 final class Api: NSObject, URLSessionDelegate, @unchecked Sendable {
     static let shared = Api()
     static let servidorPorDefecto = "https://192.168.0.14"
+    /// Direcciones conocidas de la Mac: Wi-Fi de casa y hotspot del iPhone.
+    static let conocidos = ["https://192.168.0.14", "https://172.20.10.2"]
+
+    /// Prueba rápido (3 s) el servidor guardado y, si no contesta, las direcciones conocidas. Se queda con la primera que responde.
+    func buscarServidor() async {
+        let guardado = UserDefaults.standard.string(forKey: "servidor") ?? Api.servidorPorDefecto
+        let c = URLSessionConfiguration.ephemeral
+        c.timeoutIntervalForRequest = 3
+        let rapida = URLSession(configuration: c, delegate: self, delegateQueue: nil)
+        defer { rapida.finishTasksAndInvalidate() }
+        for s in [guardado] + Api.conocidos.filter({ $0 != guardado }) {
+            guard let u = URL(string: s + "/api/salud") else { continue }
+            if let (_, r) = try? await rapida.data(from: u), (r as? HTTPURLResponse)?.statusCode == 200 {
+                if s != guardado { UserDefaults.standard.set(s, forKey: "servidor") }
+                return
+            }
+        }
+    }
 
     var base: URL { URL(string: UserDefaults.standard.string(forKey: "servidor") ?? Api.servidorPorDefecto) ?? URL(string: Api.servidorPorDefecto)! }
     private var csrf = ""
