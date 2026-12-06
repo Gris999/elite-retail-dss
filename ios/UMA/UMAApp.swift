@@ -50,7 +50,7 @@ struct Mensaje: Identifiable, Equatable {
 struct Entrar: View {
     @EnvironmentObject var sesion: Sesion
     @AppStorage("servidor") private var servidor = Api.servidorPorDefecto
-    @AppStorage("avatar2") private var avatar = EstiloAvatar.tresD.rawValue
+    @AppStorage("avatar3") private var avatar = EstiloAvatar.tresD.rawValue
     @State private var usuario = ""
     @State private var clave = ""
     @State private var error = ""
@@ -88,7 +88,7 @@ struct Entrar: View {
 struct Chat: View {
     @EnvironmentObject var sesion: Sesion
     @StateObject private var voz = Voz()
-    @AppStorage("avatar2") private var avatar = EstiloAvatar.tresD.rawValue
+    @AppStorage("avatar3") private var avatar = EstiloAvatar.tresD.rawValue
     @AppStorage("hablar") private var hablar = true
     @State private var mensajes: [Mensaje] = []
     @State private var texto = ""
@@ -199,7 +199,7 @@ struct Burbuja: View {
 struct Ajustes: View {
     @EnvironmentObject var sesion: Sesion
     @Environment(\.dismiss) private var cerrar
-    @AppStorage("avatar2") private var avatar = EstiloAvatar.tresD.rawValue
+    @AppStorage("avatar3") private var avatar = EstiloAvatar.tresD.rawValue
     @AppStorage("motor") private var motor = "auto"
     @AppStorage("hablar") private var hablar = true
     @AppStorage("servidor") private var servidor = Api.servidorPorDefecto

@@ -145,7 +145,7 @@ let PESTANAS: [String: [Pestana]] = [
 struct Tablero: View {
     @EnvironmentObject var sesion: Sesion
     @State private var uma = false
-    @AppStorage("avatar2") private var avatar = EstiloAvatar.tresD.rawValue
+    @AppStorage("avatar3") private var avatar = EstiloAvatar.tresD.rawValue
     private var pestanas: [Pestana] { PESTANAS[sesion.yo?.rol ?? ""] ?? PESTANAS["admin"]! }
 
     var body: some View {

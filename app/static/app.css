@@ -280,3 +280,9 @@ main{margin:0 auto;max-width:1240px;padding:32px 40px 96px}
 .acc li [data-alt]{min-height:40px;padding:6px 16px}
 .det .table-responsive{overflow-x:auto}.det table.matriz{min-width:760px}.det table.matriz td:first-child{min-width:260px}
 .kpis .kpi:last-child:nth-child(even):not(:first-child){grid-column:span 2}
+/* 1.7.0 · UMA en 3D (WebGL) */
+canvas.cara.u3d{display:block;touch-action:none}
+.uma-h canvas.cara.u3d{width:52px;height:52px;cursor:grab}
+.uma-btn canvas.cara.u3d{width:42px;height:42px}
+.uma canvas.cara.grande{width:168px;height:168px;margin:14px auto 0;cursor:grab;flex:none}
+.uma:has(.uma-msgs li+li) canvas.cara.grande{display:none}
