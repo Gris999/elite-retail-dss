@@ -143,3 +143,35 @@ details.det>div{margin-top:12px}details.det h4{font-size:13px;font-weight:600;ma
   .who{margin:0;padding:0;border:0}.who .yo span{display:none}
   main{padding:20px 16px 48px}body{overflow-x:hidden}}
 @media(max-width:520px){#login .intro,#login form{padding:28px 22px}.kpis{grid-template-columns:1fr 1fr}.kpi b{font-size:21px}.card .card-body{padding:16px}.who .yo{display:none}}
+
+/* UMA · asistente (botón flotante, panel de chat y avatar) */
+.uma-btn{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-weight:600;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.12);transition:transform 140ms var(--ease-out)}
+.uma-btn:active{transform:scale(.96)}.uma-btn .cara{width:34px;height:34px}
+.uma-btn.oye .aro{stroke:var(--acc);stroke-dasharray:6 5;animation:gira 6s linear infinite}
+.cara{flex:none}.cara .fondo{fill:var(--acc)}.cara .aro{fill:none;stroke:transparent;stroke-width:3;transform-origin:32px 32px}.cara .ojos{fill:#fff;transform-origin:32px 28px;animation:parpadeo 4.5s infinite}.cara .boca{fill:#fff;transform-origin:32px 42px;transition:transform 150ms var(--ease-out)}
+[data-e=escucha] .cara .aro{stroke:var(--acc);stroke-opacity:.35;animation:pulso 1.2s var(--ease-out) infinite}
+[data-e=piensa] .cara .ojos{animation:mira 1.1s ease-in-out infinite alternate}[data-e=piensa] .cara .boca{transform:scaleX(.5)}
+[data-e=habla] .cara .boca{animation:habla 260ms ease-in-out infinite alternate}
+@keyframes parpadeo{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes habla{from{transform:scaleY(1)}to{transform:scaleY(2.6)}}
+@keyframes mira{from{transform:translateX(-2px)}to{transform:translateX(2px)}}
+@keyframes pulso{from{transform:scale(.9);stroke-opacity:.6}to{transform:scale(1.08);stroke-opacity:0}}
+@keyframes gira{to{transform:rotate(360deg)}}
+.uma{position:fixed;right:20px;bottom:76px;z-index:41;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 110px));display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.18);overflow:hidden;transform-origin:bottom right;transition:opacity 160ms var(--ease-out),transform 160ms var(--ease-out)}
+.uma[hidden]{display:none}@starting-style{.uma{opacity:0;transform:scale(.96) translateY(6px)}}
+.uma-h{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;border-bottom:1px solid var(--line)}.uma-h .cara{width:40px;height:40px}
+.uma-n{flex:1;display:flex;flex-direction:column;line-height:1.2}.uma-n span{font-size:12px;color:var(--mut)}
+.uma-h select{width:auto;font-size:12px}
+.ic{border:0;background:transparent;border-radius:8px;width:34px;height:34px;font-size:16px;color:var(--mut)}.ic:hover{background:var(--soft)}
+.uma-msgs{flex:1;overflow-y:auto;list-style:none;margin:0;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.uma-msgs li{max-width:86%;animation:aparece 150ms ease}.uma-msgs p{margin:0;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.45;white-space:pre-wrap}
+.uma-msgs .ella p{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.uma-msgs .yo{align-self:flex-end}.uma-msgs .yo p{background:var(--acc);color:#fff;border-bottom-right-radius:4px}
+.uma-msgs small{display:block;margin:4px 4px 0;font-size:11px;color:var(--mut)}
+.sugs{display:flex;gap:6px;overflow-x:auto;padding:8px 12px 0;scrollbar-width:none}.sugs button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;font-size:12px;color:var(--ink)}
+.uma-f{display:flex;gap:6px;align-items:center;padding:10px 12px}.uma-f input{flex:1;min-width:0}
+.uma-pie{display:flex;gap:6px;padding:0 12px 12px}
+.tg{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;font-size:12px;color:var(--mut)}.tg[aria-pressed=true]{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
+@media(max-width:520px){.uma{right:12px;bottom:72px}.uma-btn{right:12px;bottom:12px}}
+@media(prefers-reduced-motion:reduce){.cara .ojos,.uma-btn.oye .aro,[data-e] .cara .aro,[data-e] .cara .boca,[data-e] .cara .ojos{animation:none}.uma{transition:none}}
+.toast{bottom:80px}main{padding-bottom:96px}

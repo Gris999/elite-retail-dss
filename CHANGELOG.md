@@ -3,6 +3,14 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones: [SemVer](https://semver.org/lang/es/).
 Los commits siguen [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/): `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `ci:`, `chore:`.
 
+
+## 1.5.0 · UMA, asistente con IA
+- **UMA**: asistente con chat, voz («Oye UMA» y micrófono) y avatar animado en todas las pantallas.
+- Cerebro: Gemini (rápido, en internet) con respaldo automático a Ollama local (`qwen3:4b`, sin internet).
+- 3 modelos entrenados por el equipo (`analisis/ia_entrenar.py`): pronóstico (error 16,5 % vs 24,5 % ingenuo),
+  riesgo de abandono (AUC 0,80 con clientes reales UCI; 0,5 con el dataset sintético) e Isolation Forest de anomalías.
+- Herramientas filtradas por rol; límite de 20 preguntas por minuto; pruebas en `tests/test_uma.py`.
+
 ## [1.4.0] - 2026-12-05 · Diseño basado en referencias open source
 
 ### Cambiado

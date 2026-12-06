@@ -24,6 +24,7 @@ services:
       MSSQL_PORT: ${MSSQL_PORT_DOCKER:-1433}
       APP_HOST: 0.0.0.0
       APP_HTTPS: "1"
+      OLLAMA_URL: ${OLLAMA_URL_DOCKER:-http://host.docker.internal:11434}   # Ollama corre en la Mac (UMA sin internet)
     expose:
       - "8800"   # solo dentro de la red de Docker: se entra por HTTPS (caddy)
     depends_on:

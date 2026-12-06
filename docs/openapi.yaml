@@ -102,6 +102,32 @@ paths:
       responses:
         '200': {description: Resultado de la carga, content: {application/json: {schema: {type: object, properties: {ok: {type: boolean}, salida: {type: string}}}}}}
         '403': {$ref: '#/components/responses/E403'}
+  /uma:
+    post:
+      summary: Preguntar a UMA, la asistente (Gemini u Ollama local + herramientas según el rol)
+      security: [{sesion: [], csrf: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [pregunta]
+              properties:
+                pregunta: {type: string, maxLength: 500}
+                motor: {type: string, enum: [auto, gemini, ollama], default: auto}
+                historial: {type: array, maxItems: 6, items: {type: object, properties: {de: {type: string, enum: [yo, uma]}, texto: {type: string}}}}
+      responses:
+        '200': {description: Respuesta, content: {application/json: {schema: {type: object, properties: {respuesta: {type: string}, motor: {type: string, nullable: true}, herramientas: {type: array, items: {type: string}}, segundos: {type: number}}}}}}
+        '400': {description: Pregunta vacía, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+        '401': {$ref: '#/components/responses/E401'}
+        '429': {description: Más de 20 preguntas por minuto, content: {application/json: {schema: {$ref: '#/components/schemas/Error'}}}}
+  /uma/estado:
+    get:
+      summary: Motores de IA disponibles para UMA
+      responses:
+        '200': {description: OK, content: {application/json: {schema: {type: object, properties: {gemini: {type: boolean}, ollama_modelo: {type: string}}}}}}
+        '401': {$ref: '#/components/responses/E401'}
   /producto:
     get:
       summary: Buscar producto por SKU o nombre (máx. 8 resultados)

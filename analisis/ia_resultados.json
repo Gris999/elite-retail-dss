@@ -1,0 +1,2238 @@
+{
+ "pronostico": {
+  "metodo": "nivel del último año × índice estacional aprendido de un minorista real del Reino Unido (UCI)",
+  "meses": [
+   "2026-01",
+   "2026-02",
+   "2026-03"
+  ],
+  "error_modelo_pct": 16.5,
+  "error_ingenuo_pct": 24.5,
+  "indice_estacional": {
+   "1": 0.85,
+   "2": 0.69,
+   "3": 0.99,
+   "4": 0.76,
+   "5": 0.86,
+   "6": 0.88,
+   "7": 0.79,
+   "8": 0.83,
+   "9": 1.11,
+   "10": 1.29,
+   "11": 1.63,
+   "12": 1.31
+  },
+  "total": {
+   "con_patron_real": [
+    649489441,
+    524712526,
+    757350817
+   ],
+   "sin_patron": [
+    718463532,
+    718463532,
+    718463532
+   ]
+  },
+  "tiendas": [
+   {
+    "tienda": "Elite Retail - Port Saraton",
+    "ultimo_mes": 35826567,
+    "con_patron_real": [
+     32890699,
+     26571889,
+     38352891
+    ],
+    "sin_patron": [
+     36387651,
+     36387651,
+     36387651
+    ]
+   },
+   {
+    "tienda": "Elite Retail - Juliechester",
+    "ultimo_mes": 35691034,
+    "con_patron_real": [
+     32823450,
+     26517560,
+     38274473
+    ],
+    "sin_patron": [
+     36263949,
+     36263949,
+     36263949
+    ]
+   },
+   {
+    "tienda": "Elite Retail - Jaredmouth",
+    "ultimo_mes": 35709026,
+    "con_patron_real": [
+     32776507,
+     26479636,
+     38219735
+    ],
+    "sin_patron": [
+     36251488,
+     36251488,
+     36251488
+    ]
+   },
+   {
+    "tienda": "Elite Retail - Marcusmouth",
+    "ultimo_mes": 35729861,
+    "con_patron_real": [
+     32587303,
+     26326781,
+     37999110
+    ],
+    "sin_patron": [
+     36030362,
+     36030362,
+     36030362
+    ]
+   },
+   {
+    "tienda": "Elite Retail - Rodriguezfort",
+    "ultimo_mes": 35743538,
+    "con_patron_real": [
+     32570337,
+     26313074,
+     37979327
+    ],
+    "sin_patron": [
+     36021095,
+     36021095,
+     36021095
+    ]
+   },
+   {
+    "tienda": "Elite Retail - Meyershire",
+    "ultimo_mes": 35128736,
+    "con_patron_real": [
+     32562718,
+     26306919,
+     37970442
+    ],
+    "sin_patron": [
+     36025057,
+     36025057,
+     36025057
+    ]
+   },
+   {
+    "tienda": "Elite Retail - Sarahport",
+    "ultimo_mes": 34754655,
+    "con_patron_real": [
+     32544676,
+     26292343,
+     37949404
+    ],
+    "sin_patron": [
+     35976797,
+     35976797,
+     35976797
+    ]
+   },
+   {
+    "tienda": "Elite Retail - East Elizabethmouth",
+    "ultimo_mes": 35486245,
+    "con_patron_real": [
+     32511385,
+     26265448,
+     37910584
+    ],
+    "sin_patron": [
+     35997773,
+     35997773,
+     35997773
+    ]
+   },
+   {
+    "tienda": "Elite Retail - Stevenville",
+    "ultimo_mes": 35552404,
+    "con_patron_real": [
+     32503089,
+     26258745,
+     37900910
+    ],
+    "sin_patron": [
+     35936804,
+     35936804,
+     35936804
+    ]
+   },
+   {
+    "tienda": "Elite Retail - South Rebecca",
+    "ultimo_mes": 35448633,
+    "con_patron_real": [
+     32472432,
+     26233978,
+     37865162
+    ],
+    "sin_patron": [
+     35903167,
+     35903167,
+     35903167
+    ]
+   },
+   {
+    "tienda": "Elite Retail - East Annahaven",
+    "ultimo_mes": 35976626,
+    "con_patron_real": [
+     32437551,
+     26205798,
+     37824488
+    ],
+    "sin_patron": [
+     35953373,
+     35953373,
+     35953373
+    ]
+   },
+   {
+    "tienda": "Elite Retail - North Michelle",
+    "ultimo_mes": 34713903,
+    "con_patron_real": [
+     32408913,
+     26182662,
+     37791094
+    ],
+    "sin_patron": [
+     35805016,
+     35805016,
+     35805016
+    ]
+   },
+   {
+    "tienda": "Elite Retail - Ryanstad",
+    "ultimo_mes": 34964535,
+    "con_patron_real": [
+     32400225,
+     26175643,
+     37780963
+    ],
+    "sin_patron": [
+     35866182,
+     35866182,
+     35866182
+    ]
+   },
+   {
+    "tienda": "Elite Retail - West Travis",
+    "ultimo_mes": 35752399,
+    "con_patron_real": [
+     32395304,
+     26171667,
+     37775225
+    ],
+    "sin_patron": [
+     35803774,
+     35803774,
+     35803774
+    ]
+   },
+   {
+    "tienda": "Elite Retail - New Jenniferfort",
+    "ultimo_mes": 36248757,
+    "con_patron_real": [
+     32375081,
+     26155330,
+     37751644
+    ],
+    "sin_patron": [
+     35883876,
+     35883876,
+     35883876
+    ]
+   },
+   {
+    "tienda": "Elite Retail - East Jamesbury",
+    "ultimo_mes": 34939208,
+    "con_patron_real": [
+     32336239,
+     26123950,
+     37706351
+    ],
+    "sin_patron": [
+     35736196,
+     35736196,
+     35736196
+    ]
+   },
+   {
+    "tienda": "Elite Retail - Higginsmouth",
+    "ultimo_mes": 33852758,
+    "con_patron_real": [
+     32324141,
+     26114176,
+     37692244
+    ],
+    "sin_patron": [
+     35780317,
+     35780317,
+     35780317
+    ]
+   },
+   {
+    "tienda": "Elite Retail - Rogerschester",
+    "ultimo_mes": 35102486,
+    "con_patron_real": [
+     32275099,
+     26074556,
+     37635058
+    ],
+    "sin_patron": [
+     35692648,
+     35692648,
+     35692648
+    ]
+   },
+   {
+    "tienda": "Elite Retail - Port Gary",
+    "ultimo_mes": 35815954,
+    "con_patron_real": [
+     32153112,
+     25976004,
+     37492812
+    ],
+    "sin_patron": [
+     35531968,
+     35531968,
+     35531968
+    ]
+   },
+   {
+    "tienda": "Elite Retail - Batesmouth",
+    "ultimo_mes": 35523375,
+    "con_patron_real": [
+     32141180,
+     25966365,
+     37478898
+    ],
+    "sin_patron": [
+     35616039,
+     35616039,
+     35616039
+    ]
+   }
+  ]
+ },
+ "riesgo": {
+  "modelo": "Gradient Boosting (scikit-learn) con rasgos RFM en percentiles",
+  "entrenado_con": "4.966 clientes reales del Reino Unido (UCI). corte 09/06/2011. ventana 180 días",
+  "auc_uci": 0.796,
+  "auc_solo_elite": 0.538,
+  "auc_aplicado_a_elite": 0.5,
+  "clientes_evaluados": 99996,
+  "en_riesgo_alto": 21741,
+  "monto_en_riesgo": 1397721589,
+  "por_nivel": {
+   "Bronze": 5310,
+   "Gold": 5571,
+   "Platinum": 5404,
+   "Silver": 5456
+  },
+  "top": [
+   {
+    "customer_id": 70725,
+    "nivel": "Platinum",
+    "riesgo": 0.99,
+    "dias_sin_comprar": 100,
+    "compras": 22,
+    "total": 187512
+   },
+   {
+    "customer_id": 65522,
+    "nivel": "Gold",
+    "riesgo": 0.98,
+    "dias_sin_comprar": 108,
+    "compras": 15,
+    "total": 148075
+   },
+   {
+    "customer_id": 100326,
+    "nivel": "Gold",
+    "riesgo": 0.98,
+    "dias_sin_comprar": 105,
+    "compras": 8,
+    "total": 42498
+   },
+   {
+    "customer_id": 75285,
+    "nivel": "Silver",
+    "riesgo": 0.98,
+    "dias_sin_comprar": 100,
+    "compras": 19,
+    "total": 146187
+   },
+   {
+    "customer_id": 88302,
+    "nivel": "Silver",
+    "riesgo": 0.97,
+    "dias_sin_comprar": 107,
+    "compras": 5,
+    "total": 16313
+   },
+   {
+    "customer_id": 86397,
+    "nivel": "Silver",
+    "riesgo": 0.97,
+    "dias_sin_comprar": 101,
+    "compras": 3,
+    "total": 9959
+   },
+   {
+    "customer_id": 148083,
+    "nivel": "Bronze",
+    "riesgo": 0.97,
+    "dias_sin_comprar": 104,
+    "compras": 3,
+    "total": 16182
+   },
+   {
+    "customer_id": 137535,
+    "nivel": "Gold",
+    "riesgo": 0.97,
+    "dias_sin_comprar": 101,
+    "compras": 3,
+    "total": 14444
+   },
+   {
+    "customer_id": 88754,
+    "nivel": "Gold",
+    "riesgo": 0.97,
+    "dias_sin_comprar": 102,
+    "compras": 1,
+    "total": 5055
+   },
+   {
+    "customer_id": 122772,
+    "nivel": "Bronze",
+    "riesgo": 0.97,
+    "dias_sin_comprar": 107,
+    "compras": 3,
+    "total": 17116
+   },
+   {
+    "customer_id": 82268,
+    "nivel": "Gold",
+    "riesgo": 0.97,
+    "dias_sin_comprar": 102,
+    "compras": 4,
+    "total": 18279
+   },
+   {
+    "customer_id": 59581,
+    "nivel": "Platinum",
+    "riesgo": 0.97,
+    "dias_sin_comprar": 104,
+    "compras": 4,
+    "total": 17020
+   },
+   {
+    "customer_id": 94827,
+    "nivel": "Silver",
+    "riesgo": 0.97,
+    "dias_sin_comprar": 102,
+    "compras": 2,
+    "total": 12357
+   },
+   {
+    "customer_id": 87266,
+    "nivel": "Platinum",
+    "riesgo": 0.97,
+    "dias_sin_comprar": 132,
+    "compras": 16,
+    "total": 148125
+   },
+   {
+    "customer_id": 117117,
+    "nivel": "Gold",
+    "riesgo": 0.97,
+    "dias_sin_comprar": 104,
+    "compras": 6,
+    "total": 31522
+   },
+   {
+    "customer_id": 139662,
+    "nivel": "Bronze",
+    "riesgo": 0.97,
+    "dias_sin_comprar": 104,
+    "compras": 3,
+    "total": 16647
+   },
+   {
+    "customer_id": 110939,
+    "nivel": "Platinum",
+    "riesgo": 0.97,
+    "dias_sin_comprar": 107,
+    "compras": 6,
+    "total": 42750
+   },
+   {
+    "customer_id": 95571,
+    "nivel": "Silver",
+    "riesgo": 0.97,
+    "dias_sin_comprar": 103,
+    "compras": 5,
+    "total": 42482
+   },
+   {
+    "customer_id": 90645,
+    "nivel": "Platinum",
+    "riesgo": 0.97,
+    "dias_sin_comprar": 101,
+    "compras": 4,
+    "total": 13268
+   },
+   {
+    "customer_id": 77358,
+    "nivel": "Platinum",
+    "riesgo": 0.97,
+    "dias_sin_comprar": 106,
+    "compras": 5,
+    "total": 42472
+   },
+   {
+    "customer_id": 78296,
+    "nivel": "Bronze",
+    "riesgo": 0.97,
+    "dias_sin_comprar": 100,
+    "compras": 7,
+    "total": 42519
+   },
+   {
+    "customer_id": 58251,
+    "nivel": "Silver",
+    "riesgo": 0.97,
+    "dias_sin_comprar": 101,
+    "compras": 3,
+    "total": 19083
+   },
+   {
+    "customer_id": 107742,
+    "nivel": "Silver",
+    "riesgo": 0.97,
+    "dias_sin_comprar": 68,
+    "compras": 20,
+    "total": 189255
+   },
+   {
+    "customer_id": 79027,
+    "nivel": "Silver",
+    "riesgo": 0.97,
+    "dias_sin_comprar": 104,
+    "compras": 6,
+    "total": 42751
+   },
+   {
+    "customer_id": 66454,
+    "nivel": "Gold",
+    "riesgo": 0.97,
+    "dias_sin_comprar": 102,
+    "compras": 17,
+    "total": 124358
+   },
+   {
+    "customer_id": 88921,
+    "nivel": "Gold",
+    "riesgo": 0.97,
+    "dias_sin_comprar": 81,
+    "compras": 22,
+    "total": 222567
+   },
+   {
+    "customer_id": 117875,
+    "nivel": "Gold",
+    "riesgo": 0.97,
+    "dias_sin_comprar": 100,
+    "compras": 8,
+    "total": 90475
+   },
+   {
+    "customer_id": 62309,
+    "nivel": "Silver",
+    "riesgo": 0.97,
+    "dias_sin_comprar": 114,
+    "compras": 19,
+    "total": 174700
+   },
+   {
+    "customer_id": 73468,
+    "nivel": "Gold",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 107,
+    "compras": 4,
+    "total": 22066
+   },
+   {
+    "customer_id": 130950,
+    "nivel": "Silver",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 104,
+    "compras": 5,
+    "total": 42624
+   },
+   {
+    "customer_id": 78229,
+    "nivel": "Platinum",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 108,
+    "compras": 3,
+    "total": 17289
+   },
+   {
+    "customer_id": 104733,
+    "nivel": "Bronze",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 102,
+    "compras": 17,
+    "total": 148869
+   },
+   {
+    "customer_id": 149570,
+    "nivel": "Platinum",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 105,
+    "compras": 17,
+    "total": 127451
+   },
+   {
+    "customer_id": 75908,
+    "nivel": "Platinum",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 106,
+    "compras": 4,
+    "total": 16680
+   },
+   {
+    "customer_id": 80640,
+    "nivel": "Bronze",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 103,
+    "compras": 2,
+    "total": 7181
+   },
+   {
+    "customer_id": 126280,
+    "nivel": "Platinum",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 103,
+    "compras": 18,
+    "total": 123880
+   },
+   {
+    "customer_id": 123018,
+    "nivel": "Platinum",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 106,
+    "compras": 8,
+    "total": 40798
+   },
+   {
+    "customer_id": 98046,
+    "nivel": "Gold",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 104,
+    "compras": 7,
+    "total": 42852
+   },
+   {
+    "customer_id": 85461,
+    "nivel": "Gold",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 95,
+    "compras": 5,
+    "total": 14936
+   },
+   {
+    "customer_id": 117065,
+    "nivel": "Bronze",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 102,
+    "compras": 8,
+    "total": 69965
+   },
+   {
+    "customer_id": 111296,
+    "nivel": "Silver",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 70,
+    "compras": 21,
+    "total": 184350
+   },
+   {
+    "customer_id": 51319,
+    "nivel": "Bronze",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 71,
+    "compras": 19,
+    "total": 198122
+   },
+   {
+    "customer_id": 109550,
+    "nivel": "Bronze",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 91,
+    "compras": 14,
+    "total": 147890
+   },
+   {
+    "customer_id": 97480,
+    "nivel": "Gold",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 101,
+    "compras": 6,
+    "total": 30855
+   },
+   {
+    "customer_id": 52978,
+    "nivel": "Gold",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 101,
+    "compras": 3,
+    "total": 16053
+   },
+   {
+    "customer_id": 65011,
+    "nivel": "Platinum",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 106,
+    "compras": 7,
+    "total": 42403
+   },
+   {
+    "customer_id": 51667,
+    "nivel": "Bronze",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 181,
+    "compras": 3,
+    "total": 16360
+   },
+   {
+    "customer_id": 63393,
+    "nivel": "Bronze",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 94,
+    "compras": 3,
+    "total": 7665
+   },
+   {
+    "customer_id": 57432,
+    "nivel": "Gold",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 94,
+    "compras": 15,
+    "total": 189094
+   },
+   {
+    "customer_id": 141314,
+    "nivel": "Silver",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 67,
+    "compras": 15,
+    "total": 169645
+   },
+   {
+    "customer_id": 57127,
+    "nivel": "Silver",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 112,
+    "compras": 8,
+    "total": 69973
+   },
+   {
+    "customer_id": 68008,
+    "nivel": "Gold",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 165,
+    "compras": 8,
+    "total": 69953
+   },
+   {
+    "customer_id": 135613,
+    "nivel": "Gold",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 102,
+    "compras": 8,
+    "total": 38947
+   },
+   {
+    "customer_id": 116943,
+    "nivel": "Bronze",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 101,
+    "compras": 7,
+    "total": 33313
+   },
+   {
+    "customer_id": 121811,
+    "nivel": "Bronze",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 106,
+    "compras": 7,
+    "total": 32769
+   },
+   {
+    "customer_id": 62818,
+    "nivel": "Platinum",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 99,
+    "compras": 6,
+    "total": 29859
+   },
+   {
+    "customer_id": 94990,
+    "nivel": "Bronze",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 108,
+    "compras": 6,
+    "total": 29740
+   },
+   {
+    "customer_id": 126153,
+    "nivel": "Bronze",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 103,
+    "compras": 5,
+    "total": 24571
+   },
+   {
+    "customer_id": 107392,
+    "nivel": "Bronze",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 100,
+    "compras": 4,
+    "total": 19982
+   },
+   {
+    "customer_id": 100890,
+    "nivel": "Platinum",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 99,
+    "compras": 17,
+    "total": 159631
+   },
+   {
+    "customer_id": 71371,
+    "nivel": "Gold",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 94,
+    "compras": 4,
+    "total": 18325
+   },
+   {
+    "customer_id": 115295,
+    "nivel": "Platinum",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 105,
+    "compras": 8,
+    "total": 37486
+   },
+   {
+    "customer_id": 87421,
+    "nivel": "Platinum",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 103,
+    "compras": 12,
+    "total": 147729
+   },
+   {
+    "customer_id": 85059,
+    "nivel": "Bronze",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 98,
+    "compras": 4,
+    "total": 16124
+   },
+   {
+    "customer_id": 84177,
+    "nivel": "Gold",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 98,
+    "compras": 4,
+    "total": 14338
+   },
+   {
+    "customer_id": 142153,
+    "nivel": "Gold",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 108,
+    "compras": 7,
+    "total": 35850
+   },
+   {
+    "customer_id": 71686,
+    "nivel": "Gold",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 96,
+    "compras": 3,
+    "total": 14540
+   },
+   {
+    "customer_id": 67436,
+    "nivel": "Silver",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 106,
+    "compras": 7,
+    "total": 36741
+   },
+   {
+    "customer_id": 67674,
+    "nivel": "Platinum",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 94,
+    "compras": 17,
+    "total": 185065
+   },
+   {
+    "customer_id": 108260,
+    "nivel": "Platinum",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 81,
+    "compras": 19,
+    "total": 190278
+   },
+   {
+    "customer_id": 98520,
+    "nivel": "Silver",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 99,
+    "compras": 15,
+    "total": 130219
+   },
+   {
+    "customer_id": 95824,
+    "nivel": "Silver",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 71,
+    "compras": 21,
+    "total": 171765
+   },
+   {
+    "customer_id": 122895,
+    "nivel": "Platinum",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 114,
+    "compras": 4,
+    "total": 15412
+   },
+   {
+    "customer_id": 112794,
+    "nivel": "Silver",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 150,
+    "compras": 3,
+    "total": 11903
+   },
+   {
+    "customer_id": 62212,
+    "nivel": "Gold",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 201,
+    "compras": 6,
+    "total": 43003
+   },
+   {
+    "customer_id": 147007,
+    "nivel": "Bronze",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 148,
+    "compras": 6,
+    "total": 42943
+   },
+   {
+    "customer_id": 75857,
+    "nivel": "Platinum",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 99,
+    "compras": 7,
+    "total": 35949
+   },
+   {
+    "customer_id": 88327,
+    "nivel": "Platinum",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 100,
+    "compras": 16,
+    "total": 146567
+   },
+   {
+    "customer_id": 81654,
+    "nivel": "Platinum",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 102,
+    "compras": 6,
+    "total": 31349
+   },
+   {
+    "customer_id": 118869,
+    "nivel": "Bronze",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 80,
+    "compras": 16,
+    "total": 148223
+   },
+   {
+    "customer_id": 92688,
+    "nivel": "Platinum",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 92,
+    "compras": 4,
+    "total": 9796
+   },
+   {
+    "customer_id": 96623,
+    "nivel": "Silver",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 104,
+    "compras": 16,
+    "total": 136451
+   },
+   {
+    "customer_id": 74099,
+    "nivel": "Platinum",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 96,
+    "compras": 2,
+    "total": 4345
+   },
+   {
+    "customer_id": 88344,
+    "nivel": "Bronze",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 91,
+    "compras": 6,
+    "total": 42933
+   },
+   {
+    "customer_id": 67810,
+    "nivel": "Gold",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 90,
+    "compras": 1,
+    "total": 4295
+   },
+   {
+    "customer_id": 113583,
+    "nivel": "Platinum",
+    "riesgo": 0.96,
+    "dias_sin_comprar": 123,
+    "compras": 3,
+    "total": 12660
+   },
+   {
+    "customer_id": 111857,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 104,
+    "compras": 9,
+    "total": 112802
+   },
+   {
+    "customer_id": 53414,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 92,
+    "compras": 16,
+    "total": 169670
+   },
+   {
+    "customer_id": 130191,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 103,
+    "compras": 6,
+    "total": 33392
+   },
+   {
+    "customer_id": 119151,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 99,
+    "compras": 4,
+    "total": 23027
+   },
+   {
+    "customer_id": 109683,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 107,
+    "compras": 4,
+    "total": 22102
+   },
+   {
+    "customer_id": 95842,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 254,
+    "compras": 5,
+    "total": 42566
+   },
+   {
+    "customer_id": 87625,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 102,
+    "compras": 15,
+    "total": 150605
+   },
+   {
+    "customer_id": 74927,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 108,
+    "compras": 7,
+    "total": 36821
+   },
+   {
+    "customer_id": 144952,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 99,
+    "compras": 8,
+    "total": 38894
+   },
+   {
+    "customer_id": 136403,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 92,
+    "compras": 6,
+    "total": 42446
+   },
+   {
+    "customer_id": 63456,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 130,
+    "compras": 8,
+    "total": 70224
+   },
+   {
+    "customer_id": 53104,
+    "nivel": "Platinum",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 125,
+    "compras": 3,
+    "total": 12825
+   },
+   {
+    "customer_id": 71531,
+    "nivel": "Platinum",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 102,
+    "compras": 9,
+    "total": 101495
+   },
+   {
+    "customer_id": 124081,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 152,
+    "compras": 5,
+    "total": 42370
+   },
+   {
+    "customer_id": 51901,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 107,
+    "compras": 8,
+    "total": 42888
+   },
+   {
+    "customer_id": 89733,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 98,
+    "compras": 6,
+    "total": 43116
+   },
+   {
+    "customer_id": 75904,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 101,
+    "compras": 5,
+    "total": 28314
+   },
+   {
+    "customer_id": 99855,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 103,
+    "compras": 4,
+    "total": 22864
+   },
+   {
+    "customer_id": 95773,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 86,
+    "compras": 20,
+    "total": 185711
+   },
+   {
+    "customer_id": 86761,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 105,
+    "compras": 6,
+    "total": 45684
+   },
+   {
+    "customer_id": 101573,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 95,
+    "compras": 8,
+    "total": 42548
+   },
+   {
+    "customer_id": 148355,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 95,
+    "compras": 8,
+    "total": 42391
+   },
+   {
+    "customer_id": 66691,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 101,
+    "compras": 7,
+    "total": 41240
+   },
+   {
+    "customer_id": 94578,
+    "nivel": "Platinum",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 108,
+    "compras": 6,
+    "total": 36539
+   },
+   {
+    "customer_id": 91432,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 106,
+    "compras": 6,
+    "total": 36158
+   },
+   {
+    "customer_id": 51305,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 106,
+    "compras": 6,
+    "total": 35207
+   },
+   {
+    "customer_id": 119218,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 104,
+    "compras": 6,
+    "total": 35204
+   },
+   {
+    "customer_id": 123733,
+    "nivel": "Platinum",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 99,
+    "compras": 6,
+    "total": 35202
+   },
+   {
+    "customer_id": 121480,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 100,
+    "compras": 5,
+    "total": 30891
+   },
+   {
+    "customer_id": 70849,
+    "nivel": "Platinum",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 106,
+    "compras": 5,
+    "total": 30108
+   },
+   {
+    "customer_id": 147727,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 103,
+    "compras": 5,
+    "total": 29477
+   },
+   {
+    "customer_id": 144793,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 105,
+    "compras": 4,
+    "total": 23971
+   },
+   {
+    "customer_id": 91006,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 108,
+    "compras": 8,
+    "total": 39955
+   },
+   {
+    "customer_id": 112368,
+    "nivel": "Platinum",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 92,
+    "compras": 17,
+    "total": 125838
+   },
+   {
+    "customer_id": 135363,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 166,
+    "compras": 8,
+    "total": 70024
+   },
+   {
+    "customer_id": 120764,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 94,
+    "compras": 3,
+    "total": 18008
+   },
+   {
+    "customer_id": 71140,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 100,
+    "compras": 8,
+    "total": 51488
+   },
+   {
+    "customer_id": 120600,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 104,
+    "compras": 5,
+    "total": 42660
+   },
+   {
+    "customer_id": 119059,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 100,
+    "compras": 15,
+    "total": 146273
+   },
+   {
+    "customer_id": 128843,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 103,
+    "compras": 15,
+    "total": 137866
+   },
+   {
+    "customer_id": 66655,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 106,
+    "compras": 9,
+    "total": 70235
+   },
+   {
+    "customer_id": 69678,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 101,
+    "compras": 15,
+    "total": 142156
+   },
+   {
+    "customer_id": 52335,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 108,
+    "compras": 8,
+    "total": 31241
+   },
+   {
+    "customer_id": 72472,
+    "nivel": "Platinum",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 102,
+    "compras": 7,
+    "total": 26484
+   },
+   {
+    "customer_id": 135077,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 104,
+    "compras": 5,
+    "total": 19838
+   },
+   {
+    "customer_id": 129687,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 93,
+    "compras": 7,
+    "total": 42479
+   },
+   {
+    "customer_id": 109327,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 107,
+    "compras": 6,
+    "total": 39532
+   },
+   {
+    "customer_id": 104630,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 102,
+    "compras": 6,
+    "total": 38942
+   },
+   {
+    "customer_id": 91000,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 99,
+    "compras": 5,
+    "total": 32973
+   },
+   {
+    "customer_id": 87989,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 106,
+    "compras": 5,
+    "total": 32528
+   },
+   {
+    "customer_id": 52747,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 106,
+    "compras": 5,
+    "total": 32097
+   },
+   {
+    "customer_id": 122102,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 106,
+    "compras": 5,
+    "total": 31598
+   },
+   {
+    "customer_id": 63853,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 105,
+    "compras": 4,
+    "total": 25262
+   },
+   {
+    "customer_id": 94165,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 105,
+    "compras": 7,
+    "total": 41473
+   },
+   {
+    "customer_id": 134323,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 105,
+    "compras": 6,
+    "total": 37442
+   },
+   {
+    "customer_id": 58050,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 99,
+    "compras": 6,
+    "total": 36840
+   },
+   {
+    "customer_id": 98780,
+    "nivel": "Platinum",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 103,
+    "compras": 7,
+    "total": 70027
+   },
+   {
+    "customer_id": 119123,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 89,
+    "compras": 3,
+    "total": 12145
+   },
+   {
+    "customer_id": 97840,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 104,
+    "compras": 7,
+    "total": 37206
+   },
+   {
+    "customer_id": 66439,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 130,
+    "compras": 7,
+    "total": 70590
+   },
+   {
+    "customer_id": 147299,
+    "nivel": "Platinum",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 90,
+    "compras": 4,
+    "total": 17000
+   },
+   {
+    "customer_id": 134071,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 91,
+    "compras": 4,
+    "total": 16483
+   },
+   {
+    "customer_id": 70471,
+    "nivel": "Platinum",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 101,
+    "compras": 6,
+    "total": 46871
+   },
+   {
+    "customer_id": 100883,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 103,
+    "compras": 7,
+    "total": 34712
+   },
+   {
+    "customer_id": 125544,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 106,
+    "compras": 6,
+    "total": 31365
+   },
+   {
+    "customer_id": 89310,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 107,
+    "compras": 5,
+    "total": 32894
+   },
+   {
+    "customer_id": 141786,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 107,
+    "compras": 7,
+    "total": 25486
+   },
+   {
+    "customer_id": 114377,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 141,
+    "compras": 8,
+    "total": 90523
+   },
+   {
+    "customer_id": 68984,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 100,
+    "compras": 4,
+    "total": 21473
+   },
+   {
+    "customer_id": 140105,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 101,
+    "compras": 4,
+    "total": 26296
+   },
+   {
+    "customer_id": 106746,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 105,
+    "compras": 7,
+    "total": 70045
+   },
+   {
+    "customer_id": 96144,
+    "nivel": "Platinum",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 99,
+    "compras": 15,
+    "total": 131166
+   },
+   {
+    "customer_id": 64701,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 97,
+    "compras": 20,
+    "total": 173989
+   },
+   {
+    "customer_id": 140729,
+    "nivel": "Platinum",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 119,
+    "compras": 5,
+    "total": 42532
+   },
+   {
+    "customer_id": 91100,
+    "nivel": "Platinum",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 79,
+    "compras": 14,
+    "total": 157849
+   },
+   {
+    "customer_id": 59717,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 105,
+    "compras": 8,
+    "total": 65148
+   },
+   {
+    "customer_id": 138209,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 105,
+    "compras": 7,
+    "total": 57634
+   },
+   {
+    "customer_id": 100545,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 98,
+    "compras": 7,
+    "total": 42569
+   },
+   {
+    "customer_id": 143028,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 96,
+    "compras": 7,
+    "total": 42372
+   },
+   {
+    "customer_id": 57192,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 100,
+    "compras": 6,
+    "total": 39447
+   },
+   {
+    "customer_id": 146676,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 91,
+    "compras": 13,
+    "total": 147059
+   },
+   {
+    "customer_id": 130776,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 119,
+    "compras": 2,
+    "total": 11093
+   },
+   {
+    "customer_id": 71794,
+    "nivel": "Platinum",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 103,
+    "compras": 7,
+    "total": 39674
+   },
+   {
+    "customer_id": 56507,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 104,
+    "compras": 7,
+    "total": 39664
+   },
+   {
+    "customer_id": 80754,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 102,
+    "compras": 7,
+    "total": 39505
+   },
+   {
+    "customer_id": 144856,
+    "nivel": "Platinum",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 59,
+    "compras": 3,
+    "total": 15223
+   },
+   {
+    "customer_id": 105760,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 102,
+    "compras": 5,
+    "total": 42984
+   },
+   {
+    "customer_id": 70495,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 107,
+    "compras": 5,
+    "total": 42879
+   },
+   {
+    "customer_id": 109304,
+    "nivel": "Platinum",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 102,
+    "compras": 4,
+    "total": 23022
+   },
+   {
+    "customer_id": 114409,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 106,
+    "compras": 7,
+    "total": 41468
+   },
+   {
+    "customer_id": 94103,
+    "nivel": "Platinum",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 102,
+    "compras": 6,
+    "total": 34931
+   },
+   {
+    "customer_id": 135441,
+    "nivel": "Platinum",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 106,
+    "compras": 7,
+    "total": 63423
+   },
+   {
+    "customer_id": 100522,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 94,
+    "compras": 2,
+    "total": 10777
+   },
+   {
+    "customer_id": 78747,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 92,
+    "compras": 6,
+    "total": 33048
+   },
+   {
+    "customer_id": 113373,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 99,
+    "compras": 7,
+    "total": 51566
+   },
+   {
+    "customer_id": 54360,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 71,
+    "compras": 16,
+    "total": 147946
+   },
+   {
+    "customer_id": 80548,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 117,
+    "compras": 7,
+    "total": 70474
+   },
+   {
+    "customer_id": 56621,
+    "nivel": "Platinum",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 59,
+    "compras": 4,
+    "total": 15359
+   },
+   {
+    "customer_id": 111811,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 89,
+    "compras": 3,
+    "total": 15006
+   },
+   {
+    "customer_id": 74567,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 107,
+    "compras": 6,
+    "total": 39404
+   },
+   {
+    "customer_id": 124389,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 99,
+    "compras": 6,
+    "total": 39268
+   },
+   {
+    "customer_id": 141501,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 91,
+    "compras": 5,
+    "total": 42607
+   },
+   {
+    "customer_id": 78477,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 104,
+    "compras": 7,
+    "total": 36717
+   },
+   {
+    "customer_id": 55559,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 101,
+    "compras": 7,
+    "total": 53965
+   },
+   {
+    "customer_id": 56018,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 104,
+    "compras": 8,
+    "total": 56183
+   },
+   {
+    "customer_id": 79681,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 100,
+    "compras": 7,
+    "total": 40189
+   },
+   {
+    "customer_id": 63233,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 100,
+    "compras": 7,
+    "total": 39575
+   },
+   {
+    "customer_id": 142622,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 106,
+    "compras": 8,
+    "total": 42854
+   },
+   {
+    "customer_id": 84520,
+    "nivel": "Bronze",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 107,
+    "compras": 7,
+    "total": 60588
+   },
+   {
+    "customer_id": 70545,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 104,
+    "compras": 5,
+    "total": 28043
+   },
+   {
+    "customer_id": 88077,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 169,
+    "compras": 3,
+    "total": 18022
+   },
+   {
+    "customer_id": 64710,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 285,
+    "compras": 2,
+    "total": 11644
+   },
+   {
+    "customer_id": 68855,
+    "nivel": "Silver",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 108,
+    "compras": 6,
+    "total": 33526
+   },
+   {
+    "customer_id": 138946,
+    "nivel": "Gold",
+    "riesgo": 0.95,
+    "dias_sin_comprar": 91,
+    "compras": 3,
+    "total": 16803
+   }
+  ]
+ },
+ "anomalias": {
+  "modelo": "Isolation Forest (scikit-learn), 0,5 % de líneas más raras",
+  "lineas_revisadas": 1000000,
+  "anomalas": 4991,
+  "importe_anomalo": 25847804,
+  "por_tienda": {
+   "Elite Retail - Higginsmouth": 273,
+   "Elite Retail - New Jenniferfort": 273,
+   "Elite Retail - Port Gary": 268,
+   "Elite Retail - South Rebecca": 265,
+   "Elite Retail - Ryanstad": 264,
+   "Elite Retail - Meyershire": 263,
+   "Elite Retail - Batesmouth": 262,
+   "Elite Retail - Port Saraton": 261,
+   "Elite Retail - North Michelle": 261,
+   "Elite Retail - Sarahport": 259,
+   "Elite Retail - Stevenville": 257,
+   "Elite Retail - Marcusmouth": 248,
+   "Elite Retail - East Elizabethmouth": 244,
+   "Elite Retail - West Travis": 242,
+   "Elite Retail - Juliechester": 237,
+   "Elite Retail - Rodriguezfort": 236,
+   "Elite Retail - Jaredmouth": 227,
+   "Elite Retail - Rogerschester": 226,
+   "Elite Retail - East Jamesbury": 225,
+   "Elite Retail - East Annahaven": 200
+  },
+  "top": [
+   {
+    "linea": 10494853,
+    "tienda": "Elite Retail - Stevenville",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-12-08",
+    "cantidad": 20,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10719620,
+    "tienda": "Elite Retail - Marcusmouth",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-06-07",
+    "cantidad": 20,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10501606,
+    "tienda": "Elite Retail - East Annahaven",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-12-24",
+    "cantidad": 20,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10308022,
+    "tienda": "Elite Retail - Ryanstad",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-06-30",
+    "cantidad": 20,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10051594,
+    "tienda": "Elite Retail - Port Gary",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-11-10",
+    "cantidad": 20,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10144100,
+    "tienda": "Elite Retail - Juliechester",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-11-20",
+    "cantidad": 20,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10658500,
+    "tienda": "Elite Retail - Batesmouth",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-12-24",
+    "cantidad": 20,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10808270,
+    "tienda": "Elite Retail - New Jenniferfort",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-08-02",
+    "cantidad": 20,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10578416,
+    "tienda": "Elite Retail - Stevenville",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-08-22",
+    "cantidad": 20,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10915022,
+    "tienda": "Elite Retail - New Jenniferfort",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-12-11",
+    "cantidad": 20,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10760078,
+    "tienda": "Elite Retail - Rodriguezfort",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-04-16",
+    "cantidad": 20,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10776130,
+    "tienda": "Elite Retail - Stevenville",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-12-24",
+    "cantidad": 20,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10797255,
+    "tienda": "Elite Retail - East Jamesbury",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-09-25",
+    "cantidad": 20,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10560372,
+    "tienda": "Elite Retail - Port Saraton",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-07-19",
+    "cantidad": 20,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10875781,
+    "tienda": "Elite Retail - South Rebecca",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-05-07",
+    "cantidad": 20,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10941908,
+    "tienda": "Elite Retail - Sarahport",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-03-29",
+    "cantidad": 20,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10437501,
+    "tienda": "Elite Retail - Rodriguezfort",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-01-02",
+    "cantidad": 20,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10778586,
+    "tienda": "Elite Retail - Marcusmouth",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-04-26",
+    "cantidad": 20,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10110388,
+    "tienda": "Elite Retail - New Jenniferfort",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-07-29",
+    "cantidad": 20,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10003729,
+    "tienda": "Elite Retail - Meyershire",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-02-26",
+    "cantidad": 20,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10424399,
+    "tienda": "Elite Retail - Sarahport",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-01-13",
+    "cantidad": 20,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10766332,
+    "tienda": "Elite Retail - East Annahaven",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-05-01",
+    "cantidad": 20,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10177016,
+    "tienda": "Elite Retail - Ryanstad",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-10-12",
+    "cantidad": 20,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10183256,
+    "tienda": "Elite Retail - Batesmouth",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-07-20",
+    "cantidad": 20,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10292272,
+    "tienda": "Elite Retail - East Jamesbury",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-10-23",
+    "cantidad": 1,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10990298,
+    "tienda": "Elite Retail - Higginsmouth",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-01-31",
+    "cantidad": 1,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10009452,
+    "tienda": "Elite Retail - East Elizabethmouth",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-01-30",
+    "cantidad": 1,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10318039,
+    "tienda": "Elite Retail - North Michelle",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-06-01",
+    "cantidad": 1,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10130223,
+    "tienda": "Elite Retail - Higginsmouth",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-10-05",
+    "cantidad": 1,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   },
+   {
+    "linea": 10161271,
+    "tienda": "Elite Retail - Port Gary",
+    "producto": "De-engineered well-modulated challenge",
+    "fecha": "2025-11-01",
+    "cantidad": 1,
+    "precio": 482.19,
+    "motivo": "precio 0.7× lo normal, margen de solo 18 %"
+   }
+  ]
+ }
+}

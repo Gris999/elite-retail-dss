@@ -35,7 +35,7 @@ const VISTAS={
 let U=null;
 async function start(u){U=u;$('#login').style.display='none';$('#app').style.display='grid';$('#wrol').textContent=VISTAS[u.rol].niv;$('#wnom').textContent=u.nombre;$('#wniv').textContent=VISTAS[u.rol].niv;
  $('#nav').innerHTML=VISTAS[u.rol].tabs.map((t,i)=>`<button type="button" data-i="${i}" class="${i?'':'on'}"${i?'':' aria-current="page"'}>${t[0]}</button>`).join('');
- $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{const a=$('#nav .on');a.classList.remove('on');a.removeAttribute('aria-current');b.classList.add('on');b.setAttribute('aria-current','page');go(+b.dataset.i).then(()=>$('#main').focus())});go(0)}
+ $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{const a=$('#nav .on');a.classList.remove('on');a.removeAttribute('aria-current');b.classList.add('on');b.setAttribute('aria-current','page');go(+b.dataset.i).then(()=>$('#main').focus())});go(0);window.umaIniciar&&umaIniciar()}
 async function go(i){kill();$('#main').innerHTML='<div class="mut" role="status">Cargando…</div>';try{await VISTAS[U.rol].tabs[i][1]()}catch(e){$('#main').innerHTML=`<div class="insight b">${esc(e.message)}</div>`}const m=$('#main');m.classList.remove('entra');void m.offsetWidth;m.classList.add('entra')}
 
 /* ---------- VENDEDOR ---------- */
@@ -127,7 +127,7 @@ async function vAdmin(){const d=await api('/api/admin'),u=d.bitacora[0]||{};
 /* ---------- sesión ---------- */
 document.querySelectorAll('.roles button').forEach(b=>b.onclick=()=>{$('#lu').value=b.dataset.u;$('#lp').focus()});
 $('#fl').onsubmit=async e=>{e.preventDefault();try{start(await api('/api/login',{method:'POST',body:JSON.stringify({usuario:$('#lu').value,clave:$('#lp').value})}))}catch(x){$('#le').textContent=x.message}};
-$('#out').onclick=async()=>{await api('/api/logout',{method:'POST'});location.reload()};
+$('#out').onclick=async()=>{window.umaSalir&&umaSalir();await api('/api/logout',{method:'POST'});location.reload()};
 api('/api/yo').then(start).catch(()=>{});
 // CSP estricta: los anchos de las barras se aplican por JS (CSSOM), no con atributos style
 new MutationObserver(()=>{document.querySelectorAll('[data-w]').forEach(e=>{e.style.width=e.dataset.w+'%';e.removeAttribute('data-w')});

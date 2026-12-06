@@ -32,7 +32,21 @@
   <aside class="side"><div class="brand">ELITE RETAIL <em>UK</em></div><nav id="nav" aria-label="Secciones"></nav>
     <div class="who"><span title="" id="wniv" hidden></span><div class="yo"><b id="wnom"></b><span id="wrol"></span></div><button class="btn btn-sm" id="out">Salir</button></div></aside>
   <main id="main" tabindex="-1"></main>
+  <button type="button" class="uma-btn" id="uma-btn" aria-expanded="false" aria-controls="uma" aria-label="Abrir UMA, la asistente"><svg class="cara" viewBox="0 0 64 64" aria-hidden="true"><circle class="fondo" cx="32" cy="32" r="30"/><circle class="aro" cx="32" cy="32" r="30"/>
+ <g class="ojos"><ellipse cx="23" cy="28" rx="3.2" ry="4.2"/><ellipse cx="41" cy="28" rx="3.2" ry="4.2"/></g><rect class="boca" x="24" y="40" width="16" height="4" rx="2"/></svg><span>UMA</span></button>
+  <div class="uma" id="uma" role="dialog" aria-label="UMA, asistente" hidden>
+    <div class="uma-h"><svg class="cara" viewBox="0 0 64 64" aria-hidden="true"><circle class="fondo" cx="32" cy="32" r="30"/><circle class="aro" cx="32" cy="32" r="30"/>
+ <g class="ojos"><ellipse cx="23" cy="28" rx="3.2" ry="4.2"/><ellipse cx="41" cy="28" rx="3.2" ry="4.2"/></g><rect class="boca" x="24" y="40" width="16" height="4" rx="2"/></svg><div class="uma-n"><b>UMA</b><span id="uma-est" aria-live="polite"></span></div>
+      <label class="visually-hidden" for="uma-motor">Motor de IA</label><select id="uma-motor" class="form-select form-select-sm"><option value="auto">Auto</option><option value="gemini">Gemini</option><option value="ollama">Ollama local</option></select>
+      <button type="button" class="ic" id="uma-x" aria-label="Cerrar">✕</button></div>
+    <ul class="uma-msgs" id="uma-msgs" aria-live="polite"></ul>
+    <div class="sugs"><button type="button">¿Cómo vamos frente a la meta?</button><button type="button">¿Qué clientes se están yendo?</button><button type="button">¿Cuánto venderemos en enero?</button></div>
+    <form class="uma-f" id="uma-f"><label class="visually-hidden" for="uma-t">Pregunta para UMA</label><input id="uma-t" class="form-control" maxlength="500" autocomplete="off" placeholder="Pregúntale algo a UMA">
+      <button type="button" class="ic" id="uma-mic" aria-label="Hablar">🎙️</button><button class="btn btn-primary btn-sm">Enviar</button></form>
+    <div class="uma-pie"><button type="button" class="tg" id="uma-oye" aria-pressed="false">«Oye UMA»</button><button type="button" class="tg" id="uma-son">Voz</button></div>
+  </div>
 </section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="/static/app.js"></script>
+<script src="/static/uma.js"></script>
 </body></html>

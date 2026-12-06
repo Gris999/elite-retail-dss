@@ -33,7 +33,7 @@ def cargar_config(ruta_env, requeridas=APP_REQUERIDAS):
     if os.path.exists(ruta_env):
         with open(ruta_env, encoding="utf-8") as f:
             cfg = dict(linea.strip().split("=", 1) for linea in f if "=" in linea and not linea.startswith("#"))
-    cfg.update({k: v for k, v in os.environ.items() if k.startswith(("MSSQL_", "APP_"))})
+    cfg.update({k: v for k, v in os.environ.items() if k.startswith(("MSSQL_", "APP_", "GEMINI_", "OLLAMA_"))})
     faltan = [k for k in requeridas if not cfg.get(k)]
     if faltan:
         raise RuntimeError(f"Faltan variables de entorno: {', '.join(faltan)} (ver .env.example)")

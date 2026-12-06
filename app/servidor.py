@@ -22,6 +22,7 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 from werkzeug.security import check_password_hash
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import uma
 from seguridad import EntradaInvalida, LimiteIntentos, CABECERAS, cargar_config, validar_conteo, validar_devolucion, validar_busqueda
 
 warnings.filterwarnings("ignore", category=UserWarning)  # aviso de pandas por usar DBAPI sin SQLAlchemy
@@ -439,6 +440,39 @@ def correr_etl(u):
     )
     CACHE.clear()  # el DW cambió: invalidar lecturas guardadas
     return jsonify(ok=p.returncode == 0, salida=(p.stdout + p.stderr).strip()[-600:])
+
+
+# ---------------- UMA · asistente de voz y chat (todos los roles) ----------------
+USO_UMA = {}  # usuario -> marcas de tiempo (máx. 20 preguntas por minuto)
+
+
+@app.post("/api/uma")
+@rol("vendedor", "encargado", "compras", "gerente", "admin")
+def preguntar_uma(u):
+    d = request.get_json(silent=True) or {}
+    pregunta = str(d.get("pregunta", "")).strip()[:500]
+    if not pregunta:
+        raise EntradaInvalida("Escribe o di una pregunta.")
+    hist = [dict(de="yo" if m.get("de") == "yo" else "uma", texto=str(m.get("texto", ""))[:800])
+            for m in (d.get("historial") or [])[-6:] if isinstance(m, dict)]
+    ahora = time.monotonic()
+    marcas = [t for t in USO_UMA.get(u["usuario"], []) if ahora - t < 60]
+    if len(marcas) >= 20:
+        return jsonify(codigo=429, error="Demasiadas preguntas seguidas. Espera un minuto."), 429
+    USO_UMA[u["usuario"]] = marcas + [ahora]
+    R = json.load(open(f"{B}/analisis/resultados.json"))
+    IA = json.load(open(f"{B}/analisis/ia_resultados.json"))
+    h = uma.Herramientas(u, Q, R, IA, _ventas_vs_meta)
+    r = uma.responder(env, h, pregunta, hist, str(d.get("motor", "auto")))
+    log.info("UMA %s motor=%s herramientas=%s fallos=%s", u["usuario"], r.get("motor"), r.get("herramientas"), r.get("fallos"))
+    r.pop("fallos", None)
+    return jsonify(r)
+
+
+@app.get("/api/uma/estado")
+@rol("vendedor", "encargado", "compras", "gerente", "admin")
+def estado_uma(u):
+    return jsonify(gemini=bool(env.get("GEMINI_API_KEY")), ollama_modelo=env.get("OLLAMA_MODELO", "qwen3:4b-instruct-2507-q4_K_M"))
 
 
 # API versionada (ISO 25010 compatibilidad): /api/v1/... apunta a las mismas vistas que /api/...
