@@ -305,7 +305,7 @@ cap(1, "Plan de continuidad")
 p("Resumen: bitácora con estado, ETL incremental e idempotente, respaldo diario, servidor alterno; RTO 4 h y RPO 24 h. Plan completo en el Anexo B (ISO 22301).")
 
 # ---------------- 8b. versión 1.6 ----------------
-cap(0, "Decidir, medir y llevarlo al celular (versión 1.6)")
+cap(0, "Decidir, medir y llevarlo al celular (versiones 1.6 y 1.7)")
 p("Un sistema de soporte a decisiones no termina en el tablero: debe ayudar a decidir y luego medir si la decisión funcionó. Esta versión cierra ese ciclo y lleva el sistema al iPhone.")
 cap(1, "Registro y seguimiento de decisiones")
 p("El gerente elige una alternativa de la matriz y la aprueba asignando responsable, fecha límite, indicador (ventas del mes, margen % o ticket promedio) y meta. El sistema guarda el valor inicial del indicador y calcula el avance:")
@@ -327,6 +327,16 @@ tabla(["Modelo entrenado", "Qué hace", "Resultado"], [
  ("Pronóstico estacional", "proyecta las ventas de los próximos 3 meses con la estacionalidad de un minorista real del Reino Unido (UCI)", "error 16,5 % frente a 24,5 % del método ingenuo"),
  ("Riesgo de abandono (Gradient Boosting)", "probabilidad de que un cliente deje de comprar", "AUC 0,80 con datos reales; 0,50 en Elite (datos sintéticos): se muestra como EXPERIMENTAL"),
  ("Anomalías (Isolation Forest)", "detecta las ventas más raras para revisar", "4.991 líneas (0,5 %) por £ 25,8 M")], "lXX", "Modelos de IA entrenados por el equipo")
+cap(1, "UMA en 3D y conexión automática (versión 1.7)")
+p("En la versión 1.7 UMA tiene el mismo cuerpo en 3D en la web y en el iPhone: casco naranja, visor oscuro, ojos y boca de luz, antena y un aro que gira. Reacciona a lo que hace: mira a los lados cuando espera, late cuando escucha, mueve la cabeza cuando piensa y mueve la boca cuando habla; además parpadea.")
+tabla(["", "Web", "iPhone"], [
+ ("Tecnología", "WebGL (gráficos 3D del navegador), sin librerías externas", "SceneKit (motor 3D de Apple)"),
+ ("Método", "raymarching con funciones de distancia con signo (SDF) en un shader", "malla 3D con materiales físicos (PBR) y luces"),
+ ("Dónde aparece", "botón flotante, cabecera del chat y grande al abrir el chat", "flotando abajo a la derecha y grande en el chat"),
+ ("Interacción", "se gira con el mouse o el dedo", "se gira con el dedo"),
+ ("Si no hay 3D", "vuelve a la cara plana (SVG)", "se puede elegir otra cara en Ajustes")], "lXX", "Cómo se hizo UMA en 3D")
+p("Método web, explicado simple: para cada píxel se lanza un «rayo» desde la cámara y se avanza a saltos; en cada paso una fórmula dice a qué distancia está la superficie más cercana (esfera de la cabeza, elipsoide del visor, cápsulas de ojos y boca, cilindros de las orejas, toroide del aro). Cuando la distancia es casi cero, el rayo tocó a UMA y se pinta con luz difusa, brillo especular y borde iluminado (Fresnel). Todo corre en la tarjeta gráfica, respeta la política de seguridad CSP (no carga nada de afuera) y se detiene si el usuario pidió reducir animaciones.")
+p("Conexión automática del iPhone: al abrir, la app prueba en 3 segundos el servidor guardado y, si no responde, las direcciones conocidas de la Mac (Wi-Fi de la oficina o hotspot del iPhone), y se queda con la que contesta. Antes, al cambiar de red, la app esperaba 90 segundos y parecía colgada.")
 cap(1, "Seguridad y calidad del software")
 items(["Cada rol ve solo lo suyo, también el gerente (RF-04); probado con pruebas automáticas.",
        "Usuario de base de datos de mínimo privilegio: la app no puede leer datos personales ni borrar tablas.",
@@ -342,7 +352,7 @@ tabla(["Hallazgo", "Corrección"], [
  ("Registrar en iPhone guardaba 0 si el campo estaba vacío", "validación y confirmación antes de guardar"),
  ("Números y textos técnicos (manager_id, 96.2)", "lenguaje de negocio y coma decimal"),
  ("No se sabía de cuándo eran los datos", "fecha de la última carga en cada pantalla"),
- ("El botón de UMA tapaba datos en el iPhone", "UMA pasa a la barra superior")], "XX", "Hallazgos de la revisión externa y su corrección")
+ ("El botón de UMA tapaba datos en el iPhone", "UMA flota abajo con espacio reservado al final de cada pantalla")], "XX", "Hallazgos de la revisión externa y su corrección")
 
 # ---------------- 9. conclusiones ----------------
 cap(0, "Conclusiones y recomendaciones")

@@ -158,6 +158,18 @@ struct Tablero: View {
             }
         }
         .environment(\.abrirUMA, { uma = true })
+        .overlay(alignment: .bottomTrailing) {
+            // UMA flotando abajo a la derecha, encima de la barra de pestañas
+            Button { uma = true } label: {
+                Avatar(estilo: EstiloAvatar(rawValue: avatar) ?? .tresD, estado: .lista)
+                    .frame(width: 74, height: 74).allowsHitTesting(false)
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .padding(.trailing, 12)
+            .padding(.bottom, pestanas.count == 1 ? 12 : 64)
+            .accessibilityLabel("Hablar con UMA, la asistente")
+        }
         .sheet(isPresented: $uma) { Chat() }
     }
 }
@@ -203,7 +215,7 @@ struct Pantalla: View {
                         .buttonStyle(.bordered).tint(naranja).padding(.top, 6)
                     }
                 }
-                .padding(16).padding(.bottom, 90)
+                .padding(16).padding(.bottom, 110)
             }
             .background(Color(.systemGroupedBackground))
             .refreshable { await cargar() }
@@ -213,9 +225,6 @@ struct Pantalla: View {
                 if let f = archivo {
                     ShareLink(item: f) { Image(systemName: "square.and.arrow.up") }.accessibilityLabel("Exportar a Excel")
                 }
-                Button { abrirUMA() } label: {
-                    Label("UMA", systemImage: "sparkles").labelStyle(.titleAndIcon).fontWeight(.semibold)
-                }.accessibilityLabel("Hablar con UMA, la asistente")
                 Button { ajustes = true } label: { Image(systemName: "person.crop.circle") }.accessibilityLabel("Cuenta y ajustes")
             }
             .sheet(isPresented: $ajustes) { Ajustes() }

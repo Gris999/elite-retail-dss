@@ -89,6 +89,8 @@ g.tabla(["Pieza", "Para qué sirve"], [
 # ---------- 2 glosario ----------
 g.cap(0, "Glosario: las palabras técnicas, explicadas")
 g.defs([
+    ("WebGL", "la forma en que el navegador dibuja en 3D usando la tarjeta gráfica (así se ve UMA en la web)."),
+    ("Raymarching / SDF", "técnica 3D: por cada píxel se lanza un rayo y una fórmula de distancia dice dónde está la figura. La usamos para UMA."),
     ("TPS (sistema transaccional)", "el sistema que registra cada venta en el momento (como las cajas registradoras). Está hecho para guardar rápido, no para analizar."),
     ("Data Warehouse (DW, almacén de datos)", "una copia ordenada de los datos, pensada para analizar y comparar en el tiempo."),
     ("ETL", "Extraer (sacar los datos del TPS), Transformar (limpiar y revisar) y Cargar (guardarlos en el DW). Es el «camión» que lleva los datos de un lado al otro."),
@@ -247,7 +249,7 @@ g.cap(0, "La app para iPhone")
 g.p("Carpeta ios/. Hecha en SwiftUI (nativa, no es la web metida en el teléfono). Nombre visible: «Elite Retail»; UMA es la asistente que vive dentro.")
 g.w(r"\begin{figure}[H]\centering\includegraphics[width=0.24\linewidth]{ios_resumen.jpg}\hfill\includegraphics[width=0.24\linewidth]{ios_decisiones.jpg}\hfill\includegraphics[width=0.24\linewidth]{ios_analisis.jpg}\hfill\includegraphics[width=0.24\linewidth]{ios_calidad.jpg}\caption{App iPhone: Resumen, Decisiones, Análisis y Calidad}\end{figure}")
 g.items(["Mismas pestañas por rol que la web, con gráficos de Swift Charts.", "Botón «Exportar a Excel»: genera un archivo CSV con todas las tablas de la pestaña.",
-         "Botón de estrellitas (arriba a la derecha): abre a UMA (con avatar 3D animado).", "Contraseña guardada en el Llavero de iOS (seguro).",
+         "UMA en 3D flota abajo a la derecha: tócala y se abre el chat.", "Al abrir busca sola el servidor (Wi-Fi o hotspot del iPhone) en 3 segundos.", "Contraseña guardada en el Llavero de iOS (seguro).",
          "Conexión HTTPS que solo confía en el certificado de nuestro servidor (pinning).", "Siri: «Pregúntale a UMA en Elite Retail».",
          "Registrar valida los números y pide confirmación antes de guardar."])
 
@@ -257,7 +259,12 @@ g.p("Programa: app/uma.py. UMA entiende preguntas escritas o habladas («¿cuán
 g.items(["Usa un LLM: Gemini por internet; si no hay internet, un modelo local con Ollama.",
          "No inventa números: llama a «herramientas» del servidor que consultan el DW.",
          "Cada rol solo puede usar sus herramientas (un vendedor no puede preguntar por todas las tiendas).",
-         "Límite de 20 preguntas por minuto para evitar abusos.", "Habla en voz alta y tiene avatar que reacciona (escucha, piensa, habla)."])
+         "Límite de 20 preguntas por minuto para evitar abusos.", "Habla en voz alta y tiene avatar 3D que reacciona (escucha, piensa, habla)."])
+g.cap(1, "Cómo hicimos a UMA en 3D")
+g.defs([("Web: WebGL + raymarching", "el navegador dibuja en 3D con la tarjeta gráfica. Por cada píxel se lanza un rayo que avanza a saltos; una fórmula (SDF) dice qué tan lejos está la cabeza, el visor, los ojos o el aro. Cuando llega a casi cero, pinta ese punto con luz y brillo. No usamos librerías de afuera."),
+        ("iPhone: SceneKit", "el motor 3D de Apple. UMA está armada con piezas (esferas, cápsulas, cilindros y un toroide) con materiales que reflejan la luz como objetos reales (PBR)."),
+        ("Animación por estados", "lista: mira a los lados; escucha: late; piensa: mueve la cabeza; habla: mueve la boca. Siempre parpadea."),
+        ("Respaldo", "si la computadora no puede dibujar 3D, sale la cara plana de antes, así nunca se rompe.")])
 
 # ---------- 12 seguridad ----------
 g.cap(0, "Seguridad")
@@ -334,7 +341,7 @@ d.items(["Antes: Docker Desktop abierto, https://localhost cargado, iPhone desbl
          "iPhone: mostrar las mismas pestañas, exportar a Excel y preguntarle a UMA «¿cómo van las ventas?»."], "enumerate")
 d.cap(1, "Si algo falla en vivo")
 d.items(["La web no carga: revisar que Docker esté encendido; usar las capturas del informe.", "UMA no responde: sin internet usa el modelo local; si tampoco, explicar con las capturas.",
-         "El iPhone no conecta: debe estar en la misma Wi-Fi; mostrar la web en el celular como respaldo."])
+         "El iPhone no conecta: debe estar en la misma Wi-Fi o en su hotspot (la app busca sola el servidor); si no, mostrar la web en el celular como respaldo."])
 
 d.cap(0, "Números que hay que saber")
 d.tabla(["Dato", "Valor"], [("Ventas 2025", f"£ {f(K['ventas'])}"), ("Ventas (transacciones)", "1.000.000"), ("Clientes", f(K["clientes"])), ("Margen bruto", f"{c(K['margen_pct'])} %"),
@@ -359,6 +366,7 @@ qa = [("¿De dónde salen los datos si no hay cajas?", "Del dataset oficial del 
       ("¿Qué pasa si se cae el servidor?", "Plan ISO 22301: respaldo diario, restaurar, re-ejecutar el ETL (no duplica); volver en menos de 4 h perdiendo como máximo 24 h."),
       ("¿Por qué una app nativa y no solo la web?", "Para el gerente y los encargados en movimiento: notificaciones, Siri, Llavero y exportar a Excel desde el teléfono."),
       ("¿Qué normas siguieron?", "IEEE 830 (requisitos), ISO 22301 (continuidad), OWASP ASVS (seguridad), WCAG 2.1 AA (accesibilidad), ISO/IEC 25010 (calidad), UML 2.5; métodos Kimball, CRISP-DM y Scrum."),
+      ("¿Cómo hicieron a UMA en 3D?", "En la web con WebGL y raymarching: una fórmula de distancia por cada pieza (cabeza, visor, ojos, aro) que la tarjeta gráfica dibuja en tiempo real, sin librerías. En el iPhone con SceneKit, el motor 3D de Apple. Reacciona según escucha, piensa o habla."),
       ("¿Limitaciones?", "Dataset sintético y muy uniforme; no trae metas ni el precio cobrado; los montos de la matriz son supuestos a validar con un piloto.")]
 for q, a in qa:
     d.b(q); d.p(a)

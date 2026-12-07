@@ -111,7 +111,7 @@ Fernández José Alberto & Finanzas, optimización, matriz de decisión y recome
 \begin{itemize}
 \item La web no carga: revisar que Docker esté encendido; usar las capturas del informe.
 \item UMA no responde: sin internet usa el modelo local; si tampoco, explicar con las capturas.
-\item El iPhone no conecta: debe estar en la misma Wi-Fi; mostrar la web en el celular como respaldo.
+\item El iPhone no conecta: debe estar en la misma Wi-Fi o en su hotspot (la app busca sola el servidor); si no, mostrar la web en el celular como respaldo.
 \end{itemize}
 \chapter[NÚMEROS QUE HAY QUE SABER]{Números que hay que saber}
 \begin{table}[H]\centering\small
@@ -197,6 +197,10 @@ Para el gerente y los encargados en movimiento: notificaciones, Siri, Llavero y 
 \textbf{¿Qué normas siguieron?}
 
 IEEE 830 (requisitos), ISO 22301 (continuidad), OWASP ASVS (seguridad), WCAG 2.1 AA (accesibilidad), ISO/IEC 25010 (calidad), UML 2.5; métodos Kimball, CRISP-DM y Scrum.
+
+\textbf{¿Cómo hicieron a UMA en 3D?}
+
+En la web con WebGL y raymarching: una fórmula de distancia por cada pieza (cabeza, visor, ojos, aro) que la tarjeta gráfica dibuja en tiempo real, sin librerías. En el iPhone con SceneKit, el motor 3D de Apple. Reacciona según escucha, piensa o habla.
 
 \textbf{¿Limitaciones?}
 

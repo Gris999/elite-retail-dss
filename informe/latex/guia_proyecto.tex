@@ -100,6 +100,8 @@ UMA & asistente con IA: se le pregunta por chat o por voz y responde con los dat
 \end{table}
 \chapter[GLOSARIO: LAS PALABRAS TÉCNICAS, EXPLICADAS]{Glosario: las palabras técnicas, explicadas}
 \begin{itemize}
+\item \textbf{WebGL}: la forma en que el navegador dibuja en 3D usando la tarjeta gráfica (así se ve UMA en la web).
+\item \textbf{Raymarching / SDF}: técnica 3D: por cada píxel se lanza un rayo y una fórmula de distancia dice dónde está la figura. La usamos para UMA.
 \item \textbf{TPS (sistema transaccional)}: el sistema que registra cada venta en el momento (como las cajas registradoras). Está hecho para guardar rápido, no para analizar.
 \item \textbf{Data Warehouse (DW, almacén de datos)}: una copia ordenada de los datos, pensada para analizar y comparar en el tiempo.
 \item \textbf{ETL}: Extraer (sacar los datos del TPS), Transformar (limpiar y revisar) y Cargar (guardarlos en el DW). Es el «camión» que lleva los datos de un lado al otro.
@@ -381,7 +383,8 @@ Carpeta ios/. Hecha en SwiftUI (nativa, no es la web metida en el teléfono). No
 \begin{itemize}
 \item Mismas pestañas por rol que la web, con gráficos de Swift Charts.
 \item Botón «Exportar a Excel»: genera un archivo CSV con todas las tablas de la pestaña.
-\item Botón de estrellitas (arriba a la derecha): abre a UMA (con avatar 3D animado).
+\item UMA en 3D flota abajo a la derecha: tócala y se abre el chat.
+\item Al abrir busca sola el servidor (Wi-Fi o hotspot del iPhone) en 3 segundos.
 \item Contraseña guardada en el Llavero de iOS (seguro).
 \item Conexión HTTPS que solo confía en el certificado de nuestro servidor (pinning).
 \item Siri: «Pregúntale a UMA en Elite Retail».
@@ -395,7 +398,14 @@ Programa: app/uma.py. UMA entiende preguntas escritas o habladas («¿cuánto ve
 \item No inventa números: llama a «herramientas» del servidor que consultan el DW.
 \item Cada rol solo puede usar sus herramientas (un vendedor no puede preguntar por todas las tiendas).
 \item Límite de 20 preguntas por minuto para evitar abusos.
-\item Habla en voz alta y tiene avatar que reacciona (escucha, piensa, habla).
+\item Habla en voz alta y tiene avatar 3D que reacciona (escucha, piensa, habla).
+\end{itemize}
+\section{Cómo hicimos a UMA en 3D}
+\begin{itemize}
+\item \textbf{Web: WebGL + raymarching}: el navegador dibuja en 3D con la tarjeta gráfica. Por cada píxel se lanza un rayo que avanza a saltos; una fórmula (SDF) dice qué tan lejos está la cabeza, el visor, los ojos o el aro. Cuando llega a casi cero, pinta ese punto con luz y brillo. No usamos librerías de afuera.
+\item \textbf{iPhone: SceneKit}: el motor 3D de Apple. UMA está armada con piezas (esferas, cápsulas, cilindros y un toroide) con materiales que reflejan la luz como objetos reales (PBR).
+\item \textbf{Animación por estados}: lista: mira a los lados; escucha: late; piensa: mueve la cabeza; habla: mueve la boca. Siempre parpadea.
+\item \textbf{Respaldo}: si la computadora no puede dibujar 3D, sale la cara plana de antes, así nunca se rompe.
 \end{itemize}
 \chapter[SEGURIDAD]{Seguridad}
 \begin{table}[H]\centering\small
