@@ -425,13 +425,26 @@ Secretos en .env, fuera de Git & que se filtren contraseñas y claves \\
 \end{table}
 Referencias: OWASP ASVS nivel 1 (lista de controles de seguridad web) e ISO/IEC 25010 (calidad del software).
 
+\chapter[LA TEORÍA: ¿QUÉ ES UN DSS?]{La teoría: ¿qué es un DSS?}
+Un DSS (sistema de soporte a decisiones) ayuda a una persona a decidir cuando el problema no tiene una receta fija (semiestructurado). No decide solo: da datos, alternativas y una recomendación. Estas son las tres ideas que el profe puede preguntar:
+
+\begin{itemize}
+\item \textbf{Gorry y Scott Morton}: ordenan las decisiones por nivel (operativo, táctico, estratégico) y por estructura. El DSS sirve en las semiestructuradas de los niveles táctico y estratégico. Por eso solo tenemos gerente, compras y admin: vender o contar inventario es operativo y lo hace el TPS.
+\item \textbf{Simon: las fases de una decisión}: inteligencia (ver el problema: Fases 1 y 2), diseño (crear alternativas: Fases 3 y 4), elección (escoger: Fase 5) e implementación (aplicar y medir: Fase 6 y el registro de decisiones).
+\item \textbf{Sprague: las partes de un DSS}: base de datos (nuestro Data Warehouse), base de modelos (regresiones, matriz, optimización, IA) e interfaz (web, iPhone, UMA). Hoy se suma una base de conocimiento: UMA.
+\item \textbf{Tipo de DSS (Power)}: el nuestro es orientado a datos y a modelos, con una parte orientada al conocimiento (UMA).
+\end{itemize}
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\linewidth]{diag_dss.png}
+\caption{Las partes de un DSS en nuestro proyecto}
+\end{figure}
 \chapter[METODOLOGÍAS Y NORMAS QUE USAMOS]{Metodologías y normas que usamos}
 \begin{itemize}
 \item \textbf{Kimball}: método para construir el Data Warehouse en modelo estrella, paso a paso.
 \item \textbf{CRISP-DM}: 6 pasos para proyectos de análisis de datos: negocio, datos, preparación, modelado, evaluación y despliegue.
 \item \textbf{Scrum}: forma de organizar el trabajo en sprints (bloques de 2 semanas) con una lista priorizada de tareas.
 \item \textbf{UML 2.5}: diagramas estándar del sistema.
-\item \textbf{IEEE 830}: cómo escribir los requisitos del software (Anexo A del informe).
+\item \textbf{ISO/IEC/IEEE 29148}: cómo escribir los requisitos del software (Anexo A del informe); es la norma que reemplazó a la IEEE 830.
 \item \textbf{ISO 22301}: plan de continuidad: qué hacer si algo falla (Anexo B del informe).
 \item \textbf{OWASP ASVS}: controles de seguridad para aplicaciones web.
 \item \textbf{WCAG 2.1 AA}: accesibilidad.

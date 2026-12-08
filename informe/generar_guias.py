@@ -273,10 +273,18 @@ g.tabla(["Medida", "Qué evita"], [("Login con contraseña con hash y límite de
 g.p("Referencias: OWASP ASVS nivel 1 (lista de controles de seguridad web) e ISO/IEC 25010 (calidad del software).")
 
 # ---------- 13 normas ----------
+g.cap(0, "La teoría: ¿qué es un DSS?")
+g.p("Un DSS (sistema de soporte a decisiones) ayuda a una persona a decidir cuando el problema no tiene una receta fija (semiestructurado). No decide solo: da datos, alternativas y una recomendación. Estas son las tres ideas que el profe puede preguntar:")
+g.defs([("Gorry y Scott Morton", "ordenan las decisiones por nivel (operativo, táctico, estratégico) y por estructura. El DSS sirve en las semiestructuradas de los niveles táctico y estratégico. Por eso solo tenemos gerente, compras y admin: vender o contar inventario es operativo y lo hace el TPS."),
+        ("Simon: las fases de una decisión", "inteligencia (ver el problema: Fases 1 y 2), diseño (crear alternativas: Fases 3 y 4), elección (escoger: Fase 5) e implementación (aplicar y medir: Fase 6 y el registro de decisiones)."),
+        ("Sprague: las partes de un DSS", "base de datos (nuestro Data Warehouse), base de modelos (regresiones, matriz, optimización, IA) e interfaz (web, iPhone, UMA). Hoy se suma una base de conocimiento: UMA."),
+        ("Tipo de DSS (Power)", "el nuestro es orientado a datos y a modelos, con una parte orientada al conocimiento (UMA).")])
+g.fig("diag_dss.png", "Las partes de un DSS en nuestro proyecto", 0.9)
+
 g.cap(0, "Metodologías y normas que usamos")
 g.defs([("Kimball", "método para construir el Data Warehouse en modelo estrella, paso a paso."), ("CRISP-DM", "6 pasos para proyectos de análisis de datos: negocio, datos, preparación, modelado, evaluación y despliegue."),
         ("Scrum", "forma de organizar el trabajo en sprints (bloques de 2 semanas) con una lista priorizada de tareas."), ("UML 2.5", "diagramas estándar del sistema."),
-        ("IEEE 830", "cómo escribir los requisitos del software (Anexo A del informe)."), ("ISO 22301", "plan de continuidad: qué hacer si algo falla (Anexo B del informe)."),
+        ("ISO/IEC/IEEE 29148", "cómo escribir los requisitos del software (Anexo A del informe); es la norma que reemplazó a la IEEE 830."), ("ISO 22301", "plan de continuidad: qué hacer si algo falla (Anexo B del informe)."),
         ("OWASP ASVS", "controles de seguridad para aplicaciones web."), ("WCAG 2.1 AA", "accesibilidad."), ("ISO/IEC 25010", "características de calidad del software (seguridad, usabilidad, mantenibilidad...).")])
 
 # ---------- 14 diagramas ----------
@@ -363,8 +371,9 @@ qa = [("¿De dónde salen los datos si no hay cajas?", "Del dataset oficial del 
       ("¿Cómo protegen los datos?", "HTTPS, contraseñas con hash, roles sin herencia, token CSRF, CSP estricta y un usuario de base que no puede ver datos personales."),
       ("¿Qué pasa si se cae el servidor?", "Plan ISO 22301: respaldo diario, restaurar, re-ejecutar el ETL (no duplica); volver en menos de 4 h perdiendo como máximo 24 h."),
       ("¿Por qué una app nativa y no solo la web?", "Para el gerente y compras en movimiento: notificaciones, Siri, Llavero y exportar a Excel desde el teléfono."),
-      ("¿Qué normas siguieron?", "IEEE 830 (requisitos), ISO 22301 (continuidad), OWASP ASVS (seguridad), WCAG 2.1 AA (accesibilidad), ISO/IEC 25010 (calidad), UML 2.5; métodos Kimball, CRISP-DM y Scrum."),
+      ("¿Qué normas siguieron?", "ISO/IEC/IEEE 29148, sucesora de IEEE 830 (requisitos), ISO 22301 (continuidad), OWASP ASVS (seguridad), WCAG 2.1 AA (accesibilidad), ISO/IEC 25010 (calidad), UML 2.5; métodos Kimball, CRISP-DM y Scrum."),
       ("¿Cómo hicieron a UMA en 3D?", "En la web con WebGL y raymarching: una fórmula de distancia por cada pieza (cabeza, visor, ojos, aro) que la tarjeta gráfica dibuja en tiempo real, sin librerías. En el iPhone con SceneKit, el motor 3D de Apple. Reacciona según escucha, piensa o habla."),
+      ("¿Por qué esto es un DSS y no solo un tablero?", "Porque tiene las tres partes de Sprague (datos, modelos e interfaz) y recorre las fases de Simon: muestra el problema, crea alternativas, recomienda una y después mide si la decisión funcionó."),
       ("¿Por qué solo 3 roles?", "Porque un DSS apoya a quien decide (niveles táctico y estratégico). El vendedor y el encargado hacen tareas operativas: registrar ventas o inventario es trabajo del TPS, no de un sistema de soporte a decisiones."),
       ("¿Limitaciones?", "Dataset sintético y muy uniforme; no trae metas ni el precio cobrado; los montos de la matriz son supuestos a validar con un piloto.")]
 for q, a in qa:

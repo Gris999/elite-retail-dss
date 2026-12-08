@@ -1,5 +1,5 @@
 """Genera el informe en LaTeX (informe/latex/informe.tex) desde analisis/resultados.json y lo compila a PDF con tectonic.
-Estructura: las 6 fases de la plantilla del docente + metodología (Kimball, CRISP-DM, Scrum, UML) + anexos IEEE 830 e ISO 22301.
+Estructura: las 6 fases de la plantilla del docente + metodología (Kimball, CRISP-DM, Scrum, UML) + anexos ISO/IEC/IEEE 29148 e ISO 22301.
 Ejecutar:  .venv/bin/python informe/generar_latex.py
 """
 import os, json, subprocess, shutil
@@ -63,6 +63,40 @@ cap(1, "Enfoque de sistemas")
 tabla(["Elemento", "En Elite Retail"], [("Entradas", "ventas, clientes, productos, compras, conteos de inventario"), ("Procesos", "venta, reposición, integración de datos (ETL), análisis"),
       ("Salidas", "tableros e indicadores por rol, recomendaciones"), ("Retroalimentación", "lo registrado en tienda vuelve al DW y se mide el efecto de cada decisión")], "lX")
 
+# ---------------- 1b. marco teórico ----------------
+cap(0, "Marco teórico: sistemas de soporte a decisiones")
+p("Un sistema de soporte a decisiones (DSS) es un sistema interactivo que combina datos, modelos y una interfaz sencilla para ayudar a una persona a resolver problemas "
+  "semiestructurados: no reemplaza a quien decide, le da información y alternativas evaluadas (Sharda, Delen y Turban, 2018). Este capítulo ubica el proyecto dentro de esa teoría.")
+cap(1, "Tipos de decisión (Gorry y Scott Morton)")
+p("Gorry y Scott Morton (1971) cruzan el grado de estructura de la decisión con el nivel de la organización (Anthony, 1965). Los DSS son útiles en la zona semiestructurada "
+  "de los niveles táctico y estratégico; las decisiones estructuradas y operativas las resuelve el TPS. Por eso el sistema tiene solo los roles gerente, compras y administrador.")
+tabla(["Nivel", "Estructurada", "Semiestructurada (zona del DSS)", "No estructurada"], [
+ ("Operativo", "registrar una venta, un conteo o una devolución (TPS)", "—", "—"),
+ ("Táctico (compras)", "reponer según stock mínimo", "consolidar proveedores, fijar precios y promociones", "—"),
+ ("Estratégico (gerente)", "—", "validar en caja, reactivar clientes, rediseñar la fidelidad", "cerrar o reducir una tienda")], "lXXX",
+ "Decisiones de Elite Retail en la matriz de Gorry y Scott Morton")
+cap(1, "Proceso de decisión de Simon")
+p("Simon (1977) describe la decisión en fases: inteligencia (detectar el problema), diseño (crear alternativas), elección (escoger una) e implementación (aplicarla y revisar). "
+  "Las 6 fases de la plantilla del docente recorren ese ciclo, y la versión final lo cierra midiendo cada decisión aprobada.")
+tabla(["Fase de Simon", "Pregunta", "Dónde está en el proyecto"], [
+ ("Inteligencia", "¿qué está pasando?", "Fase 1 (diagnóstico, Ishikawa, KPIs) y Fase 2 (datos confiables en el DW)"),
+ ("Diseño", "¿qué podemos hacer?", "Fase 3 (regresiones y escenarios) y Fase 4 (alternativas financieras y de marketing)"),
+ ("Elección", "¿cuál conviene más?", "Fase 5 (matriz de decisión y programación lineal)"),
+ ("Implementación y revisión", "¿funcionó?", "Fase 6 y registro de decisiones: responsable, meta, avance medido desde el DW e historial")], "llX",
+ "El proyecto según el modelo de Simon")
+cap(1, "Componentes de un DSS (Sprague)")
+p("Sprague (1980) define tres componentes: la base de datos (DBMS), la base de modelos (MBMS) y la interfaz de diálogo (DGMS). Los DSS actuales suman una base de conocimiento "
+  "(Power, 2002). Los cuatro están en Elite Retail:")
+fig("diag_dss.png", "Componentes de un DSS y su implementación en Elite Retail", 0.92)
+tabla(["Componente", "En Elite Retail", "Capítulo"], [
+ ("Base de datos", "Data Warehouse en estrella alimentado por un ETL con control de calidad y bitácora", "Fase 2"),
+ ("Base de modelos", "regresiones, RFM y CLV, matriz de decisión, programación lineal, pronóstico, riesgo de abandono y anomalías", "Fases 3 a 5"),
+ ("Base de conocimiento", "UMA: modelo de lenguaje que responde usando funciones del servidor, limitado por rol", "Extensión"),
+ ("Interfaz de diálogo", "aplicación web por rol, app nativa de iPhone, voz y chat", "Fase 6")], "lXl", "Componentes del DSS")
+cap(1, "Tipo de DSS")
+p("Según la clasificación de Power (2002), Elite Retail es un DSS principalmente orientado a datos (KPIs y calidad desde el DW) y orientado a modelos (estadística y optimización), "
+  "con un componente orientado al conocimiento (UMA). No es solo un tablero: además de mostrar datos, evalúa alternativas, recomienda una y mide si la decisión funcionó.")
+
 # ---------------- 2. metodología ----------------
 cap(0, "Metodología del proyecto")
 p("Este es un proyecto de inteligencia de negocios, no de desarrollo de software a gran escala. Por eso se usan las metodologías propias de BI y, de la ingeniería de software, "
@@ -116,7 +150,7 @@ tabla(["Riesgo", "Prob.", "Impacto", "Respuesta"], [
 cap(1, "UML para la aplicación")
 p("De PUDS se toman la lista de actores y casos de uso priorizados y la especificación de un caso de uso. Los diagramas se modelaron en Enterprise Architect siguiendo UML 2.5 (capítulo 8): casos de uso, secuencia, actividad, componentes, despliegue, clases y paquetes.")
 cap(1, "Normas de calidad")
-items(["IEEE 830-1998: especificación de requisitos de software (Anexo A).", "ISO 22301:2019: continuidad del negocio (Anexo B)."])
+items(["ISO/IEC/IEEE 29148:2018: especificación de requisitos (Anexo A). Reemplaza a IEEE 830-1998, cuya estructura de documento se mantiene.", "ISO 22301:2019: continuidad del negocio (Anexo B)."])
 
 # ---------------- 3. Fase 1 ----------------
 cap(0, "Fase 1 · Identificación del problema empresarial")
@@ -161,7 +195,7 @@ tabla(["KPI", "Fórmula", "Valor 2025"], [
  ("Ventas por m²", "ventas tienda / m²", f"£ {f(T['ventas_m2_min']['ventas_m2'])} – {f(T['ventas_m2_max']['ventas_m2'])}"),
  ("Calidad del dato", "ventas con advertencia / ventas", f"{Q['ventas_con_algun_problema_pct']} %"), ("Avance de una decisión", "(actual − inicial) / (meta − inicial)", "se mide en la app")], "lXr", "Indicadores clave")
 cap(1, "Requisitos del sistema")
-p("Resumen: carga nocturna incremental, control de calidad con motivo, bitácora, acceso por rol, tableros, modelos y registro y medición de decisiones. Especificación completa en el Anexo A (IEEE 830).")
+p("Resumen: carga nocturna incremental, control de calidad con motivo, bitácora, acceso por rol, tableros, modelos y registro y medición de decisiones. Especificación completa en el Anexo A (ISO/IEC/IEEE 29148).")
 
 # ---------------- 4. Fase 2 ----------------
 cap(0, "Fase 2 · Construcción y organización de los datos")
@@ -367,23 +401,30 @@ items(["El dataset es sintético y muy uniforme; no trae metas ni precio cobrado
 
 # ---------------- bibliografía ----------------
 w(r"\begin{thebibliography}{9}\addcontentsline{toc}{chapter}{BIBLIOGRAFÍA}")
-for k, b in [("chapman", "Chapman, P. et al. (2000). CRISP-DM 1.0: Step-by-step data mining guide. SPSS."),
+for k, b in sorted([("chapman", "Chapman, P. et al. (2000). CRISP-DM 1.0: Step-by-step data mining guide. SPSS."),
              ("chicaiza", "Chicaiza Palate, C. (2022). Desarrollo de una propuesta de inteligencia de negocios en el área de ventas de la empresa Amnufarvet utilizando la metodología Kimball. UNACH."),
+             ("anthony", "Anthony, R. N. (1965). Planning and Control Systems: A Framework for Analysis. Harvard University."),
+             ("gorry", "Gorry, G. A. y Scott Morton, M. S. (1971). A framework for management information systems. Sloan Management Review, 13(1), 55-70."),
              ("ieee830", "IEEE (1998). IEEE Std 830-1998: Recommended Practice for Software Requirements Specifications."),
+             ("iso29148", "ISO/IEC/IEEE (2018). ISO/IEC/IEEE 29148:2018 Systems and software engineering — Life cycle processes — Requirements engineering."),
              ("iso22301", "ISO (2019). ISO 22301:2019 Security and resilience — Business continuity management systems — Requirements."),
              ("kimball", "Kimball, R. y Ross, M. (2013). The Data Warehouse Toolkit (3.ª ed.). Wiley."),
+             ("power", "Power, D. J. (2002). Decision Support Systems: Concepts and Resources for Managers. Quorum Books."),
              ("oliveira", "Oliveira, N. F. (2021). Tesis de maestría (modelo combinado de minería de datos y data warehousing). ISCTE – Instituto Universitário de Lisboa. https://repositorio.iscte-iul.pt/bitstream/10071/23699/1/master_nicole_furtado_oliveira.pdf"),
              ("schwaber", "Schwaber, K. y Sutherland, J. (2020). La Guía de Scrum."),
-             ("taylson", "Taylson, N. (2025). Elite Retail Transaction Dataset – UK [Dataset]. Kaggle. CC BY 4.0.")]:
+             ("sharda", "Sharda, R., Delen, D. y Turban, E. (2018). Business Intelligence, Analytics, and Data Science: A Managerial Perspective (4.ª ed.). Pearson."),
+             ("simon", "Simon, H. A. (1977). The New Science of Management Decision (ed. revisada). Prentice Hall."),
+             ("sprague", "Sprague, R. H. (1980). A framework for the development of decision support systems. MIS Quarterly, 4(4), 1-26."),
+             ("taylson", "Taylson, N. (2025). Elite Retail Transaction Dataset – UK [Dataset]. Kaggle. CC BY 4.0.")], key=lambda x: x[1]):
     w(rf"\bibitem{{{k}}} {e(b)}")
 w(r"\end{thebibliography}")
 
 # ---------------- anexos ----------------
 w(r"\appendix")
-cap(0, "Especificación de requisitos (IEEE 830)")
+cap(0, "Especificación de requisitos (ISO/IEC/IEEE 29148)")
 cap(1, "Introducción")
 items(["Propósito: definir los requisitos del sistema de soporte a decisiones de Elite Retail UK.", "Alcance: carga TPS → DW con control de calidad, análisis y aplicación por rol. No modifica el TPS (RF-08 queda propuesto).",
-       "Definiciones: TPS, DW, ETL, KPI, RTO (tiempo de recuperación), RPO (pérdida máxima de datos).", "Referencias: IEEE 830-1998, ISO 22301:2019, script del docente, dataset oficial."])
+       "Definiciones: TPS, DW, ETL, KPI, RTO (tiempo de recuperación), RPO (pérdida máxima de datos).", "Referencias: ISO/IEC/IEEE 29148:2018 (sucesora de IEEE 830-1998), ISO 22301:2019, script del docente, dataset oficial."])
 cap(1, "Descripción general")
 items(["Perspectiva: se ubica entre el TPS y los usuarios de negocio (figura de arquitectura).", "Funciones: integrar, validar, almacenar, analizar, mostrar por rol, registrar y medir decisiones.",
        "Usuarios: gerente (estratégico, semanal), compras (táctico, semanal) y administrador (técnico). Vendedores y encargados usan el TPS, no el DSS.", "Restricciones: SQL Server; UK GDPR; servidor local.",

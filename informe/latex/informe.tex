@@ -95,6 +95,63 @@ Retroalimentación & lo registrado en tienda vuelve al DW y se mide el efecto de
 \bottomrule
 \end{tabularx}
 \end{center}
+\chapter[MARCO TEÓRICO: SISTEMAS DE SOPORTE A DECISIONES]{Marco teórico: sistemas de soporte a decisiones}
+Un sistema de soporte a decisiones (DSS) es un sistema interactivo que combina datos, modelos y una interfaz sencilla para ayudar a una persona a resolver problemas semiestructurados: no reemplaza a quien decide, le da información y alternativas evaluadas (Sharda, Delen y Turban, 2018). Este capítulo ubica el proyecto dentro de esa teoría.
+
+\section{Tipos de decisión (Gorry y Scott Morton)}
+Gorry y Scott Morton (1971) cruzan el grado de estructura de la decisión con el nivel de la organización (Anthony, 1965). Los DSS son útiles en la zona semiestructurada de los niveles táctico y estratégico; las decisiones estructuradas y operativas las resuelve el TPS. Por eso el sistema tiene solo los roles gerente, compras y administrador.
+
+\begin{table}[H]\centering\small
+\caption{Decisiones de Elite Retail en la matriz de Gorry y Scott Morton}
+\begin{tabularx}{\linewidth}{lXXX}
+\toprule
+\textbf{Nivel} & \textbf{Estructurada} & \textbf{Semiestructurada (zona del DSS)} & \textbf{No estructurada} \\
+\midrule
+Operativo & registrar una venta, un conteo o una devolución (TPS) & — & — \\
+Táctico (compras) & reponer según stock mínimo & consolidar proveedores, fijar precios y promociones & — \\
+Estratégico (gerente) & — & validar en caja, reactivar clientes, rediseñar la fidelidad & cerrar o reducir una tienda \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section{Proceso de decisión de Simon}
+Simon (1977) describe la decisión en fases: inteligencia (detectar el problema), diseño (crear alternativas), elección (escoger una) e implementación (aplicarla y revisar). Las 6 fases de la plantilla del docente recorren ese ciclo, y la versión final lo cierra midiendo cada decisión aprobada.
+
+\begin{table}[H]\centering\small
+\caption{El proyecto según el modelo de Simon}
+\begin{tabularx}{\linewidth}{llX}
+\toprule
+\textbf{Fase de Simon} & \textbf{Pregunta} & \textbf{Dónde está en el proyecto} \\
+\midrule
+Inteligencia & ¿qué está pasando? & Fase 1 (diagnóstico, Ishikawa, KPIs) y Fase 2 (datos confiables en el DW) \\
+Diseño & ¿qué podemos hacer? & Fase 3 (regresiones y escenarios) y Fase 4 (alternativas financieras y de marketing) \\
+Elección & ¿cuál conviene más? & Fase 5 (matriz de decisión y programación lineal) \\
+Implementación y revisión & ¿funcionó? & Fase 6 y registro de decisiones: responsable, meta, avance medido desde el DW e historial \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section{Componentes de un DSS (Sprague)}
+Sprague (1980) define tres componentes: la base de datos (DBMS), la base de modelos (MBMS) y la interfaz de diálogo (DGMS). Los DSS actuales suman una base de conocimiento (Power, 2002). Los cuatro están en Elite Retail:
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth]{diag_dss.png}
+\caption{Componentes de un DSS y su implementación en Elite Retail}
+\end{figure}
+\begin{table}[H]\centering\small
+\caption{Componentes del DSS}
+\begin{tabularx}{\linewidth}{lXl}
+\toprule
+\textbf{Componente} & \textbf{En Elite Retail} & \textbf{Capítulo} \\
+\midrule
+Base de datos & Data Warehouse en estrella alimentado por un ETL con control de calidad y bitácora & Fase 2 \\
+Base de modelos & regresiones, RFM y CLV, matriz de decisión, programación lineal, pronóstico, riesgo de abandono y anomalías & Fases 3 a 5 \\
+Base de conocimiento & UMA: modelo de lenguaje que responde usando funciones del servidor, limitado por rol & Extensión \\
+Interfaz de diálogo & aplicación web por rol, app nativa de iPhone, voz y chat & Fase 6 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section{Tipo de DSS}
+Según la clasificación de Power (2002), Elite Retail es un DSS principalmente orientado a datos (KPIs y calidad desde el DW) y orientado a modelos (estadística y optimización), con un componente orientado al conocimiento (UMA). No es solo un tablero: además de mostrar datos, evalúa alternativas, recomienda una y mide si la decisión funcionó.
+
 \chapter[METODOLOGÍA DEL PROYECTO]{Metodología del proyecto}
 Este es un proyecto de inteligencia de negocios, no de desarrollo de software a gran escala. Por eso se usan las metodologías propias de BI y, de la ingeniería de software, solo lo que aporta valor (UML para la aplicación y Scrum para organizar al equipo). La combinación de CRISP-DM con Kimball está documentada en la literatura (Oliveira, 2021).
 
@@ -228,7 +285,7 @@ De PUDS se toman la lista de actores y casos de uso priorizados y la especificac
 
 \section{Normas de calidad}
 \begin{itemize}
-\item IEEE 830-1998: especificación de requisitos de software (Anexo A).
+\item ISO/IEC/IEEE 29148:2018: especificación de requisitos (Anexo A). Reemplaza a IEEE 830-1998, cuya estructura de documento se mantiene.
 \item ISO 22301:2019: continuidad del negocio (Anexo B).
 \end{itemize}
 \chapter[FASE 1 · IDENTIFICACIÓN DEL PROBLEMA EMPRESARIAL]{Fase 1 · Identificación del problema empresarial}
@@ -329,7 +386,7 @@ Avance de una decisión & (actual − inicial) / (meta − inicial) & se mide en
 \end{tabularx}
 \end{table}
 \section{Requisitos del sistema}
-Resumen: carga nocturna incremental, control de calidad con motivo, bitácora, acceso por rol, tableros, modelos y registro y medición de decisiones. Especificación completa en el Anexo A (IEEE 830).
+Resumen: carga nocturna incremental, control de calidad con motivo, bitácora, acceso por rol, tableros, modelos y registro y medición de decisiones. Especificación completa en el Anexo A (ISO/IEC/IEEE 29148).
 
 \chapter[FASE 2 · CONSTRUCCIÓN Y ORGANIZACIÓN DE LOS DATOS]{Fase 2 · Construcción y organización de los datos}
 \section{Fuentes de datos}
@@ -828,23 +885,30 @@ El botón de UMA tapaba datos en el iPhone & UMA flota abajo con espacio reserva
 \item Trabajo futuro: historia de cambios (SCD2), pronóstico de demanda e integración con el TPS en tiempo real.
 \end{itemize}
 \begin{thebibliography}{9}\addcontentsline{toc}{chapter}{BIBLIOGRAFÍA}
+\bibitem{anthony} Anthony, R. N. (1965). Planning and Control Systems: A Framework for Analysis. Harvard University.
 \bibitem{chapman} Chapman, P. et al. (2000). CRISP-DM 1.0: Step-by-step data mining guide. SPSS.
 \bibitem{chicaiza} Chicaiza Palate, C. (2022). Desarrollo de una propuesta de inteligencia de negocios en el área de ventas de la empresa Amnufarvet utilizando la metodología Kimball. UNACH.
+\bibitem{gorry} Gorry, G. A. y Scott Morton, M. S. (1971). A framework for management information systems. Sloan Management Review, 13(1), 55-70.
 \bibitem{ieee830} IEEE (1998). IEEE Std 830-1998: Recommended Practice for Software Requirements Specifications.
 \bibitem{iso22301} ISO (2019). ISO 22301:2019 Security and resilience — Business continuity management systems — Requirements.
+\bibitem{iso29148} ISO/IEC/IEEE (2018). ISO/IEC/IEEE 29148:2018 Systems and software engineering — Life cycle processes — Requirements engineering.
 \bibitem{kimball} Kimball, R. y Ross, M. (2013). The Data Warehouse Toolkit (3.ª ed.). Wiley.
 \bibitem{oliveira} Oliveira, N. F. (2021). Tesis de maestría (modelo combinado de minería de datos y data warehousing). ISCTE – Instituto Universitário de Lisboa. https://repositorio.iscte-iul.pt/bitstream/10071/23699/1/master\_nicole\_furtado\_oliveira.pdf
+\bibitem{power} Power, D. J. (2002). Decision Support Systems: Concepts and Resources for Managers. Quorum Books.
 \bibitem{schwaber} Schwaber, K. y Sutherland, J. (2020). La Guía de Scrum.
+\bibitem{sharda} Sharda, R., Delen, D. y Turban, E. (2018). Business Intelligence, Analytics, and Data Science: A Managerial Perspective (4.ª ed.). Pearson.
+\bibitem{simon} Simon, H. A. (1977). The New Science of Management Decision (ed. revisada). Prentice Hall.
+\bibitem{sprague} Sprague, R. H. (1980). A framework for the development of decision support systems. MIS Quarterly, 4(4), 1-26.
 \bibitem{taylson} Taylson, N. (2025). Elite Retail Transaction Dataset – UK [Dataset]. Kaggle. CC BY 4.0.
 \end{thebibliography}
 \appendix
-\chapter[ESPECIFICACIÓN DE REQUISITOS (IEEE 830)]{Especificación de requisitos (IEEE 830)}
+\chapter[ESPECIFICACIÓN DE REQUISITOS (ISO/IEC/IEEE 29148)]{Especificación de requisitos (ISO/IEC/IEEE 29148)}
 \section{Introducción}
 \begin{itemize}
 \item Propósito: definir los requisitos del sistema de soporte a decisiones de Elite Retail UK.
 \item Alcance: carga TPS → DW con control de calidad, análisis y aplicación por rol. No modifica el TPS (RF-08 queda propuesto).
 \item Definiciones: TPS, DW, ETL, KPI, RTO (tiempo de recuperación), RPO (pérdida máxima de datos).
-\item Referencias: IEEE 830-1998, ISO 22301:2019, script del docente, dataset oficial.
+\item Referencias: ISO/IEC/IEEE 29148:2018 (sucesora de IEEE 830-1998), ISO 22301:2019, script del docente, dataset oficial.
 \end{itemize}
 \section{Descripción general}
 \begin{itemize}
