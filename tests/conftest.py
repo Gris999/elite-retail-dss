@@ -23,15 +23,11 @@ class BaseFalsa:
 
     def Q(self, sql, params=None, name=None):
         if "FROM usuarios WHERE usuario" in sql:
-            roles = {"encargado": ("encargado", 1), "vendedor": ("vendedor", 1), "gerente": ("gerente", None), "admin": ("admin", None), "compras": ("compras", None)}
+            roles = {"gerente": ("gerente", None), "admin": ("admin", None), "compras": ("compras", None)}
             if params[0] not in roles:
                 return pd.DataFrame()
             rol, st = roles[params[0]]
             return pd.DataFrame([dict(usuario=params[0], clave_hash=HASH, rol=rol, nombre="Test", store_id=st, staff_id=None)])
-        if "FROM products_catalog WHERE product_id" in sql:
-            return pd.DataFrame([dict(n=1 if params[0] == 10 else 0)])
-        if "products_catalog WHERE sku_code LIKE" in sql:
-            return pd.DataFrame([dict(product_id=10, sku_code="SKU-1", product_name="<b>Silla</b>")])
         if sql.startswith("SELECT 1"):
             return pd.DataFrame([dict(ok=1)])
         raise AssertionError("consulta no prevista: " + sql[:60])

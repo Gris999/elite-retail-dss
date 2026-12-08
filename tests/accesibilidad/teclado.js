@@ -4,7 +4,7 @@ const foco=p=>p.evaluate(()=>{const e=document.activeElement;return (e.id||e.cla
 (async()=>{const b=await puppeteer.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});const p=await b.newPage();
 await p.goto('http://localhost:8800/',{waitUntil:'networkidle0'});
 await p.keyboard.press('Tab');console.log('1er Tab →',await foco(p));
-await p.focus('#lu');await p.keyboard.type('encargado');await p.keyboard.press('Tab');console.log('Tab →',await foco(p));
+await p.focus('#lu');await p.keyboard.type('compras');await p.keyboard.press('Tab');console.log('Tab →',await foco(p));
 await p.keyboard.type(env.APP_CLAVE_ENCARGADO);await p.keyboard.press('Enter');await new Promise(r=>setTimeout(r,2000));
 console.log('sesión:',await p.$eval('#wnom',e=>e.textContent));
 await p.focus('#nav button:nth-child(2)');await p.keyboard.press('Enter');await new Promise(r=>setTimeout(r,1500));

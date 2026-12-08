@@ -286,3 +286,5 @@ canvas.cara.u3d{display:block;touch-action:none}
 .uma-btn canvas.cara.u3d{width:42px;height:42px}
 .uma canvas.cara.grande{width:168px;height:168px;margin:14px auto 0;cursor:grab;flex:none}
 .uma:has(.uma-msgs li+li) canvas.cara.grande{display:none}
+/* 1.8.0 · modo oscuro: Tabler pinta las tarjetas con su color de texto claro (#182433); usar el nuestro */
+@media (prefers-color-scheme:dark){:root{--tblr-body-color:var(--ink);--tblr-card-color:var(--ink);--tblr-emphasis-color:var(--ink)}.card{color:var(--ink)}}

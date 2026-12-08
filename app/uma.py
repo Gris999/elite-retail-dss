@@ -27,27 +27,25 @@ class Herramientas:
 
     ROLES = {
         "resumen_general": ("gerente",),
-        "ventas_por_tienda": ("gerente", "encargado"),
-        "pronostico_ventas": ("gerente", "encargado", "compras"),
+        "ventas_por_tienda": ("gerente",),
+        "pronostico_ventas": ("gerente", "compras"),
         "clientes_en_riesgo": ("gerente",),
-        "ventas_raras": ("gerente", "encargado"),
+        "ventas_raras": ("gerente",),
         "compras_y_proveedores": ("gerente", "compras"),
-        "mis_ventas": ("vendedor",),
-        "como_funciona_uma": ("vendedor", "encargado", "compras", "gerente", "admin"),
+        "como_funciona_uma": ("compras", "gerente", "admin"),
     }
     DESCRIPCION = {
         "resumen_general": "Ventas, margen y clientes del año 2025 y ventas frente a la meta de los últimos meses.",
-        "ventas_por_tienda": "Ventas de 2025 por tienda (mejores y peores). El encargado solo ve su tienda.",
+        "ventas_por_tienda": "Ventas de 2025 por tienda (mejores y peores).",
         "pronostico_ventas": "Pronóstico de ventas de enero a marzo de 2026 (modelo entrenado), total y por tienda.",
         "clientes_en_riesgo": "Clientes que podrían dejar de comprar (modelo EXPERIMENTAL: en datos de Elite acierta como el azar; para decidir usa los grupos RFM).",
         "ventas_raras": "Líneas de venta anómalas detectadas por el modelo Isolation Forest (posibles errores de caja o fraude).",
         "compras_y_proveedores": "Mejores proveedores y reparto óptimo del presupuesto de promoción por categoría (optimización).",
-        "mis_ventas": "Ventas del vendedor de la sesión frente a su meta, mes a mes.",
         "como_funciona_uma": "Explica cómo funciona UMA y qué modelos de IA usa, con sus métricas.",
     }
 
-    def __init__(self, u, Q, R, IA, ventas_vs_meta):
-        self.u, self.Q, self.R, self.IA, self.vvm = u, Q, R, IA, ventas_vs_meta
+    def __init__(self, u, Q, R, IA):
+        self.u, self.Q, self.R, self.IA = u, Q, R, IA
 
     def disponibles(self):
         r = self.u["rol"]
@@ -59,10 +57,6 @@ class Herramientas:
         return getattr(self, nombre)(**(args or {}))
 
     # ---- herramientas ----
-    def _tienda_propia(self):
-        df = self.Q("SELECT store_name FROM dim_tienda WHERE store_id=%s", (self.u.get("store_id") or 1,))
-        return df.store_name[0] if len(df) else None
-
     def resumen_general(self):
         k = self.R["kpis"]
         mes = self.Q("SELECT tiempo_key, SUM(sales_amount) ventas FROM fact_ventas GROUP BY tiempo_key ORDER BY tiempo_key")
@@ -75,17 +69,12 @@ class Herramientas:
     def ventas_por_tienda(self):
         df = self.Q("""SELECT t.store_name tienda, SUM(f.sales_amount) ventas, SUM(f.gross_margin) margen FROM fact_ventas f
                        JOIN dim_tienda t ON t.tienda_key=f.tienda_key GROUP BY t.store_name ORDER BY ventas DESC""")
-        if self.u["rol"] == "encargado":
-            df = df[df.tienda == self._tienda_propia()]
         return [dict(tienda=r.tienda, ventas=_gbp(r.ventas), margen=_gbp(r.margen), puesto=i + 1) for i, r in enumerate(df.itertuples())]
 
     def pronostico_ventas(self):
         p = self.IA["pronostico"]
         tiendas = p["tiendas"]
-        if self.u["rol"] == "encargado":
-            tiendas = [t for t in tiendas if t["tienda"] == self._tienda_propia()]
-        else:
-            tiendas = tiendas[:3] + tiendas[-3:]
+        tiendas = tiendas[:3] + tiendas[-3:]
         return dict(metodo=p["metodo"], meses=p["meses"], error_del_modelo_pct=p["error_modelo_pct"],
                     error_metodo_ingenuo_pct=p["error_ingenuo_pct"],
                     total_con_temporada_real=[_gbp(v) for v in p["total"]["con_patron_real"]],
@@ -106,9 +95,6 @@ class Herramientas:
         a = self.IA["anomalias"]
         top = a["top"]
         por = a["por_tienda"]
-        if self.u["rol"] == "encargado":
-            t = self._tienda_propia()
-            top, por = [x for x in top if x["tienda"] == t], {t: por.get(t, 0)}
         return dict(modelo=a["modelo"], lineas_revisadas=a["lineas_revisadas"], raras=a["anomalas"], importe=_gbp(a["importe_anomalo"]),
                     tiendas_con_mas=dict(list(por.items())[:3]), ejemplos=top[:5])
 
@@ -120,11 +106,6 @@ class Herramientas:
                     optimizacion=dict(presupuesto=_gbp(o["presupuesto"]), supuesto=o["supuesto"], margen_optimo=_gbp(o["margen_neto_optimo"]),
                                       margen_si_se_reparte_igual=_gbp(o["margen_neto_uniforme"]), reparto=o["reparto"]),
                     pronostico_total_proximos_meses=[_gbp(v) for v in self.IA["pronostico"]["total"]["con_patron_real"]])
-
-    def mis_ventas(self):
-        m = self.vvm(self.u.get("staff_id") or 210).tail(4)
-        return [dict(mes=int(r.tiempo_key), ventas=_gbp(r.ventas), meta=_gbp(r.meta),
-                     cumplimiento_pct=round(100 * r.ventas / r.meta, 1) if r.meta else None) for r in m.itertuples()]
 
     def como_funciona_uma(self):
         IA = self.IA

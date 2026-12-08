@@ -18,8 +18,8 @@ enum ErrorApi: LocalizedError {
 final class Api: NSObject, URLSessionDelegate, @unchecked Sendable {
     static let shared = Api()
     static let servidorPorDefecto = "https://192.168.0.14"
-    /// Direcciones conocidas de la Mac: Wi-Fi de casa y hotspot del iPhone.
-    static let conocidos = ["https://192.168.0.14", "https://172.20.10.2"]
+    /// Direcciones conocidas de la Mac: su nombre en la red (sirve en cualquier Wi-Fi), la IP de casa y el hotspot del iPhone.
+    static let conocidos = ["https://MacBook-Air-de-Pedro.local", "https://192.168.0.14", "https://172.20.10.2"]
 
     /// Prueba rápido (3 s) el servidor guardado y, si no contesta, las direcciones conocidas. Se queda con la primera que responde.
     func buscarServidor() async {

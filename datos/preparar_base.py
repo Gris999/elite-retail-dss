@@ -59,6 +59,8 @@ def crear_usuarios_app():
         "IF OBJECT_ID('usuarios') IS NULL CREATE TABLE usuarios(usuario NVARCHAR(40) PRIMARY KEY, clave_hash NVARCHAR(300), "
         "rol NVARCHAR(20), nombre NVARCHAR(100), store_id INT NULL, staff_id INT NULL)"
     )
+    # Un DSS es para quien decide: se quitan los roles operativos de versiones anteriores (vendedor, encargado).
+    cur.execute("DELETE FROM usuarios WHERE rol NOT IN ('compras', 'gerente', 'admin')")
     for u, (rol, nombre, tienda, empleado) in USUARIOS_DEMO.items():
         cur.execute(
             "IF NOT EXISTS (SELECT 1 FROM usuarios WHERE usuario=%s) INSERT INTO usuarios VALUES(%s,%s,%s,%s,%s,%s)",

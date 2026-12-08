@@ -21,7 +21,7 @@ components:
       type: object
       properties:
         usuario: {type: string}
-        rol: {type: string, enum: [vendedor, encargado, compras, gerente, admin]}
+        rol: {type: string, enum: [compras, gerente, admin]}
         nombre: {type: string}
         store_id: {type: integer, nullable: true}
         staff_id: {type: integer, nullable: true}
@@ -75,14 +75,6 @@ paths:
       responses:
         '200': {description: OK, content: {application/json: {schema: {$ref: '#/components/schemas/Usuario'}}}}
         '401': {$ref: '#/components/responses/E401'}
-  /vendedor:
-    get:
-      summary: Tablero del vendedor (ventas vs meta, clientes a contactar) · RF-06 · CU02, CU03
-      responses: {'200': {$ref: '#/components/responses/Tablero'}, '401': {$ref: '#/components/responses/E401'}, '403': {$ref: '#/components/responses/E403'}}
-  /encargado:
-    get:
-      summary: Tablero del encargado de tienda (meta, rotación, conteos, devoluciones) · RF-06 · CU02
-      responses: {'200': {$ref: '#/components/responses/Tablero'}, '401': {$ref: '#/components/responses/E401'}, '403': {$ref: '#/components/responses/E403'}}
   /compras:
     get:
       summary: Tablero de compras (proveedores, categorías, precio vs demanda) · RF-06 · CU06, CU09
@@ -192,53 +184,3 @@ paths:
         '400': {description: Valor inválido}
         '401': {$ref: '#/components/responses/E401'}
         '404': {description: La decisión no existe}
-  /producto:
-    get:
-      summary: Buscar producto por SKU o nombre (máx. 8 resultados)
-      parameters:
-        - {name: q, in: query, required: true, schema: {type: string, maxLength: 50}}
-      responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema: {type: array, items: {type: object, properties: {product_id: {type: integer}, sku_code: {type: string}, product_name: {type: string}}}}
-        '400': {$ref: '#/components/responses/E400'}
-  /conteo:
-    post:
-      summary: Registrar conteo de inventario · RF-05 · CU04 (encargado)
-      security: [{sesion: [], csrf: []}]
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required: [product_id, stock_sistema, stock_contado]
-              properties:
-                product_id: {type: integer, minimum: 1, maximum: 100000}
-                stock_sistema: {type: integer, minimum: 0, maximum: 100000}
-                stock_contado: {type: integer, minimum: 0, maximum: 100000}
-      responses:
-        '200': {description: Guardado, content: {application/json: {schema: {$ref: '#/components/schemas/Ok'}}}}
-        '400': {$ref: '#/components/responses/E400'}
-        '403': {$ref: '#/components/responses/E403'}
-  /devolucion:
-    post:
-      summary: Registrar devolución · RF-05 · CU05 (encargado)
-      security: [{sesion: [], csrf: []}]
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required: [product_id, quantity]
-              properties:
-                product_id: {type: integer, minimum: 1, maximum: 100000}
-                quantity: {type: integer, minimum: 1, maximum: 100000}
-                motivo: {type: string, enum: [Producto dañado, No era lo pedido, Llegó tarde, Cliente cambió de opinión]}
-      responses:
-        '200': {description: Guardado, content: {application/json: {schema: {$ref: '#/components/schemas/Ok'}}}}
-        '400': {$ref: '#/components/responses/E400'}
-        '403': {$ref: '#/components/responses/E403'}

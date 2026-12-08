@@ -31,8 +31,6 @@ const barCfg=(labels,data,color=C.a,h=false,extra={})=>({type:'bar',data:{labels
 const lineaMeta=(id,m,tipo='bar')=>chart(id,{type:tipo,data:{labels:m.map(r=>ym(r.tiempo_key)),datasets:[{label:'Ventas',data:m.map(r=>r.ventas),backgroundColor:tipo==='bar'?C.a:'rgba(194,65,12,.08)',borderColor:C.a,borderRadius:4,maxBarThickness:22,fill:tipo!=='bar',tension:.3,pointRadius:0},{label:'Meta',type:'line',data:m.map(r=>r.meta),borderColor:'#a1a1aa',borderDash:[5,4],pointRadius:0,borderWidth:1.5}]},options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom',align:'start'}},scales:{x:{grid:{display:false},ticks:{maxRotation:0,autoSkipPadding:8}},y:{border:{display:false},...ejeGBP}}}});
 
 const VISTAS={
- vendedor:{niv:'Nivel operativo',tabs:[['Mi desempeño',vVendedor]]},
- encargado:{niv:'Nivel operativo / táctico',tabs:[['Mi tienda',vEncargado],['Registrar',vRegistro]]},
  compras:{niv:'Nivel táctico',tabs:[['Proveedores',vCompras],['Precios',vPrecios]]},
  gerente:{niv:'Nivel estratégico',tabs:[['Resumen',vGerente],['Clientes',vClientes],['Decisiones',vAlternativas],['Análisis',vModelos],['Calidad de datos',vCalidad]]},
  admin:{niv:'Nivel técnico · continuidad',tabs:[['Estado del sistema',vAdmin]]}};
@@ -41,33 +39,6 @@ async function start(u){if(!('actualizado' in u))try{u=await api('/api/yo')}catc
  $('#nav').innerHTML=VISTAS[u.rol].tabs.map((t,i)=>`<button type="button" data-i="${i}" class="${i?'':'on'}"${i?'':' aria-current="page"'}>${t[0]}</button>`).join('');
  $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{const a=$('#nav .on');a.classList.remove('on');a.removeAttribute('aria-current');b.classList.add('on');b.setAttribute('aria-current','page');go(+b.dataset.i).then(()=>$('#main').focus())});go(0);window.umaIniciar&&umaIniciar()}
 async function go(i){kill();$('#main').innerHTML='<div class="mut" role="status">Cargando…</div>';try{await VISTAS[U.rol].tabs[i][1]()}catch(e){$('#main').innerHTML=`<div class="err" role="alert"><h2>No pudimos cargar esta pantalla</h2><p>${esc(e.message)}</p><button type="button" class="btn btn-primary" id="reint">Reintentar</button></div>`;$('#reint').onclick=()=>go(i)}const m=$('#main');m.classList.remove('entra');void m.offsetWidth;m.classList.add('entra')}
-
-/* ---------- VENDEDOR ---------- */
-async function vVendedor(){const d=await api('/api/vendedor'),a=d.actual,cum=a?100*a.ventas/a.meta:0;
- $('#main').innerHTML=hdr('Mi desempeño','Diciembre 2025')+
- `<div class="kpis">${kpi('Ventas del mes',GBP(a.ventas),cum.toFixed(0)+' % de la meta'+(cum<100?' · faltan '+GBP(a.meta-a.ventas):''),cum>=100?'up':'',cum,d.mes.map(r=>r.ventas))+kpi('Ventas hechas',N(a.facturas))+kpi('Clientes atendidos',N(a.clientes))}</div>
- <div class="grid">${card('s8','Ventas vs meta','','<div class="ch"><canvas id="g1"></canvas></div>')}
- ${card('s4','Clientes para llamar','',lista(d.llamar.slice(0,6).map(r=>['Cliente '+r.customer_id,r.dias_sin_comprar+' días sin comprar',GBP(r.total)]))+
-   det('Más detalle',`<h4>Mejores clientes</h4>${tbl([['Cliente',r=>r.customer_id],['Nivel',r=>r.nivel],['Total',r=>GBP(r.total),'n']],d.clientes_top)}<h4>Lo que más vendo</h4>${tbl([['Producto',r=>r.product_name],['Unid.',r=>N(r.unidades),'n']],d.productos)}`))}</div>`;
- lineaMeta('g1',d.mes)}
-
-/* ---------- ENCARGADO ---------- */
-async function vEncargado(){const d=await api('/api/encargado'),last=d.mes.find(r=>r.tiempo_key===202512)||{},cum=100*last.ventas/last.meta;
- $('#main').innerHTML=hdr(d.mercado.replace('Elite Retail - ',''),'Diciembre 2025')+
- `<div class="kpis">${kpi('Ventas del mes',GBP(last.ventas),cum.toFixed(0)+' % de la meta'+(cum<100?' · faltan '+GBP(a.meta-a.ventas):''),cum>=100?'up':'',cum,d.mes.map(r=>r.ventas))+kpi('Margen bruto',GBP(last.margen))+kpi('Exactitud de inventario',d.exactitud==null?'—':d.exactitud+' %','objetivo 98 %')}</div>
- <div class="grid">${card('s8','Ventas vs meta','','<div class="ch"><canvas id="e1"></canvas></div>')}
- ${card('s4','Más vendidos por semana','',barras(d.rotacion.slice(0,7).map(r=>[r.product_name,N(r.por_semana),r.por_semana]))+
-   det('Conteos y devoluciones',`<h4>Conteos</h4>${d.conteos.length?tbl([['Producto',r=>r.product_name],['Dif.',r=>`<b class="${r.diferencia<0?'down':''}">${r.diferencia}</b>`,'n']],d.conteos):'<p class="mut">Sin conteos.</p>'}<h4>Devoluciones</h4>${d.devoluciones.length?tbl([['Producto',r=>r.product_name],['Unid.',r=>N(r.unidades),'n']],d.devoluciones):'<p class="mut">Sin devoluciones.</p>'}`))}</div>`;
- lineaMeta('e1',d.mes)}
-async function vRegistro(){const d=await api('/api/encargado');
- const f=(id,extra)=>`<div class="form" id="${id}"><div class="sug"><label for="${id}-q">Producto</label><input id="${id}-q" class="form-control q" autocomplete="off" placeholder="Código o nombre"><ul hidden></ul></div>${extra}<button class="btn btn-primary">Guardar</button></div>`;
- $('#main').innerHTML=hdr('Registrar','Se ve mañana en los tableros')+
- `<div class="grid">${card('s6','Conteo de inventario','',f('fc','<div><label for="fc-s">Según el sistema</label><input id="fc-s" class="form-control s" type="number" min="0"></div><div><label for="fc-k">Contado</label><input id="fc-k" class="form-control k" type="number" min="0"></div>'))}
- ${card('s6','Devolución','',f('fd','<div><label for="fd-k">Cantidad</label><input id="fd-k" class="form-control k" type="number" min="1" value="1"></div><div><label for="fd-m">Motivo</label><select id="fd-m" class="form-select m"><option>Producto dañado</option><option>No era lo pedido</option><option>Llegó tarde</option><option>Cliente cambió de opinión</option></select></div>'))}
- ${card('s12','Últimos registros','',d.conteos.length||d.devoluciones_registradas.length?lista([...d.conteos.slice(0,4).map(r=>[r.product_name,'Conteo',`<span class="${r.diferencia<0?'down':''}">${r.diferencia>0?'+':''}${r.diferencia}</span>`]),...d.devoluciones_registradas.slice(0,4).map(r=>[r.product_name,'Devolución · '+esc(r.motivo),r.quantity+' u.'])]):'<p class="mut">Nada registrado todavía.</p>')}</div>`;
- for(const id of['fc','fd']){const box=$('#'+id),q=box.querySelector('.q'),ul=box.querySelector('ul');let pid=null,t;
-  q.oninput=()=>{pid=null;clearTimeout(t);t=setTimeout(async()=>{if(q.value.length<2){ul.hidden=true;return}const r=await api('/api/producto?q='+encodeURIComponent(q.value));ul.setAttribute('role','listbox');ul.innerHTML=r.map(limpio).map(p=>`<li role="option" tabindex="0" data-id="${p.product_id}">${p.sku_code} · ${p.product_name}</li>`).join('');ul.hidden=!r.length;ul.querySelectorAll('li').forEach(li=>{li.onclick=()=>{pid=li.dataset.id;q.value=li.textContent;ul.hidden=true;q.focus()};li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();li.onclick()}}})},200)};
-  box.querySelector('.btn').onclick=async()=>{if(!pid)return toast('Elige un producto de la lista');try{const r=id==='fc'?await api('/api/conteo',{method:'POST',body:JSON.stringify({product_id:pid,stock_sistema:box.querySelector('.s').value,stock_contado:box.querySelector('.k').value})}):await api('/api/devolucion',{method:'POST',body:JSON.stringify({product_id:pid,quantity:box.querySelector('.k').value,motivo:box.querySelector('.m').value})});toast(r.mensaje);vRegistro()}catch(e){toast(e.message)}}}}
 
 /* ---------- COMPRAS ---------- */
 async function vCompras(){const d=await api('/api/compras'),pv=d.proveedores_resumen,tot=d.proveedores.reduce((s,r)=>s+r.ventas,0);

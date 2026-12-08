@@ -3,7 +3,7 @@
 \usepackage[spanish,es-noshorthands,es-tabla]{babel}
 \usepackage[top=2.4cm,bottom=3.4cm,left=2.6cm,right=2.4cm]{geometry}
 \usepackage[table]{xcolor}\usepackage{graphicx,booktabs,tabularx,float,caption,enumitem,tikz,eso-pic,array,colortbl}
-\usepackage{amsmath}\usepackage[hidelinks]{hyperref}
+\usepackage{amsmath}\usepackage{newunicodechar}\newunicodechar{β}{\ensuremath{\beta}}\newunicodechar{Σ}{\ensuremath{\Sigma}}\newunicodechar{α}{\ensuremath{\alpha}}\newunicodechar{σ}{\ensuremath{\sigma}}\newunicodechar{μ}{\ensuremath{\mu}}\newunicodechar{χ}{\ensuremath{\chi}}\newunicodechar{ε}{\ensuremath{\varepsilon}}\usepackage[hidelinks]{hyperref}
 \definecolor{acento}{HTML}{C2410C}\definecolor{oscuro}{HTML}{9A3412}\definecolor{claro}{HTML}{FB923C}
 \definecolor{suave}{HTML}{FDBA74}\definecolor{crema}{HTML}{FED7AA}\definecolor{tinta}{HTML}{1C1917}
 % --- barra inferior y figuras de la esquina, en TODAS las páginas ---
@@ -103,7 +103,7 @@ Fernández José Alberto & Finanzas, optimización, matriz de decisión y recome
 \item Gerente → Resumen: «esta es la cifra principal; aquí la fecha de los datos».
 \item Gerente → Calidad: «el 96,2 \% tiene alguna alerta, pero ninguna venta se pierde».
 \item Gerente → Decisiones: aprobar una opción (responsable, fecha, indicador, meta) → Iniciar → Medir → Historial.
-\item Encargado → Registrar: conteo de un producto, confirmar, ver la diferencia.
+\item Compras → Proveedores y Precios: a quién comprar y qué promocionar.
 \item Administrador → Ejecutar carga y mostrar la bitácora (0 filas nuevas = no duplica).
 \item iPhone: mostrar las mismas pestañas, exportar a Excel y preguntarle a UMA «¿cómo van las ventas?».
 \end{enumerate}
@@ -132,7 +132,7 @@ Elasticidad precio & -0,0 \\
 Clientes en riesgo & 20.679 \\
 CLV & £ 322.382 \\
 Pronóstico: error & 16,5 \% (vs 24,5 \%) \\
-Pruebas automáticas & 41 \\
+Pruebas automáticas & 32 \\
 RTO / RPO & 4 h / 24 h \\
 \bottomrule
 \end{tabularx}
@@ -192,7 +192,7 @@ Plan ISO 22301: respaldo diario, restaurar, re-ejecutar el ETL (no duplica); vol
 
 \textbf{¿Por qué una app nativa y no solo la web?}
 
-Para el gerente y los encargados en movimiento: notificaciones, Siri, Llavero y exportar a Excel desde el teléfono.
+Para el gerente y compras en movimiento: notificaciones, Siri, Llavero y exportar a Excel desde el teléfono.
 
 \textbf{¿Qué normas siguieron?}
 
@@ -201,6 +201,10 @@ IEEE 830 (requisitos), ISO 22301 (continuidad), OWASP ASVS (seguridad), WCAG 2.1
 \textbf{¿Cómo hicieron a UMA en 3D?}
 
 En la web con WebGL y raymarching: una fórmula de distancia por cada pieza (cabeza, visor, ojos, aro) que la tarjeta gráfica dibuja en tiempo real, sin librerías. En el iPhone con SceneKit, el motor 3D de Apple. Reacciona según escucha, piensa o habla.
+
+\textbf{¿Por qué solo 3 roles?}
+
+Porque un DSS apoya a quien decide (niveles táctico y estratégico). El vendedor y el encargado hacen tareas operativas: registrar ventas o inventario es trabajo del TPS, no de un sistema de soporte a decisiones.
 
 \textbf{¿Limitaciones?}
 

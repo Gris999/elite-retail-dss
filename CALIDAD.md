@@ -34,8 +34,8 @@ docker compose config -q
 | RF-02 Rechazar o marcar filas con motivo | CU10 | `test_rechazos_con_motivo`, `test_sin_duplicados_en_hechos` |
 | RF-03 Bitácora de cada carga | CU11 | `test_etl_idempotente_y_con_bitacora` |
 | RF-04 Acceso por rol | CU12 | `test_rol_sin_permiso_403`, `test_sin_sesion_401`, `test_login_incorrecto_responde_401_uniforme` |
-| RF-05 Registrar conteos y devoluciones | CU04, CU05 | `test_conteo_valido_se_guarda`, `test_conteo_invalido_no_se_guarda`, `test_devolucion_rechaza_motivo_libre`, `test_conteo_invalido` |
-| RF-06 KPIs, calidad, modelos y matriz | CU02, CU03, CU06–CU09 | `tests/test_tableros.py` (meta del vendedor, clientes a llamar, exactitud de conteos, unión ventas-meta, estado del sistema) |
+| RF-05 Aprobar, seguir y medir decisiones | CU04, CU05 | `test_decision_valida_y_limites`, `test_transiciones_de_estado`, `test_cada_rol_solo_lo_suyo` |
+| RF-06 KPIs, calidad, modelos y matriz | CU02, CU03, CU06–CU09 | `tests/test_tableros.py` (compras, gerencia, unión ventas-meta, estado del sistema) |
 | RF-07 Ejecutar la carga desde la app | CU10 | `test_rol_sin_permiso_403` (solo admin) + `test_etl_idempotente_y_con_bitacora` |
 | RNF-02 Contraseñas con hash, análisis sin datos personales | — | `test_vista_anonima_sin_datos_personales`, `test_login_*` |
 | RNF-03 ETL idempotente | CU10 | `test_etl_idempotente_y_con_bitacora` |

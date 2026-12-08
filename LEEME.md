@@ -11,7 +11,7 @@ Es el sistema de ventas (TPS) de la empresa: 1.000.000 de ventas de 2025, 100.00
 - `datos/cargar_tps_oficial.py`: carga el dataset oficial en el sistema de ventas (TPS).
 - `etl/etl_elite_retail.py`: ETL automático, incremental y con control de calidad (equivale a SSIS).
 - `analisis/analisis.py`: KPIs, calidad de datos, 3 regresiones, escenario, RFM y optimización. Genera `resultados.json` y `graficos/`.
-- `app/servidor.py` + `app/static/index.html`: el sistema por roles (vendedor, encargado, compras, gerente, admin). Diseño sobre Tabler (github.com/tabler/tabler, MIT); los archivos están en `app/static/vendor/` (funciona sin internet).
+- `app/servidor.py` + `app/static/index.html`: el sistema por roles (gerente, compras, admin: solo quienes deciden). Diseño sobre Tabler (github.com/tabler/tabler, MIT); los archivos están en `app/static/vendor/` (funciona sin internet).
 - `informe/latex/`: informe en LaTeX (carpeta lista para subir a Overleaf) y su PDF en `informe/Informe_Elite_Retail_LaTeX.pdf`.
 - `informe/diagramas.py`: arquitectura, modelo estrella e Ishikawa.
 - `informe/`: BORRADORES (el informe sigue las 6 fases de la plantilla; Anexo A = requisitos IEEE 830, Anexo B = continuidad ISO 22301) del informe y del PPT, y la guía de defensa. Hay que revisarlos y redactarlos con sus palabras.
@@ -21,7 +21,7 @@ Es el sistema de ventas (TPS) de la empresa: 1.000.000 de ventas de 2025, 100.00
 docker start elite_mssql
 .venv/bin/python app/servidor.py      # luego abrir http://localhost:8800
 ```
-- **Usuarios:** `vendedor`, `encargado`, `compras`, `gerente`, `admin`.
+- **Usuarios:** `gerente`, `compras`, `admin`.
 - **Contraseñas:** están en `.env` (`APP_CLAVE_...`). No compartas ese archivo.
 
 **Con Docker Compose (todo junto):** copiar `.env.example` a `.env`, poner claves propias y ejecutar `docker compose up -d` y abrir **https://localhost**.

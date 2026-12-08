@@ -5,19 +5,19 @@ import uma  # noqa: E402
 
 
 def H(rol):
-    return uma.Herramientas(dict(usuario="t", rol=rol, nombre="Prueba", store_id=1, staff_id=210), None, {}, {}, None)
+    return uma.Herramientas(dict(usuario="t", rol=rol, nombre="Prueba", store_id=1, staff_id=210), None, {}, {})
 
 
-def test_vendedor_no_ve_datos_de_gerencia():
-    h = H("vendedor")
-    assert "clientes_en_riesgo" not in h.disponibles() and "mis_ventas" in h.disponibles()
+def test_compras_no_ve_datos_de_gerencia():
+    h = H("compras")
+    assert "clientes_en_riesgo" not in h.disponibles() and "compras_y_proveedores" in h.disponibles()
     assert "error" in h.ejecutar("clientes_en_riesgo", {})
 
 
 def test_gerente_ve_todas():
-    # sin herencia: el gerente ve todo lo suyo, pero no las herramientas personales del vendedor
+    # sin herencia: el gerente ve todo lo suyo
     assert set(H("gerente").disponibles()) == {n for n, r in uma.Herramientas.ROLES.items() if "gerente" in r}
-    assert "mis_ventas" not in H("gerente").disponibles()
+    assert "como_funciona_uma" in H("admin").disponibles() and "resumen_general" not in H("admin").disponibles()
 
 
 def test_herramienta_inexistente():

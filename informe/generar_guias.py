@@ -81,7 +81,7 @@ g.tabla(["Pieza", "Para qué sirve"], [
     ("Almacén de datos (Data Warehouse)", "base de datos ordenada para analizar, con el diseño del docente + mejoras"),
     ("Análisis estadístico", "regresiones, segmentación de clientes, escenarios, optimización y matriz de decisión"),
     ("Modelos de IA", "pronóstico de ventas, riesgo de que un cliente se vaya y ventas raras (anomalías)"),
-    ("Aplicación web por rol", "cada persona (vendedor, encargado, compras, gerente, administrador) ve solo lo suyo"),
+    ("Aplicación web por rol", "cada persona que decide (gerente, compras, administrador) ve solo lo suyo"),
     ("Registro de decisiones", "el gerente aprueba una decisión y el sistema mide si funcionó"),
     ("App para iPhone", "lo mismo que la web, hecha especialmente para el celular"),
     ("UMA", "asistente con IA: se le pregunta por chat o por voz y responde con los datos reales")], "lX", "Las piezas del sistema")
@@ -112,7 +112,7 @@ g.defs([
     ("ROI", "retorno de la inversión: cuánto se gana por cada libra invertida."),
     ("API", "la «ventanilla» del servidor: la web y el iPhone le piden datos por internet y el servidor responde en formato JSON."),
     ("JSON", "formato de texto para enviar datos entre programas."),
-    ("Rol", "tipo de usuario (vendedor, encargado, compras, gerente, administrador). Cada rol tiene permisos distintos."),
+    ("Rol", "tipo de usuario (gerente, compras, administrador). Cada rol tiene permisos distintos. Solo hay roles que deciden: vender o contar inventario se hace en el TPS de la tienda."),
     ("HTTPS", "conexión cifrada: nadie en la red puede leer lo que se envía."),
     ("CSRF", "ataque donde otra página intenta hacer acciones en tu nombre. Lo bloqueamos con un código secreto (token) en cada escritura."),
     ("CSP", "regla del navegador que solo deja ejecutar el código de nuestra app, nada inyectado desde afuera."),
@@ -142,7 +142,7 @@ g.p("No tenemos cajas registradoras reales. El dataset del docente simula lo que
 g.items(["Cajas (fuera del proyecto) → registran cada venta en el TPS.", "Cada noche a las 02:00 el cron ejecuta el ETL.",
          "El ETL copia solo las ventas nuevas al Data Warehouse, revisa errores y anota todo en la bitácora.",
          "La web, el iPhone y UMA leen del Data Warehouse.",
-         "Lo único que se escribe desde la app: conteos de inventario y devoluciones (encargado) y decisiones (gerente). Esos datos vuelven al TPS y la próxima carga los lleva al DW."], "enumerate")
+         "Lo único que se escribe desde la app: las decisiones del gerente (aprobar, cambiar estado y medir). Ventas, conteos y devoluciones los registra el TPS de la tienda y la próxima carga los lleva al DW."], "enumerate")
 g.fig("diag_arquitectura.png", "Arquitectura: TPS → ETL → Data Warehouse → aplicación → decisión", 0.95)
 g.caja("Si en la defensa preguntan «¿y dónde está el sistema de ventas?»: el TPS es la base TPS_Elite_Retail, cargada con el dataset oficial. "
        "En una empresa real, las cajas escribirían ahí; nuestro sistema empieza desde ese punto.")
@@ -150,7 +150,7 @@ g.caja("Si en la defensa preguntan «¿y dónde está el sistema de ventas?»: e
 # ---------- 4 base de datos ----------
 g.cap(0, "La base de datos")
 g.cap(1, "Dos bases: TPS y Data Warehouse")
-g.tabla(["Base", "Qué guarda", "Quién escribe"], [("TPS_Elite_Retail", "las ventas como las registraría la caja, más conteos, devoluciones y decisiones", "la carga inicial del dataset y la app"),
+g.tabla(["Base", "Qué guarda", "Quién escribe"], [("TPS_Elite_Retail", "las ventas como las registraría la caja, más conteos, devoluciones y decisiones", "la carga inicial, el TPS de la tienda y la app (solo decisiones)"),
         ("DW_Elite_Retail_Destino", "las ventas ordenadas en modelo estrella, listas para analizar", "solo el ETL")], "llX")
 g.cap(1, "El modelo estrella")
 g.fig("diag_estrella.png", "Modelo estrella: la venta en el centro y las dimensiones alrededor", 0.8)
@@ -217,9 +217,7 @@ g.defs([("Pronóstico de ventas", f"{pr['metodo']}. Error {c(pr['error_modelo_pc
 # ---------- 8 app web ----------
 g.cap(0, "La aplicación web, pantalla por pantalla")
 g.p("Programa: app/servidor.py (Flask, Python) y la interfaz en app/static (HTML, CSS y JavaScript). Se entra con usuario y contraseña; según el rol se ven pestañas distintas.")
-g.tabla(["Rol", "Nivel", "Pestañas", "Qué decide"], [("Vendedor", "operativo", "Mi desempeño", "a qué clientes llamar para llegar a su meta"),
-        ("Encargado", "operativo / táctico", "Mi tienda, Registrar", "qué reponer; registra conteos y devoluciones"),
-        ("Compras", "táctico", "Proveedores, Precios", "a quién comprar, qué promocionar"),
+g.tabla(["Rol", "Nivel", "Pestañas", "Qué decide"], [("Compras", "táctico", "Proveedores, Precios", "a quién comprar, qué promocionar"),
         ("Gerente", "estratégico", "Resumen, Clientes, Decisiones, Análisis, Calidad de datos", "en qué invertir y si funcionó"),
         ("Administrador", "técnico", "Estado del sistema", "si la carga funcionó y relanzarla")], "llXX", "Qué ve cada rol")
 for img, t, txt in [
@@ -251,14 +249,14 @@ g.w(r"\begin{figure}[H]\centering\includegraphics[width=0.24\linewidth]{ios_resu
 g.items(["Mismas pestañas por rol que la web, con gráficos de Swift Charts.", "Botón «Exportar a Excel»: genera un archivo CSV con todas las tablas de la pestaña.",
          "UMA en 3D flota abajo a la derecha: tócala y se abre el chat.", "Al abrir busca sola el servidor (Wi-Fi o hotspot del iPhone) en 3 segundos.", "Contraseña guardada en el Llavero de iOS (seguro).",
          "Conexión HTTPS que solo confía en el certificado de nuestro servidor (pinning).", "Siri: «Pregúntale a UMA en Elite Retail».",
-         "Registrar valida los números y pide confirmación antes de guardar."])
+         "Decisiones pide confirmación antes de cambiar el estado y un motivo al descartar."])
 
 # ---------- 11 UMA ----------
 g.cap(0, "UMA, la asistente con IA")
 g.p("Programa: app/uma.py. UMA entiende preguntas escritas o habladas («¿cuánto vendí este mes?») y responde con los datos reales.")
 g.items(["Usa un LLM: Gemini por internet; si no hay internet, un modelo local con Ollama.",
          "No inventa números: llama a «herramientas» del servidor que consultan el DW.",
-         "Cada rol solo puede usar sus herramientas (un vendedor no puede preguntar por todas las tiendas).",
+         "Cada rol solo puede usar sus herramientas (compras no puede preguntar por los clientes en riesgo del gerente).",
          "Límite de 20 preguntas por minuto para evitar abusos.", "Habla en voz alta y tiene avatar 3D que reacciona (escucha, piensa, habla)."])
 g.cap(1, "Cómo hicimos a UMA en 3D")
 g.defs([("Web: WebGL + raymarching", "el navegador dibuja en 3D con la tarjeta gráfica. Por cada píxel se lanza un rayo que avanza a saltos; una fórmula (SDF) dice qué tan lejos está la cabeza, el visor, los ojos o el aro. Cuando llega a casi cero, pinta ese punto con luz y brillo. No usamos librerías de afuera."),
@@ -283,7 +281,7 @@ g.defs([("Kimball", "método para construir el Data Warehouse en modelo estrella
 
 # ---------- 14 diagramas ----------
 g.cap(0, "Los diagramas UML: qué muestra cada uno")
-g.tabla(["Diagrama", "Qué muestra"], [("Casos de uso", "qué puede hacer cada actor (vendedor, gerente...) con el sistema"),
+g.tabla(["Diagrama", "Qué muestra"], [("Casos de uso", "qué puede hacer cada actor (gerente, compras, administrador) con el sistema"),
         ("Secuencia", "el orden de los mensajes entre partes, por ejemplo al iniciar sesión"), ("Actividad", "el flujo de trabajo de la tienda a la decisión"),
         ("Clases del DW", "las tablas del modelo estrella y cómo se relacionan"), ("Componentes", "las piezas de software y sus conexiones"),
         ("Despliegue", "en qué máquina corre cada parte (Docker en la Mac)"), ("Paquetes", "cómo se agrupa el código en 4 capas"),
@@ -293,13 +291,13 @@ g.fig("uml_casos_uso.png", "Ejemplo: diagrama de casos de uso", 0.85)
 # ---------- 15 calidad ----------
 g.cap(0, "Pruebas, revisiones y cómo se ejecuta")
 g.cap(1, "Pruebas automáticas")
-g.p("Carpeta tests/: 41 pruebas que se corren con pytest. Prueban la seguridad, la API, los tableros, el contrato de la API (OpenAPI), el asistente UMA y la carga de datos con SQL Server.")
+g.p("Carpeta tests/: 32 pruebas que se corren con pytest. Prueban la seguridad, la API, los tableros, el contrato de la API (OpenAPI), el asistente UMA y la carga de datos con SQL Server.")
 g.cap(1, "Revisión externa con Codex")
 g.p("Pedimos a otra IA (Codex) que revise el trabajo como revisor independiente en tres enfoques. Notas iniciales: técnica 6,5/10, diseño 6,5/10, experiencia de usuario 5,5/10. "
     "Corregimos lo grave: permisos por rol, modelo de abandono rotulado como experimental, decisiones medibles y auditadas, validación en el iPhone, lenguaje de negocio, fecha de los datos y botones más claros.")
 g.cap(1, "Cómo encenderlo")
 g.items(["Abrir Docker Desktop.", "En la carpeta del proyecto: docker compose up -d (base de datos, app y Caddy).", "Abrir https://localhost (o la IP de la Mac desde el celular en la misma Wi-Fi).",
-         "Usuarios de prueba: vendedor, encargado, compras, gerente, admin (contraseñas en .env; no se comparten por chat).", "iPhone: abrir la app Elite Retail."], "enumerate")
+         "Usuarios de prueba: gerente, compras, admin (contraseñas en .env; no se comparten por chat).", "iPhone: abrir la app Elite Retail."], "enumerate")
 
 # ---------- 16 carpetas ----------
 g.cap(0, "Mapa de carpetas")
@@ -337,7 +335,7 @@ d.cap(0, "Demostración paso a paso")
 d.items(["Antes: Docker Desktop abierto, https://localhost cargado, iPhone desbloqueado con la app abierta.",
          "Gerente → Resumen: «esta es la cifra principal; aquí la fecha de los datos».", "Gerente → Calidad: «el 96,2 % tiene alguna alerta, pero ninguna venta se pierde».",
          "Gerente → Decisiones: aprobar una opción (responsable, fecha, indicador, meta) → Iniciar → Medir → Historial.",
-         "Encargado → Registrar: conteo de un producto, confirmar, ver la diferencia.", "Administrador → Ejecutar carga y mostrar la bitácora (0 filas nuevas = no duplica).",
+         "Compras → Proveedores y Precios: a quién comprar y qué promocionar.", "Administrador → Ejecutar carga y mostrar la bitácora (0 filas nuevas = no duplica).",
          "iPhone: mostrar las mismas pestañas, exportar a Excel y preguntarle a UMA «¿cómo van las ventas?»."], "enumerate")
 d.cap(1, "Si algo falla en vivo")
 d.items(["La web no carga: revisar que Docker esté encendido; usar las capturas del informe.", "UMA no responde: sin internet usa el modelo local; si tampoco, explicar con las capturas.",
@@ -348,7 +346,7 @@ d.tabla(["Dato", "Valor"], [("Ventas 2025", f"£ {f(K['ventas'])}"), ("Ventas (t
         ("Ticket promedio", f"£ {f(K['ticket_promedio'])}"), ("Ventas con alguna alerta", f"{c(Q['ventas_con_algun_problema_pct'])} %"), ("Tiempo de la carga", "≈ 33 s"),
         ("Tamaño tienda: p", c(RT["p_m2"])), ("Elasticidad precio", c(RP["elasticidad"])), ("Clientes en riesgo", f(seg["En riesgo (eran buenos)"]["clientes"])),
         ("CLV", f"£ {f(FM['clv'])}"), ("Pronóstico: error", f"{c(IA['pronostico']['error_modelo_pct'])} % (vs {c(IA['pronostico']['error_ingenuo_pct'])} %)"),
-        ("Pruebas automáticas", "41"), ("RTO / RPO", "4 h / 24 h")], "Xr", "Números clave")
+        ("Pruebas automáticas", "32"), ("RTO / RPO", "4 h / 24 h")], "Xr", "Números clave")
 
 d.cap(0, "Preguntas probables")
 qa = [("¿De dónde salen los datos si no hay cajas?", "Del dataset oficial del caso cargado en la base TPS_Elite_Retail, que hace de sistema de ventas. En una empresa real las cajas escribirían ahí; nuestro sistema empieza en ese punto."),
@@ -364,9 +362,10 @@ qa = [("¿De dónde salen los datos si no hay cajas?", "Del dataset oficial del 
       ("¿Por qué el modelo de abandono dice experimental?", "Con clientes reales tiene AUC 0,80, pero con el dataset sintético da 0,50 (azar). Lo decimos con honestidad en vez de esconderlo."),
       ("¿Cómo protegen los datos?", "HTTPS, contraseñas con hash, roles sin herencia, token CSRF, CSP estricta y un usuario de base que no puede ver datos personales."),
       ("¿Qué pasa si se cae el servidor?", "Plan ISO 22301: respaldo diario, restaurar, re-ejecutar el ETL (no duplica); volver en menos de 4 h perdiendo como máximo 24 h."),
-      ("¿Por qué una app nativa y no solo la web?", "Para el gerente y los encargados en movimiento: notificaciones, Siri, Llavero y exportar a Excel desde el teléfono."),
+      ("¿Por qué una app nativa y no solo la web?", "Para el gerente y compras en movimiento: notificaciones, Siri, Llavero y exportar a Excel desde el teléfono."),
       ("¿Qué normas siguieron?", "IEEE 830 (requisitos), ISO 22301 (continuidad), OWASP ASVS (seguridad), WCAG 2.1 AA (accesibilidad), ISO/IEC 25010 (calidad), UML 2.5; métodos Kimball, CRISP-DM y Scrum."),
       ("¿Cómo hicieron a UMA en 3D?", "En la web con WebGL y raymarching: una fórmula de distancia por cada pieza (cabeza, visor, ojos, aro) que la tarjeta gráfica dibuja en tiempo real, sin librerías. En el iPhone con SceneKit, el motor 3D de Apple. Reacciona según escucha, piensa o habla."),
+      ("¿Por qué solo 3 roles?", "Porque un DSS apoya a quien decide (niveles táctico y estratégico). El vendedor y el encargado hacen tareas operativas: registrar ventas o inventario es trabajo del TPS, no de un sistema de soporte a decisiones."),
       ("¿Limitaciones?", "Dataset sintético y muy uniforme; no trae metas ni el precio cobrado; los montos de la matriz son supuestos a validar con un piloto.")]
 for q, a in qa:
     d.b(q); d.p(a)

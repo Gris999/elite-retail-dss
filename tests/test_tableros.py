@@ -106,22 +106,6 @@ def tableros(base, monkeypatch):
     monkeypatch.setattr(servidor, "Q", q)
 
 
-def test_vendedor_meta_y_clientes_a_llamar(cliente, tableros):
-    entrar(cliente, "vendedor")
-    d = cliente.get("/api/vendedor").get_json()
-    assert d["actual"] == {"ventas": 250.0, "meta": 200.0, "facturas": 5, "clientes": 4}  # meta de la tienda repartida
-    assert [c["customer_id"] for c in d["llamar"]] == [2, 3]  # >60 días sin comprar, de mayor a menor gasto
-    assert d["clientes_top"][0]["dias_sin_comprar"] == 1
-
-
-def test_encargado_exactitud_y_meta(cliente, tableros):
-    entrar(cliente, "encargado")
-    d = cliente.get("/api/encargado").get_json()
-    assert d["exactitud"] == 75.0  # 3 de 4 conteos sin diferencia
-    assert d["mercado"] == "Elite Retail - East Jamesbury" and d["mes"][-1]["meta"] == 100.0
-    assert d["devoluciones_registradas"] == []
-
-
 def test_compras_combina_sql_y_modelos(cliente, tableros):
     entrar(cliente, "compras")
     d = cliente.get("/api/compras").get_json()

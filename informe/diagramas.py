@@ -13,12 +13,12 @@ def lienzo(w, h): fig, ax = plt.subplots(figsize=(w, h)); ax.set_xlim(0, w); ax.
 # 1. Arquitectura (capas bronce / plata / oro)
 fig, ax = lienzo(12, 4.2)
 etapas = [(0.2, "TPS ventas", "SQL Server · 7 tablas"), (2.6, "Bronce", "datos crudos tal cual"), (5.0, "Plata", "ETL: valida, marca, bitácora"),
-          (7.4, "Oro · DW", "modelo estrella"), (9.8, "App por rol", "5 roles · Flask")]
+          (7.4, "Oro · DW", "modelo estrella"), (9.8, "App por rol", "3 roles · Flask")]
 for x, t, s in etapas: box(ax, x, 2.2, 2.0, 1.1, t, s, fc="#fff7ed" if t.startswith("Oro") else BG)
 for i in range(4): arrow(ax, (etapas[i][0] + 2.0, 2.75), (etapas[i + 1][0], 2.75))
-box(ax, 9.8, 0.4, 2.0, 1.0, "Decisión", "vendedor → gerente", bold=True)
+box(ax, 9.8, 0.4, 2.0, 1.0, "Decisión", "compras → gerente", bold=True)
 arrow(ax, (10.8, 2.2), (10.8, 1.4))
-box(ax, 4.2, 0.4, 3.6, 1.0, "Retroalimentación", "conteos y devoluciones vuelven al TPS", fc="#fff7ed", ec=ACC)
+box(ax, 4.2, 0.4, 3.6, 1.0, "Retroalimentación", "la decisión se mide con datos nuevos", fc="#fff7ed", ec=ACC)
 arrow(ax, (9.8, 0.9), (7.8, 0.9), ACC); arrow(ax, (4.2, 0.9), (1.2, 2.2), ACC)
 ax.text(6, 3.85, "Arquitectura de la solución · ETL nocturno automático · ISO 22301: bitácora, respaldo diario, RTO 4 h / RPO 24 h", ha="center", color=MUT, fontsize=8.5)
 fig.savefig(f"{O}/diag_arquitectura.png", dpi=160, bbox_inches="tight"); plt.close(fig)

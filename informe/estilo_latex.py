@@ -14,7 +14,7 @@ def preambulo(clase="report"):
 \usepackage[spanish,es-noshorthands,es-tabla]{babel}
 \usepackage[top=2.4cm,bottom=3.4cm,left=2.6cm,right=2.4cm]{geometry}
 \usepackage[table]{xcolor}\usepackage{graphicx,booktabs,tabularx,float,caption,enumitem,tikz,eso-pic,array,colortbl}
-\usepackage{amsmath}\usepackage[hidelinks]{hyperref}
+\usepackage{amsmath}\usepackage{newunicodechar}\newunicodechar{β}{\ensuremath{\beta}}\newunicodechar{Σ}{\ensuremath{\Sigma}}\newunicodechar{α}{\ensuremath{\alpha}}\newunicodechar{σ}{\ensuremath{\sigma}}\newunicodechar{μ}{\ensuremath{\mu}}\newunicodechar{χ}{\ensuremath{\chi}}\newunicodechar{ε}{\ensuremath{\varepsilon}}\usepackage[hidelinks]{hyperref}
 \definecolor{acento}{HTML}{C2410C}\definecolor{oscuro}{HTML}{9A3412}\definecolor{claro}{HTML}{FB923C}
 \definecolor{suave}{HTML}{FDBA74}\definecolor{crema}{HTML}{FED7AA}\definecolor{tinta}{HTML}{1C1917}
 % --- barra inferior y figuras de la esquina, en TODAS las páginas ---

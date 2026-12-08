@@ -3,7 +3,7 @@
 \usepackage[spanish,es-noshorthands,es-tabla]{babel}
 \usepackage[top=2.4cm,bottom=3.4cm,left=2.6cm,right=2.4cm]{geometry}
 \usepackage[table]{xcolor}\usepackage{graphicx,booktabs,tabularx,float,caption,enumitem,tikz,eso-pic,array,colortbl}
-\usepackage{amsmath}\usepackage[hidelinks]{hyperref}
+\usepackage{amsmath}\usepackage{newunicodechar}\newunicodechar{β}{\ensuremath{\beta}}\newunicodechar{Σ}{\ensuremath{\Sigma}}\newunicodechar{α}{\ensuremath{\alpha}}\newunicodechar{σ}{\ensuremath{\sigma}}\newunicodechar{μ}{\ensuremath{\mu}}\newunicodechar{χ}{\ensuremath{\chi}}\newunicodechar{ε}{\ensuremath{\varepsilon}}\usepackage[hidelinks]{hyperref}
 \definecolor{acento}{HTML}{C2410C}\definecolor{oscuro}{HTML}{9A3412}\definecolor{claro}{HTML}{FB923C}
 \definecolor{suave}{HTML}{FDBA74}\definecolor{crema}{HTML}{FED7AA}\definecolor{tinta}{HTML}{1C1917}
 % --- barra inferior y figuras de la esquina, en TODAS las páginas ---
@@ -91,7 +91,7 @@ Carga de datos (ETL) & cada noche copia las ventas nuevas al almacén de datos, 
 Almacén de datos (Data Warehouse) & base de datos ordenada para analizar, con el diseño del docente + mejoras \\
 Análisis estadístico & regresiones, segmentación de clientes, escenarios, optimización y matriz de decisión \\
 Modelos de IA & pronóstico de ventas, riesgo de que un cliente se vaya y ventas raras (anomalías) \\
-Aplicación web por rol & cada persona (vendedor, encargado, compras, gerente, administrador) ve solo lo suyo \\
+Aplicación web por rol & cada persona que decide (gerente, compras, administrador) ve solo lo suyo \\
 Registro de decisiones & el gerente aprueba una decisión y el sistema mide si funcionó \\
 App para iPhone & lo mismo que la web, hecha especialmente para el celular \\
 UMA & asistente con IA: se le pregunta por chat o por voz y responde con los datos reales \\
@@ -123,7 +123,7 @@ UMA & asistente con IA: se le pregunta por chat o por voz y responde con los dat
 \item \textbf{ROI}: retorno de la inversión: cuánto se gana por cada libra invertida.
 \item \textbf{API}: la «ventanilla» del servidor: la web y el iPhone le piden datos por internet y el servidor responde en formato JSON.
 \item \textbf{JSON}: formato de texto para enviar datos entre programas.
-\item \textbf{Rol}: tipo de usuario (vendedor, encargado, compras, gerente, administrador). Cada rol tiene permisos distintos.
+\item \textbf{Rol}: tipo de usuario (gerente, compras, administrador). Cada rol tiene permisos distintos. Solo hay roles que deciden: vender o contar inventario se hace en el TPS de la tienda.
 \item \textbf{HTTPS}: conexión cifrada: nadie en la red puede leer lo que se envía.
 \item \textbf{CSRF}: ataque donde otra página intenta hacer acciones en tu nombre. Lo bloqueamos con un código secreto (token) en cada escritura.
 \item \textbf{CSP}: regla del navegador que solo deja ejecutar el código de nuestra app, nada inyectado desde afuera.
@@ -153,7 +153,7 @@ No tenemos cajas registradoras reales. El dataset del docente simula lo que las 
 \item Cada noche a las 02:00 el cron ejecuta el ETL.
 \item El ETL copia solo las ventas nuevas al Data Warehouse, revisa errores y anota todo en la bitácora.
 \item La web, el iPhone y UMA leen del Data Warehouse.
-\item Lo único que se escribe desde la app: conteos de inventario y devoluciones (encargado) y decisiones (gerente). Esos datos vuelven al TPS y la próxima carga los lleva al DW.
+\item Lo único que se escribe desde la app: las decisiones del gerente (aprobar, cambiar estado y medir). Ventas, conteos y devoluciones los registra el TPS de la tienda y la próxima carga los lleva al DW.
 \end{enumerate}
 \begin{figure}[H]\centering
 \includegraphics[width=0.95\linewidth]{diag_arquitectura.png}
@@ -167,7 +167,7 @@ No tenemos cajas registradoras reales. El dataset del docente simula lo que las 
 \toprule
 \textbf{Base} & \textbf{Qué guarda} & \textbf{Quién escribe} \\
 \midrule
-TPS\_Elite\_Retail & las ventas como las registraría la caja, más conteos, devoluciones y decisiones & la carga inicial del dataset y la app \\
+TPS\_Elite\_Retail & las ventas como las registraría la caja, más conteos, devoluciones y decisiones & la carga inicial, el TPS de la tienda y la app (solo decisiones) \\
 DW\_Elite\_Retail\_Destino & las ventas ordenadas en modelo estrella, listas para analizar & solo el ETL \\
 \bottomrule
 \end{tabularx}
@@ -312,8 +312,6 @@ Programa: app/servidor.py (Flask, Python) y la interfaz en app/static (HTML, CSS
 \toprule
 \textbf{Rol} & \textbf{Nivel} & \textbf{Pestañas} & \textbf{Qué decide} \\
 \midrule
-Vendedor & operativo & Mi desempeño & a qué clientes llamar para llegar a su meta \\
-Encargado & operativo / táctico & Mi tienda, Registrar & qué reponer; registra conteos y devoluciones \\
 Compras & táctico & Proveedores, Precios & a quién comprar, qué promocionar \\
 Gerente & estratégico & Resumen, Clientes, Decisiones, Análisis, Calidad de datos & en qué invertir y si funcionó \\
 Administrador & técnico & Estado del sistema & si la carga funcionó y relanzarla \\
@@ -388,7 +386,7 @@ Carpeta ios/. Hecha en SwiftUI (nativa, no es la web metida en el teléfono). No
 \item Contraseña guardada en el Llavero de iOS (seguro).
 \item Conexión HTTPS que solo confía en el certificado de nuestro servidor (pinning).
 \item Siri: «Pregúntale a UMA en Elite Retail».
-\item Registrar valida los números y pide confirmación antes de guardar.
+\item Decisiones pide confirmación antes de cambiar el estado y un motivo al descartar.
 \end{itemize}
 \chapter[UMA, LA ASISTENTE CON IA]{UMA, la asistente con IA}
 Programa: app/uma.py. UMA entiende preguntas escritas o habladas («¿cuánto vendí este mes?») y responde con los datos reales.
@@ -396,7 +394,7 @@ Programa: app/uma.py. UMA entiende preguntas escritas o habladas («¿cuánto ve
 \begin{itemize}
 \item Usa un LLM: Gemini por internet; si no hay internet, un modelo local con Ollama.
 \item No inventa números: llama a «herramientas» del servidor que consultan el DW.
-\item Cada rol solo puede usar sus herramientas (un vendedor no puede preguntar por todas las tiendas).
+\item Cada rol solo puede usar sus herramientas (compras no puede preguntar por los clientes en riesgo del gerente).
 \item Límite de 20 preguntas por minuto para evitar abusos.
 \item Habla en voz alta y tiene avatar 3D que reacciona (escucha, piensa, habla).
 \end{itemize}
@@ -445,7 +443,7 @@ Referencias: OWASP ASVS nivel 1 (lista de controles de seguridad web) e ISO/IEC 
 \toprule
 \textbf{Diagrama} & \textbf{Qué muestra} \\
 \midrule
-Casos de uso & qué puede hacer cada actor (vendedor, gerente...) con el sistema \\
+Casos de uso & qué puede hacer cada actor (gerente, compras, administrador) con el sistema \\
 Secuencia & el orden de los mensajes entre partes, por ejemplo al iniciar sesión \\
 Actividad & el flujo de trabajo de la tienda a la decisión \\
 Clases del DW & las tablas del modelo estrella y cómo se relacionan \\
@@ -463,7 +461,7 @@ C4 (niveles 1 a 4) & el sistema visto de lejos a cerca: contexto, contenedores, 
 \end{figure}
 \chapter[PRUEBAS, REVISIONES Y CÓMO SE EJECUTA]{Pruebas, revisiones y cómo se ejecuta}
 \section{Pruebas automáticas}
-Carpeta tests/: 41 pruebas que se corren con pytest. Prueban la seguridad, la API, los tableros, el contrato de la API (OpenAPI), el asistente UMA y la carga de datos con SQL Server.
+Carpeta tests/: 32 pruebas que se corren con pytest. Prueban la seguridad, la API, los tableros, el contrato de la API (OpenAPI), el asistente UMA y la carga de datos con SQL Server.
 
 \section{Revisión externa con Codex}
 Pedimos a otra IA (Codex) que revise el trabajo como revisor independiente en tres enfoques. Notas iniciales: técnica 6,5/10, diseño 6,5/10, experiencia de usuario 5,5/10. Corregimos lo grave: permisos por rol, modelo de abandono rotulado como experimental, decisiones medibles y auditadas, validación en el iPhone, lenguaje de negocio, fecha de los datos y botones más claros.
@@ -473,7 +471,7 @@ Pedimos a otra IA (Codex) que revise el trabajo como revisor independiente en tr
 \item Abrir Docker Desktop.
 \item En la carpeta del proyecto: docker compose up -d (base de datos, app y Caddy).
 \item Abrir https://localhost (o la IP de la Mac desde el celular en la misma Wi-Fi).
-\item Usuarios de prueba: vendedor, encargado, compras, gerente, admin (contraseñas en .env; no se comparten por chat).
+\item Usuarios de prueba: gerente, compras, admin (contraseñas en .env; no se comparten por chat).
 \item iPhone: abrir la app Elite Retail.
 \end{enumerate}
 \chapter[MAPA DE CARPETAS]{Mapa de carpetas}

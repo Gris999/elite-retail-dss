@@ -1,5 +1,5 @@
 """Elite Retail · Sistema de Soporte a Decisiones por rol (Flask + SQL Server).
-Roles y nivel de decisión: vendedor (operativo) · encargado de mercado (operativo/táctico) · compras (táctico) · gerente (estratégico) · admin (técnico).
+Roles y nivel de decisión: gerente (estratégico) · compras (táctico) · admin (técnico). Un DSS es para quien decide; la carga de ventas, conteos y devoluciones es trabajo del TPS.
 Ejecutar:  .venv/bin/python app/servidor.py   ->  http://localhost:8800
 """
 
@@ -23,7 +23,7 @@ from werkzeug.security import check_password_hash
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import uma
-from seguridad import EntradaInvalida, LimiteIntentos, CABECERAS, cargar_config, validar_conteo, validar_devolucion, validar_busqueda
+from seguridad import EntradaInvalida, LimiteIntentos, CABECERAS, cargar_config
 from seguridad import KPIS_DECISION, ESTADOS_DECISION, validar_decision, validar_estado, validar_medicion
 
 warnings.filterwarnings("ignore", category=UserWarning)  # aviso de pandas por usar DBAPI sin SQLAlchemy
@@ -203,171 +203,12 @@ def yo():
     return jsonify(dict(session["u"], csrf=session.get("csrf", ""), actualizado=act))
 
 
-# ---------------- VENDEDOR (operativo) ----------------
-def _ventas_vs_meta(sf):
-    """Ventas mensuales del vendedor y su meta (meta de la tienda repartida entre su equipo)."""
-    mes = Q(
-        """SELECT tiempo_key, SUM(sales_amount) ventas, COUNT(DISTINCT sale_id) facturas, COUNT(DISTINCT cliente_key) clientes FROM fact_ventas f
-               JOIN dim_empleado e ON e.empleado_key=f.empleado_key WHERE e.staff_id=%s GROUP BY tiempo_key ORDER BY tiempo_key""",
-        (sf,),
-    )
-    n_eq = Q(
-        "SELECT COUNT(*) n FROM TPS_Elite_Retail.dbo.staff_records WHERE store_id=(SELECT store_id FROM TPS_Elite_Retail.dbo.staff_records WHERE staff_id=%s)",
-        (sf,),
-    ).n[0]
-    meta = Q(
-        """SELECT m.tiempo_key, m.meta_ventas/%s meta FROM fact_metas m JOIN dim_tienda t ON t.tienda_key=m.tienda_key
-                WHERE t.store_id=(SELECT store_id FROM TPS_Elite_Retail.dbo.staff_records WHERE staff_id=%s)""",
-        (int(n_eq), sf),
-    )
-    mes = mes.merge(meta, on="tiempo_key", how="left")
-    return mes
-
-
-@app.get("/api/vendedor")
-@rol("vendedor")
-def vendedor(u):
-    sf = u["staff_id"] or 210
-    mes = _ventas_vs_meta(sf)
-    cli = Q(
-        """SELECT TOP 300 c.customer_id, c.country, c.loyalty_tier_name nivel, MAX(f.fecha_venta) ultima, COUNT(DISTINCT f.sale_id) compras, SUM(f.sales_amount) total
-               FROM fact_ventas f JOIN dim_empleado e ON e.empleado_key=f.empleado_key JOIN dim_cliente c ON c.cliente_key=f.cliente_key
-               WHERE e.staff_id=%s AND c.customer_id<>0 GROUP BY c.customer_id, c.country, c.loyalty_tier_name ORDER BY total DESC""",
-        (sf,),
-    )
-    cli["dias_sin_comprar"] = (pd.Timestamp("2025-12-31") - pd.to_datetime(cli.ultima)).dt.days
-    llamar = cli[cli.dias_sin_comprar > 60].sort_values("total", ascending=False).head(12)
-    prod = Q(
-        """SELECT TOP 10 p.sku_code, p.product_name, SUM(quantity) unidades, SUM(sales_amount) ventas FROM fact_ventas f JOIN dim_empleado e ON e.empleado_key=f.empleado_key
-                JOIN dim_producto p ON p.producto_key=f.producto_key WHERE e.staff_id=%s AND f.tiempo_key>=202510 GROUP BY p.sku_code, p.product_name ORDER BY ventas DESC""",
-        (sf,),
-    )
-    act = mes[mes.tiempo_key == MES_ACTUAL].iloc[0] if (mes.tiempo_key == MES_ACTUAL).any() else None
-    return jsonify(
-        mes=recs(mes),
-        clientes_top=recs(cli.head(10)),
-        llamar=recs(llamar),
-        productos=recs(prod),
-        corte=CORTE,
-        actual=dict(ventas=float(act.ventas), meta=float(act.meta), facturas=int(act.facturas), clientes=int(act.clientes))
-        if act is not None
-        else None,
-    )
-
-
-# ---------------- ENCARGADO DE MERCADO (operativo / táctico) ----------------
-def _registros_tienda(st):
-    """Últimos conteos y devoluciones que el encargado registró en la app (TPS)."""
-    conteos = Q(
-        """SELECT TOP 15 i.conteo_id, i.fecha, p.sku_code, p.product_name, i.stock_sistema, i.stock_contado, i.stock_contado-i.stock_sistema diferencia, i.registrado_por
-                   FROM inventario_conteos i JOIN products_catalog p ON p.product_id=i.product_id WHERE i.store_id=%s ORDER BY i.conteo_id DESC""",
-        (st,),
-        "TPS_Elite_Retail",
-    )
-    devreg = Q(
-        """SELECT TOP 15 d.devolucion_id, d.fecha, p.sku_code, p.product_name, d.quantity, d.motivo, d.registrado_por FROM devoluciones_registradas d
-                  JOIN products_catalog p ON p.product_id=d.product_id WHERE d.store_id=%s ORDER BY d.devolucion_id DESC""",
-        (st,),
-        "TPS_Elite_Retail",
-    )
-    return conteos, devreg
-
-
-@app.get("/api/encargado")
-@rol("encargado")
-def encargado(u):
-    st = u["store_id"] or 1
-    mes = (
-        Q(
-            """SELECT f.tiempo_key, SUM(sales_amount) ventas, SUM(gross_margin) margen FROM fact_ventas f JOIN dim_tienda t ON t.tienda_key=f.tienda_key
-               WHERE t.store_id=%s GROUP BY f.tiempo_key""",
-            (st,),
-        )
-        .merge(
-            Q(
-                "SELECT m.tiempo_key, meta_ventas meta FROM fact_metas m JOIN dim_tienda t ON t.tienda_key=m.tienda_key WHERE t.store_id=%s",
-                (st,),
-            ),
-            on="tiempo_key",
-            how="left",
-        )
-        .sort_values("tiempo_key")
-    )
-    dev = Q(
-        """SELECT TOP 8 p.sku_code, p.product_name, SUM(d.quantity) unidades, SUM(d.importe) importe FROM fact_devoluciones d JOIN dim_tienda t ON t.tienda_key=d.tienda_key
-               JOIN dim_producto p ON p.producto_key=d.producto_key WHERE t.store_id=%s AND d.tiempo_key>=202507 GROUP BY p.sku_code, p.product_name ORDER BY importe DESC""",
-        (st,),
-    )
-    rot = Q(
-        """SELECT TOP 10 p.sku_code, p.product_name, SUM(quantity) unidades_90d, SUM(quantity)/13.0 por_semana FROM fact_ventas f JOIN dim_tienda t ON t.tienda_key=f.tienda_key
-               JOIN dim_producto p ON p.producto_key=f.producto_key WHERE t.store_id=%s AND f.fecha_venta>='2025-10-01' GROUP BY p.sku_code, p.product_name ORDER BY unidades_90d DESC""",
-        (st,),
-    )
-    conteos, devreg = _registros_tienda(st)
-    exact = None if conteos.empty else round(100 * (conteos.diferencia == 0).mean(), 1)
-    nombre = Q("SELECT store_name FROM dim_tienda WHERE store_id=%s", (st,)).store_name[0]
-    return jsonify(
-        mercado=nombre,
-        mes=recs(mes),
-        devoluciones=recs(dev),
-        rotacion=recs(rot),
-        conteos=recs(conteos),
-        devoluciones_registradas=recs(devreg),
-        exactitud=exact,
-        corte=CORTE,
-    )
-
-
-@app.get("/api/producto")
-@rol("encargado", "vendedor", "compras")
-def buscar_producto(u):
-    q = validar_busqueda(request.args.get("q"))
-    return jsonify(
-        recs(
-            Q(
-                "SELECT TOP 8 product_id, sku_code, product_name FROM products_catalog WHERE sku_code LIKE %s OR product_name LIKE %s ORDER BY sku_code",
-                (q + "%", "%" + q + "%"),
-                "TPS_Elite_Retail",
-            )
-        )
-    )
-
-
-def _producto_existe(pid):
-    if Q("SELECT COUNT(*) n FROM products_catalog WHERE product_id=%s", (pid,), "TPS_Elite_Retail").n[0] == 0:
-        raise EntradaInvalida("El producto no existe")
-
-
 def _insertar(sql, vals):
     c = db("TPS_Elite_Retail")
     try:
         c.cursor().execute(sql, vals)
     finally:
         c.close()
-
-
-@app.post("/api/conteo")
-@rol("encargado")
-def conteo(u):
-    pid, s, k = validar_conteo(request.get_json(silent=True))
-    _producto_existe(pid)
-    _insertar(
-        "INSERT INTO inventario_conteos(fecha, store_id, product_id, stock_sistema, stock_contado, registrado_por) VALUES(CAST(GETDATE() AS DATE),%s,%s,%s,%s,%s)",
-        (u["store_id"] or 1, pid, s, k, u["usuario"]),
-    )
-    return jsonify(ok=True, mensaje="Conteo registrado. Entrará al DW en la próxima carga del ETL.")
-
-
-@app.post("/api/devolucion")
-@rol("encargado")
-def devolucion(u):
-    pid, q, motivo = validar_devolucion(request.get_json(silent=True))
-    _producto_existe(pid)
-    _insertar(
-        "INSERT INTO devoluciones_registradas(fecha, store_id, product_id, quantity, motivo, registrado_por) VALUES(CAST(GETDATE() AS DATE),%s,%s,%s,%s,%s)",
-        (u["store_id"] or 1, pid, q, motivo, u["usuario"]),
-    )
-    return jsonify(ok=True, mensaje="Devolución registrada. Entrará al DW en la próxima carga del ETL.")
 
 
 # ---------------- COMPRAS (táctico) ----------------
@@ -565,7 +406,7 @@ USO_UMA = {}  # usuario -> marcas de tiempo (máx. 20 preguntas por minuto)
 
 
 @app.post("/api/uma")
-@rol("vendedor", "encargado", "compras", "gerente", "admin")
+@rol("compras", "gerente", "admin")
 def preguntar_uma(u):
     d = request.get_json(silent=True) or {}
     pregunta = str(d.get("pregunta", "")).strip()[:500]
@@ -580,7 +421,7 @@ def preguntar_uma(u):
     USO_UMA[u["usuario"]] = marcas + [ahora]
     R = json.load(open(f"{B}/analisis/resultados.json"))
     IA = json.load(open(f"{B}/analisis/ia_resultados.json"))
-    h = uma.Herramientas(u, Q, R, IA, _ventas_vs_meta)
+    h = uma.Herramientas(u, Q, R, IA)
     r = uma.responder(env, h, pregunta, hist, str(d.get("motor", "auto")))
     log.info("UMA %s motor=%s herramientas=%s fallos=%s", u["usuario"], r.get("motor"), r.get("herramientas"), r.get("fallos"))
     r.pop("fallos", None)
@@ -588,7 +429,7 @@ def preguntar_uma(u):
 
 
 @app.get("/api/uma/estado")
-@rol("vendedor", "encargado", "compras", "gerente", "admin")
+@rol("compras", "gerente", "admin")
 def estado_uma(u):
     return jsonify(gemini=bool(env.get("GEMINI_API_KEY")), ollama_modelo=env.get("OLLAMA_MODELO", "qwen3:4b-instruct-2507-q4_K_M"))
 

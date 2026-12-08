@@ -77,25 +77,6 @@ struct Fila: View {
     }
 }
 
-/// Ventas por mes (barras) con la meta (línea punteada).
-struct GraficoMeta: View {
-    let mes: [J]
-    var body: some View {
-        Chart {
-            ForEach(Array(mes.enumerated()), id: \.offset) { _, m in
-                BarMark(x: .value("Mes", mesCorto(m.d("tiempo_key"))), y: .value("Ventas", m.d("ventas")))
-                    .foregroundStyle(naranja.gradient).cornerRadius(4)
-                if m.d("meta") > 0 {
-                    LineMark(x: .value("Mes", mesCorto(m.d("tiempo_key"))), y: .value("Meta", m.d("meta")), series: .value("s", "Meta"))
-                        .foregroundStyle(.secondary).lineStyle(StrokeStyle(lineWidth: 2, dash: [4, 3]))
-                }
-            }
-        }
-        .chartYAxis(.hidden).chartXAxis { AxisMarks { AxisValueLabel() } }
-        .frame(height: 170)
-    }
-}
-
 struct Barras: View {
     let datos: [(String, Double)]
     var body: some View {
@@ -134,9 +115,6 @@ let PESTANAS: [String: [Pestana]] = [
                 .init(id: "decisiones", titulo: "Decisiones", icono: "checklist", ruta: "gerente"),
                 .init(id: "analisis", titulo: "Análisis", icono: "function", ruta: "gerente"),
                 .init(id: "calidad", titulo: "Calidad", icono: "checkmark.shield", ruta: "gerente")],
-    "vendedor": [.init(id: "vendedor", titulo: "Mi desempeño", icono: "chart.line.uptrend.xyaxis", ruta: "vendedor")],
-    "encargado": [.init(id: "encargado", titulo: "Mi tienda", icono: "storefront", ruta: "encargado"),
-                  .init(id: "registrar", titulo: "Registrar", icono: "square.and.pencil", ruta: "encargado")],
     "compras": [.init(id: "compras", titulo: "Proveedores", icono: "shippingbox", ruta: "compras"),
                 .init(id: "precios", titulo: "Precios", icono: "tag", ruta: "compras")],
     "admin": [.init(id: "admin", titulo: "Sistema", icono: "server.rack", ruta: "admin")],
@@ -197,9 +175,6 @@ struct Pantalla: View {
                         case "decisiones": GerenteDecisiones(r: datos.o("r"))
                         case "analisis": GerenteAnalisis(r: datos.o("r"))
                         case "calidad": GerenteCalidad(r: datos.o("r"))
-                        case "vendedor": Vendedor(d: datos)
-                        case "encargado": Encargado(d: datos)
-                        case "registrar": Registrar(d: datos, recargar: { await cargar() })
                         case "compras": Compras(d: datos)
                         case "precios": Precios(d: datos)
                         default: Admin(d: datos)
@@ -313,42 +288,6 @@ struct Gerente: View {
     }
 }
 
-// MARK: - Vendedor
-struct Vendedor: View {
-    let d: J
-    var body: some View {
-        let a = d.o("actual"), pct = a.d("meta") > 0 ? a.d("ventas") / a.d("meta") * 100 : 0
-        Heroe(titulo: "Este mes", valor: libras(a.d("ventas")), etiqueta: String(format: "%.0f%% de mi meta", pct), serie: d.l("mes").map { $0.d("ventas") })
-        HStack(spacing: 12) {
-            Kpi(titulo: "Ventas", valor: num(a.d("facturas")))
-            Kpi(titulo: "Clientes", valor: num(a.d("clientes")))
-        }
-        .fixedSize(horizontal: false, vertical: true)
-        Tarjeta(titulo: "Para llamar") {
-            ForEach(Array(d.l("llamar").prefix(5).enumerated()), id: \.offset) { _, c in
-                Fila(izq: "Cliente \(c.s("customer_id"))", der: "\(Int(c.d("dias_sin_comprar"))) días")
-            }
-        }
-        Tarjeta(titulo: "Top productos") { Barras(datos: d.l("productos").prefix(5).map { ($0.s("product_name"), $0.d("ventas")) }) }
-    }
-}
-// MARK: - Encargado
-struct Encargado: View {
-    let d: J
-    var body: some View {
-        let mes = d.l("mes"), u = mes.last ?? [:], pct = u.d("meta") > 0 ? u.d("ventas") / u.d("meta") * 100 : 0
-        Heroe(titulo: corto(d.s("mercado")), valor: libras(u.d("ventas")), etiqueta: String(format: "%.0f%% de la meta", pct), serie: mes.map { $0.d("ventas") })
-        HStack(spacing: 12) {
-            Kpi(titulo: "Margen", valor: libras(u.d("margen")))
-            Kpi(titulo: "Inventario exacto", valor: d["exactitud"] is NSNumber ? String(format: "%.0f%%", d.d("exactitud")) : "—")
-        }
-        .fixedSize(horizontal: false, vertical: true)
-        Tarjeta(titulo: "Más vendidos / semana") {
-            ForEach(Array(d.l("rotacion").prefix(5).enumerated()), id: \.offset) { _, p in Fila(izq: p.s("product_name"), der: num(p.d("por_semana"))) }
-        }
-        Tarjeta(titulo: "Más devueltos") { Barras(datos: d.l("devoluciones").prefix(5).map { ($0.s("product_name"), $0.d("importe")) }) }
-    }
-}
 // MARK: - Compras
 struct Compras: View {
     let d: J
@@ -569,90 +508,6 @@ struct Precios: View {
         Tarjeta(titulo: "¿El precio influye?") { Fila(izq: "En lo que se vende", der: d.o("regresion_precio").d("p") < 0.05 ? "Sí" : "No") }
     }
 }
-// MARK: - Encargado · Registrar
-struct Registrar: View {
-    let d: J
-    var recargar: () async -> Void
-    @State private var tipo = 0
-    @State private var buscar = ""
-    @State private var opciones: [J] = []
-    @State private var elegido: J?
-    @State private var sistema = ""
-    @State private var contado = ""
-    @State private var cantidad = "1"
-    @State private var motivo = "Producto dañado"
-    @State private var aviso = ""
-    @State private var confirmar = false
-    private var nSis: Int? { Int(sistema.trimmingCharacters(in: .whitespaces)).flatMap { $0 >= 0 ? $0 : nil } }
-    private var nCon: Int? { Int(contado.trimmingCharacters(in: .whitespaces)).flatMap { $0 >= 0 ? $0 : nil } }
-    private var nCan: Int? { Int(cantidad.trimmingCharacters(in: .whitespaces)).flatMap { $0 > 0 ? $0 : nil } }
-    private var falta: String? {
-        if elegido == nil { return "Elige un producto de la lista" }
-        if tipo == 0 { return nSis == nil || nCon == nil ? "Escribe los dos números (0 o más)" : nil }
-        return nCan == nil ? "La cantidad debe ser mayor que 0" : nil
-    }
-    private var resumen: String {
-        let n = elegido?.s("product_name") ?? ""
-        if tipo == 0, let a = nSis, let b = nCon { return "\(n)\nSistema: \(a) · Contado: \(b) · Diferencia: \(b - a)" }
-        return "\(n)\nCantidad: \(nCan ?? 0) · \(motivo)"
-    }
-    private let motivos = ["Producto dañado", "No era lo pedido", "Llegó tarde", "Cliente cambió de opinión"]
-
-    var body: some View {
-        Picker("", selection: $tipo) { Text("Conteo").tag(0); Text("Devolución").tag(1) }.pickerStyle(.segmented)
-        Tarjeta(titulo: tipo == 0 ? "Conteo de inventario" : "Devolución") {
-            TextField("Buscar producto (código o nombre)", text: $buscar).textFieldStyle(.roundedBorder)
-                .onChange(of: buscar) { Task { await sugerir() } }
-            if let e = elegido { Label(e.s("product_name"), systemImage: "checkmark.circle.fill").foregroundStyle(.green).font(.subheadline) }
-            else {
-                ForEach(Array(opciones.enumerated()), id: \.offset) { _, o in
-                    Button { elegido = o; opciones = [] } label: { Fila(izq: o.s("product_name"), der: "", sub: o.s("sku_code")) }.buttonStyle(.plain)
-                }
-            }
-            if tipo == 0 {
-                TextField("Stock en el sistema", text: $sistema).keyboardType(.numberPad).textFieldStyle(.roundedBorder)
-                TextField("Stock contado", text: $contado).keyboardType(.numberPad).textFieldStyle(.roundedBorder)
-            } else {
-                TextField("Cantidad", text: $cantidad).keyboardType(.numberPad).textFieldStyle(.roundedBorder)
-                Picker("Motivo", selection: $motivo) { ForEach(motivos, id: \.self) { Text($0) } }
-            }
-            if let f = falta { Text(f).font(.footnote).foregroundStyle(.orange) }
-            Button("Guardar") { confirmar = true }.buttonStyle(.borderedProminent).disabled(falta != nil)
-                .confirmationDialog(tipo == 0 ? "¿Guardar este conteo?" : "¿Guardar esta devolución?", isPresented: $confirmar, titleVisibility: .visible) {
-                    Button("Sí, guardar") { Task { await guardar() } }
-                    Button("Cancelar", role: .cancel) {}
-                } message: { Text(resumen) }
-            if !aviso.isEmpty { Text(aviso).font(.footnote).foregroundStyle(.secondary) }
-        }
-        Tarjeta(titulo: "Últimos registros") {
-            ForEach(Array(d.l(tipo == 0 ? "conteos" : "devoluciones_registradas").prefix(5).enumerated()), id: \.offset) { _, x in
-                Fila(izq: x.s("product_name"), der: tipo == 0 ? x.s("diferencia") : x.s("quantity"), sub: "\(x.s("fecha").prefix(10)) · \(x.s("registrado_por"))")
-            }
-        }
-    }
-
-    private func sugerir() async {
-        elegido = nil
-        let q = buscar.trimmingCharacters(in: .whitespaces)
-        guard q.count >= 2, let e = q.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) else { opciones = []; return }
-        opciones = (try? await Api.shared.lista("api/producto?q=\(e)")) ?? []
-    }
-
-    private func guardar() async {
-        guard let p = elegido, falta == nil else { return }
-        let id = Int(p.d("product_id"))
-        let cuerpo: [String: Any] = tipo == 0
-            ? ["product_id": id, "stock_sistema": nSis!, "stock_contado": nCon!]
-            : ["product_id": id, "quantity": nCan!, "motivo": motivo]
-        do {
-            let r = try await Api.shared.enviar(tipo == 0 ? "api/conteo" : "api/devolucion", cuerpo)
-            aviso = r["mensaje"] as? String ?? "Guardado"
-            buscar = ""; elegido = nil; sistema = ""; contado = ""
-            await recargar()
-        } catch { aviso = "No se guardó: " + error.localizedDescription }
-    }
-}
-
 // MARK: - Exportar a Excel (CSV que Excel abre directo, con todas las tablas de la pestaña)
 func exportar(_ d: J, _ nombre: String) -> URL? {
     var tablas: [(String, [J])] = []

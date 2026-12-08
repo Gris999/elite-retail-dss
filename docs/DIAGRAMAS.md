@@ -46,7 +46,7 @@ No hay app móvil (no existe APK/IPA): el celular usa el navegador. Las 9 vistas
 | 3 | Paquetes en 4 capas | `uml_paquetes.png` | Organización del código | 4 capas de arriba abajo con «use» punteado hacia abajo |
 | 4 | C4 nivel 1 a 4 | `c4_1_contexto.png` … `c4_4_codigo.png` | Zoom: sistema → contenedores → componentes de la API → código de `seguridad.py` | Usuarios arriba, sistema al centro, externos a los lados |
 | 5 | Clases del DW | `uml_clases_dw.png` | Modelo estrella con multiplicidades y «enumeration» | Hechos al centro, dimensiones alrededor |
-| 6 | Secuencias SD1–SD4 | `uml_sec_login/conteo/etl/gerente.png` | Un escenario por CU principal (CU12, CU04, CU10, CU07) | Lifelines de izquierda a derecha en orden de llamada; alt/opt/loop con guardas |
+| 6 | Secuencias SD1–SD4 | `uml_sec_login/decision/etl/gerente.png` | Un escenario por CU principal (CU12, CU04, CU10, CU07) | Lifelines de izquierda a derecha en orden de llamada; alt/opt/loop con guardas |
 | 7 | Estados ST1–ST3 | `uml_est_carga/venta/sesion.png` | Ciclo de vida de la carga, de una venta y de la sesión | Flujo de izquierda a derecha |
 | 8 | Actividad | `uml_actividad_etl.png` | De la tienda a la decisión, con carriles | 4 carriles; decisiones con guarda en cada salida |
 | 9 | Componentes | `uml_componentes.png` | Interfaces ofrecidas (bola) y requeridas (enchufe); puerto de datos hexagonal | Fila de entrada arriba, datos abajo |

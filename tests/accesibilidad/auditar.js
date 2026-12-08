@@ -9,7 +9,7 @@ const vistas = []; async function revisar(p, vista) { vistas.push(vista);
 }
 (async () => {
   const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
-  for (const rol of ['', 'vendedor', 'encargado', 'compras', 'gerente', 'admin']) {
+  for (const rol of ['', 'compras', 'gerente', 'admin']) {
     const ctx = await b.createBrowserContext(), p = await ctx.newPage(); await p.setBypassCSP(true); await p.setViewport({ width: 1280, height: 900 });
     await p.goto(URL, { waitUntil: 'networkidle0' });
     if (!rol) { await revisar(p, 'login'); await ctx.close(); continue; }

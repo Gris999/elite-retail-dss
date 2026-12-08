@@ -22,7 +22,7 @@ CREATE TABLE dbo.etl_rechazos (
     clave_origen BIGINT NULL, motivo NVARCHAR(200) NOT NULL,
     accion NVARCHAR(30) NOT NULL DEFAULT 'RECHAZADA');  -- RECHAZADA o ADVERTENCIA (se carga pero se marca)
 GO
--- H5: inventario contado en tienda vs sistema (lo registra el encargado desde la app)
+-- H5: inventario contado en tienda vs sistema (lo registra el sistema de la tienda, TPS)
 IF OBJECT_ID(N'dbo.fact_inventario', N'U') IS NULL
 CREATE TABLE dbo.fact_inventario (
     inventario_key BIGINT IDENTITY(1,1) PRIMARY KEY, conteo_id INT NOT NULL UNIQUE, fecha DATE NOT NULL,

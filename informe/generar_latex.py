@@ -47,7 +47,7 @@ p(f"Problema: el Data Warehouse estaba diseñado pero vacío, sin carga ni contr
   f"tiene al menos un problema (el {PB['Empleado de otra tienda registró la venta']['pct']} % registrada por personal de otra tienda, {INA['productos']} productos inactivos vendidos, "
   f"{f(PB['Email repetido en otro cliente']['filas'])} clientes con email repetido). La empresa no puede medir el resultado de sus decisiones.")
 p("Solución: un ETL nocturno automático que integra 1 millón de ventas en unos 33 segundos y marca cada problema con su motivo; el Data Warehouse del docente ampliado "
-  "(fecha diaria, inventario, devoluciones, metas, bitácora); y una aplicación web por rol (vendedor, encargado, compras, gerente y administrador).")
+  "(fecha diaria, inventario, devoluciones, metas, bitácora); y una aplicación web por rol para quienes deciden (gerente, compras y administrador).")
 p(f"Resultados: el tamaño de la tienda no explica las ventas (p = {RT['p_m2']}); el precio no explica las unidades (p = {RP['p']}); el programa de fidelidad no diferencia el gasto. "
   f"La matriz de decisión recomienda «{AL['tabla'][0]['alternativa']}», porque corrige la causa raíz y permite medir todas las demás decisiones.")
 
@@ -80,8 +80,8 @@ cap(2, "Historias de usuario")
 tabla(["ID", "Como...", "quiero...", "para..."], [
  ("HU01", "Gerente", "ver KPIs, calidad y finanzas en una pantalla", "decidir con datos confiables"),
  ("HU02", "Gerente", "comparar alternativas con una matriz", "elegir la mejor inversión"),
- ("HU03", "Vendedor", "ver mi avance vs meta y clientes a llamar", "recuperar ventas"),
- ("HU04", "Encargado", "registrar conteos y devoluciones", "que el inventario sea real"),
+ ("HU03", "Gerente", "aprobar una decisión y medir su avance", "saber si funcionó"),
+ ("HU04", "Gerente", "preguntar en lenguaje natural (UMA)", "obtener datos sin buscar pantallas"),
  ("HU05", "Compras", "ver proveedores, inactivos y precio vs demanda", "comprar mejor"),
  ("HU06", "Administrador", "ver la bitácora y lanzar la carga", "asegurar continuidad"),
  ("HU07", "Sistema (ETL)", "rechazar o marcar filas con problemas", "no perder ni ensuciar datos")], "llXX", "Historias de usuario")
@@ -147,29 +147,28 @@ p("Elite Retail UK no tiene gobierno de datos: el sistema de ventas acepta datos
   "Por eso la empresa no puede medir el resultado de sus decisiones (tiendas, precios, fidelidad, proveedores) y gestiona a ciegas.")
 w(r"\vspace{2pt}}}\end{center}")
 cap(1, "Objetivos")
-p("Objetivo general: desarrollar un sistema de soporte a decisiones que integre automáticamente los datos de ventas en un Data Warehouse con control de calidad y entregue a cada nivel "
-  "(operativo, táctico y estratégico) los indicadores, análisis y modelos que necesita para decidir.")
+p("Objetivo general: desarrollar un sistema de soporte a decisiones que integre automáticamente los datos de ventas en un Data Warehouse con control de calidad y entregue a quienes deciden "
+  "(nivel táctico y estratégico) los indicadores, análisis y modelos que necesita para decidir.")
 items(["Diagnosticar con enfoque de sistemas las brechas del diseño y de los datos.", "Automatizar la carga TPS → DW con control de calidad y bitácora.",
        "Analizar estadísticamente qué explica las ventas.", "Evaluar alternativas financieras, de marketing y de optimización.",
-       "Entregar tableros por rol y registrar en tienda los datos que faltaban."], "enumerate")
+       "Entregar tableros por rol y registrar y medir las decisiones tomadas."], "enumerate")
 cap(1, "Requerimientos de información")
-tabla(["Usuario", "Pregunta que necesita responder"], [("Vendedor", "¿Voy a cumplir mi meta? ¿A qué clientes contacto?"), ("Encargado", "¿Cómo va mi tienda? ¿Qué producto falta?"),
-      ("Compras", "¿Qué proveedores y productos convienen?"), ("Gerente", "¿Qué decisiones mejoran el resultado y cuánto valen?"), ("Administrador", "¿La carga funcionó? ¿Los datos son confiables?")], "lX")
+tabla(["Usuario", "Pregunta que necesita responder"], [("Compras", "¿Qué proveedores y productos convienen?"), ("Gerente", "¿Qué decisiones mejoran el resultado y cuánto valen?"), ("Administrador", "¿La carga funcionó? ¿Los datos son confiables?")], "lX")
 cap(1, "Indicadores clave (KPIs)")
 tabla(["KPI", "Fórmula", "Valor 2025"], [
- ("Ventas", "Σ cantidad × precio", f"£ {f(K['ventas'])}"), ("Crecimiento", "2.º semestre / 1.er semestre − 1", f"{K['crecimiento_pct']} %"),
+ ("Ventas", "suma de cantidad × precio", f"£ {f(K['ventas'])}"), ("Crecimiento", "2.º semestre / 1.er semestre − 1", f"{K['crecimiento_pct']} %"),
  ("Ticket promedio", "ventas / transacciones", f"£ {f(K['ticket_promedio'])}"), ("Margen bruto", "(precio − costo) / precio", f"{K['margen_pct']} %"),
  ("Ventas por m²", "ventas tienda / m²", f"£ {f(T['ventas_m2_min']['ventas_m2'])} – {f(T['ventas_m2_max']['ventas_m2'])}"),
- ("Calidad del dato", "ventas con advertencia / ventas", f"{Q['ventas_con_algun_problema_pct']} %"), ("Exactitud de inventario", "conteos sin diferencia / conteos", "se mide desde la app")], "lXr", "Indicadores clave")
+ ("Calidad del dato", "ventas con advertencia / ventas", f"{Q['ventas_con_algun_problema_pct']} %"), ("Avance de una decisión", "(actual − inicial) / (meta − inicial)", "se mide en la app")], "lXr", "Indicadores clave")
 cap(1, "Requisitos del sistema")
-p("Resumen: carga nocturna incremental, control de calidad con motivo, bitácora, acceso por rol, registro de inventario y devoluciones, tableros y modelos. Especificación completa en el Anexo A (IEEE 830).")
+p("Resumen: carga nocturna incremental, control de calidad con motivo, bitácora, acceso por rol, tableros, modelos y registro y medición de decisiones. Especificación completa en el Anexo A (IEEE 830).")
 
 # ---------------- 4. Fase 2 ----------------
 cap(0, "Fase 2 · Construcción y organización de los datos")
 cap(1, "Fuentes de datos")
 tabla(["Tabla del TPS", "Filas", "Destino en el DW"], [("sales_raw_oltp", "1.000.000", "fact_ventas"), ("customers_master", "100.000", "dim_cliente"),
       ("products_catalog + product_categories", "2.000 / 10", "dim_producto"), ("supplier_directory", "100", "dim_proveedor"), ("store_locations", "20", "dim_tienda"),
-      ("staff_records", "500", "dim_empleado"), ("inventario_conteos, devoluciones_registradas (nuevas)", "desde la app", "fact_inventario, fact_devoluciones")], "Xrl", "Fuentes y destino")
+      ("staff_records", "500", "dim_empleado"), ("inventario_conteos, devoluciones_registradas (nuevas)", "desde el TPS de la tienda", "fact_inventario, fact_devoluciones")], "Xrl", "Fuentes y destino")
 p("Único supuesto: las metas de venta (la fuente no las trae) = promedio mensual de cada tienda + 5 %.")
 cap(1, "Integración y limpieza")
 p("ETL automatizado en Python (equivalente a un paquete SSIS con SQL Agent): extrae solo lo nuevo (incremental por txn_id), valida cada fila, rechaza las inválidas (cantidad ≤ 0, referencias inexistentes) "
@@ -219,7 +218,7 @@ p(f"Mejor alternativa: «{AL['tabla'][0]['alternativa']}». No es la de mayor RO
 cap(1, "Análisis de clientes y segmentación")
 fig("06_rfm.png", "Segmentos RFM: porcentaje de ventas", 0.75)
 tabla(["Segmento", "Clientes", "% ventas", "Decisión"], [(s["segmento"], f(s["clientes"]), f"{s['pct_ventas']} %", {"Campeones": "programa VIP, preventa",
-      "En riesgo (eran buenos)": "contacto del vendedor + incentivo", "Necesitan atención": "campaña por email", "Nuevos / prometedores": "incentivo a la segunda compra",
+      "En riesgo (eran buenos)": "llamada del equipo de ventas + incentivo", "Necesitan atención": "campaña por email", "Nuevos / prometedores": "incentivo a la segunda compra",
       "Perdidos": "campaña masiva de bajo costo"}.get(s["segmento"], "")) for s in R["segmentos"]], "lrrX", "Segmentación RFM y acción")
 cap(1, "Indicadores de marketing")
 tabla(["Indicador", "Valor"], [("Gasto anual por cliente", f"£ {f(FM['gasto_anual_cliente'])}"), ("Frecuencia media", f"{FM['frecuencia_media']} compras/año"),
@@ -235,7 +234,7 @@ cap(0, "Fase 5 · Optimización y toma de decisiones")
 cap(1, "Problema de decisión")
 p(f"Repartir £ {f(O['presupuesto'])} de promoción entre las 10 categorías para maximizar el margen neto.")
 cap(1, "Variables y restricciones")
-items(["Variable: x_i = £ invertidos en la categoría i.", f"Objetivo: max Σ (2 · margen_i − 1) · x_i.", f"Restricciones: Σ x_i ≤ {f(O['presupuesto'])}; 25.000 ≤ x_i ≤ 100.000.", f"Supuesto: {O['supuesto']}."])
+items(["Variable: x_i = £ invertidos en la categoría i.", f"Objetivo: maximizar la suma de (2 · margen_i − 1) · x_i.", f"Restricciones: suma de x_i ≤ {f(O['presupuesto'])}; 25.000 ≤ x_i ≤ 100.000.", f"Supuesto: {O['supuesto']}."])
 cap(1, "Modelo de optimización")
 p("Programación lineal resuelta con el método HiGHS (scipy.optimize.linprog), equivalente a Excel Solver.")
 tabla(["Categoría", "Margen %", "Presupuesto £"], [(r["categoria"], r["margen_pct"], f(r["presupuesto"])) for r in O["reparto"]], "Xrr", "Reparto óptimo del presupuesto")
@@ -247,19 +246,22 @@ cap(0, "Fase 6 · Integración y solución de Business Intelligence")
 cap(1, "Arquitectura de la solución")
 fig("diag_arquitectura.png", "Arquitectura: TPS → ETL → Data Warehouse → aplicación → decisión")
 cap(1, "Actores")
-tabla(["Actor", "Descripción"], [("Vendedor", "registra ventas y consulta su desempeño y clientes"), ("Encargado de tienda", "controla la meta de la tienda y registra conteos y devoluciones"),
- ("Jefe de compras", "analiza proveedores, categorías y modelos"), ("Gerente general", "consulta KPIs, modelos y decide entre alternativas"), ("Administrador", "supervisa la carga y la calidad de datos"),
+tabla(["Actor", "Descripción"], [("Jefe de compras", "analiza proveedores, categorías, precios y modelos (nivel táctico)"),
+ ("Gerente general", "consulta KPIs y modelos, decide entre alternativas, aprueba y mide decisiones (nivel estratégico)"), ("Administrador", "supervisa la carga y la calidad de datos (nivel técnico)"),
  ("Programador de tareas (cron)", "dispara la carga nocturna del ETL a las 02:00 (crontab de la Mac)")], "lX", "Actores del sistema")
+p("Se dejaron solo los roles que deciden. Un DSS apoya decisiones semiestructuradas de los niveles táctico y estratégico; registrar ventas, conteos o devoluciones es trabajo del sistema transaccional (TPS) de la tienda, no del DSS. Por eso vendedor y encargado no son usuarios del sistema.")
 cap(1, "Lista de casos de uso priorizada")
-tabla(["CU", "Nombre", "Actor", "Prioridad"], [("CU01", "Consultar desempeño y meta", "Vendedor", "Alta"), ("CU02", "Consultar clientes a contactar", "Vendedor", "Media"),
- ("CU03", "Consultar tablero de la tienda", "Encargado de tienda", "Alta"), ("CU04", "Registrar conteo de inventario", "Encargado de tienda", "Alta"), ("CU05", "Registrar devolución", "Encargado de tienda", "Media"),
- ("CU06", "Analizar proveedores y categorías", "Jefe de compras", "Media"), ("CU07", "Consultar KPIs y calidad de datos", "Gerente general", "Alta"), ("CU08", "Evaluar alternativas de decisión", "Gerente general", "Alta"),
+tabla(["CU", "Nombre", "Actor", "Prioridad"], [("CU01", "Consultar resumen y KPIs", "Gerente general", "Alta"), ("CU02", "Consultar clientes y segmentos", "Gerente general", "Media"),
+ ("CU03", "Evaluar alternativas de decisión", "Gerente general", "Alta"), ("CU04", "Aprobar y medir una decisión", "Gerente general", "Alta"), ("CU05", "Cambiar estado de una decisión", "Gerente general", "Media"),
+ ("CU06", "Analizar proveedores y categorías", "Jefe de compras", "Media"), ("CU07", "Consultar calidad de datos", "Gerente general", "Alta"), ("CU08", "Preguntar a UMA (asistente IA)", "Todos", "Media"),
  ("CU09", "Consultar modelos estadísticos", "Jefe de compras / Gerente general", "Media"), ("CU10", "Ejecutar carga ETL", "Administrador / Programador de tareas", "Alta"),
  ("CU11", "Revisar bitácora y control de calidad", "Administrador", "Media"), ("CU12", "Validar sesión y rol", "(incluido por CU04, CU05 y CU10)", "Alta")], "llXc", "Casos de uso priorizados")
-cap(1, "Especificación: CU04 Registrar conteo de inventario")
-tabla(["Campo", "Contenido"], [("Actor", "Encargado de tienda"), ("Propósito", "registrar el stock contado para compararlo con el del sistema"),
- ("Precondición", "sesión iniciada con rol encargado (incluye CU12)"), ("Flujo principal", "1. elige producto; 2. escribe cantidad contada; 3. el sistema guarda el conteo en el TPS; 4. el ETL lo carga a fact_inventario; 5. se muestra la diferencia"),
- ("Alternativo", "cantidad negativa o producto inexistente: el sistema rechaza y muestra el motivo"), ("Postcondición", "conteo guardado y diferencia visible en el tablero")], "lX", "Especificación del caso de uso CU04")
+cap(1, "Especificación: CU04 Aprobar y medir una decisión")
+tabla(["Campo", "Contenido"], [("Actor", "Gerente general"), ("Propósito", "convertir una alternativa de la matriz en una decisión con responsable, plazo y meta, y saber si funcionó"),
+ ("Precondición", "sesión iniciada con rol gerente (incluye CU12) y alternativa evaluada en la matriz (CU03)"),
+ ("Flujo principal", "1. elige una alternativa; 2. indica responsable, fecha límite, indicador y meta; 3. el sistema valida y toma del DW el valor inicial del indicador; 4. guarda la decisión, el evento «Aprobada» y la medición inicial; 5. la decisión aparece en Seguimiento; 6. después, el sistema mide el valor actual y muestra el avance"),
+ ("Alternativo", "datos inválidos (meta igual al valor inicial, fecha falsa, número no finito): el sistema rechaza y explica el motivo"),
+ ("Postcondición", "decisión registrada, auditable en el historial y con su avance visible")], "lX", "Especificación del caso de uso CU04")
 p("Los diagramas se hicieron en Enterprise Architect 17.2 (versión de prueba, por eso la marca de agua) con UML 2.5 y C4. El inventario con evidencia y las dudas están en docs/DIAGRAMAS.md; lo que no existe en el código se marca «propuesto». La demostración se hace desde la Mac; el celular entra con su navegador por la Wi-Fi.")
 cap(1, "Diagrama de casos de uso")
 fig("uml_casos_uso.png", "Casos de uso (UML 2.5). Actores principales a la izquierda; el cron es actor secundario")
@@ -276,7 +278,7 @@ cap(1, "Diagrama de clases del Data Warehouse")
 fig("uml_clases_dw.png", "Modelo estrella como clases con multiplicidades y «enumeration»")
 cap(1, "Diagramas de secuencia")
 fig("uml_sec_login.png", "SD1 Iniciar sesión (CU12)")
-fig("uml_sec_conteo.png", "SD2 Registrar conteo de inventario (CU04)")
+fig("uml_sec_decision.png", "SD2 Aprobar y medir una decisión (CU04)")
 fig("uml_sec_etl.png", "SD3 Ejecutar carga ETL (CU10)")
 fig("uml_sec_gerente.png", "SD4 Consultar KPIs del gerente (CU07)")
 cap(1, "Máquinas de estados")
@@ -284,28 +286,26 @@ fig("uml_est_carga.png", "ST1 Carga del ETL (etl_bitacora)")
 fig("uml_est_venta.png", "ST2 Venta del TPS dentro del ETL")
 fig("uml_est_sesion.png", "ST3 Sesión del usuario")
 cap(1, "Diagrama de actividad")
-fig("uml_actividad_etl.png", "Actividad con carriles: de la tienda a la decisión")
+fig("uml_actividad_etl.png", "Actividad con carriles: de la venta en tienda a la decisión medida")
 cap(1, "Diagrama de componentes e interfaces")
 fig("uml_componentes.png", "Componentes con interfaces ofrecidas (bola) y requeridas (enchufe)")
 cap(1, "Aplicación por rol")
-tabla(["Rol", "Nivel", "Qué ve y decide"], [("Vendedor", "operativo", "ventas vs meta, clientes a contactar"), ("Encargado", "operativo/táctico", "meta de la tienda; registra conteos y devoluciones"),
-      ("Compras", "táctico", "proveedores, categorías, precios y promociones"), ("Gerente", "estratégico", "resumen, clientes, en qué invertir, análisis y calidad de datos"), ("Administrador", "técnico", "bitácora, calidad, ejecutar carga")], "llX", "Roles y nivel de decisión")
+tabla(["Rol", "Nivel", "Qué ve y decide"], [("Gerente", "estratégico", "resumen, clientes, decisiones (aprobar y medir), análisis y calidad de datos"), ("Compras", "táctico", "proveedores, categorías, precios y promociones"), ("Administrador", "técnico", "bitácora, calidad, ejecutar carga")], "llX", "Roles y nivel de decisión")
 for img, c in [("web_resumen.jpg", "Gerente (web): resumen con la cifra principal, ventas vs meta y decisiones prioritarias"),
                ("web_clientes.jpg", "Gerente (web): clientes, grupos y qué hacer con cada uno"),
                ("web_decisiones.jpg", "Gerente (web): registro de decisiones en 4 pasos"),
                ("web_analisis.jpg", "Gerente (web): análisis en lenguaje de negocio (el detalle técnico queda plegado)"),
                ("web_calidad.jpg", "Gerente (web): calidad de datos con alertas explicadas")]:
     fig(img, c, 0.9)
-for img, c in [("app_vendedor.jpg", "Vendedor: meta del mes y clientes para llamar"), ("app_encargado.jpg", "Encargado: meta de la tienda y más vendidos"),
-               ("app_compras.jpg", "Compras: proveedores, categorías y qué hacer"), ("app_admin.jpg", "Administrador: estado de las cargas")]:
-    fig(img, c + " (captura de la versión 1.4)", 0.72)
+for img, c in [("web_compras.jpg", "Compras (web): proveedores, categorías y qué hacer"), ("web_admin.jpg", "Administrador (web): estado de las cargas y calidad")]:
+    fig(img, c, 0.9)
 cap(1, "Visualización de KPIs")
 p("Diseño basado en referencias open source (shadcn/ui, MIT, y Tremor, Apache-2.0): barra lateral por rol, una tarjeta principal naranja con la cifra más importante de cada pantalla, pocos KPIs, listas con barras y la lista de qué hacer, con el mínimo de texto. Cada pantalla dice de cuándo son los datos («Datos al 5 dic 2026, 19:18»). Los números usan coma decimal (96,2 %) y fechas legibles (31 mar 2026). Las tablas técnicas quedan plegadas en «Detalle técnico». Modo oscuro automático, accesible (WCAG 2.1 AA) y adaptado a celular.")
 cap(1, "Plan de continuidad")
 p("Resumen: bitácora con estado, ETL incremental e idempotente, respaldo diario, servidor alterno; RTO 4 h y RPO 24 h. Plan completo en el Anexo B (ISO 22301).")
 
 # ---------------- 8b. versión 1.6 ----------------
-cap(0, "Decidir, medir y llevarlo al celular (versiones 1.6 y 1.7)")
+cap(0, "Extensión de la solución: seguimiento de decisiones, app móvil e IA")
 p("Un sistema de soporte a decisiones no termina en el tablero: debe ayudar a decidir y luego medir si la decisión funcionó. Esta versión cierra ese ciclo y lleva el sistema al iPhone.")
 cap(1, "Registro y seguimiento de decisiones")
 p("El gerente elige una alternativa de la matriz y la aprueba asignando responsable, fecha límite, indicador (ventas del mes, margen % o ticket promedio) y meta. El sistema guarda el valor inicial del indicador y calcula el avance:")
@@ -318,8 +318,7 @@ fig("web_decisiones.jpg", "Pantalla Decisiones: en seguimiento, por decidir y ce
 cap(1, "Aplicación nativa para iPhone")
 p("App «Elite Retail» hecha en SwiftUI (no es una copia de la web dentro del teléfono): mismas pestañas por rol que la web, gráficos con Swift Charts, modo oscuro, exportación a Excel (CSV) y UMA en 3D. Las credenciales se guardan en el Llavero de iOS y la conexión usa HTTPS con el certificado del servidor de la empresa.")
 w(r"\begin{figure}[H]\centering\includegraphics[width=0.24\linewidth]{ios_resumen.jpg}\hfill\includegraphics[width=0.24\linewidth]{ios_decisiones.jpg}\hfill\includegraphics[width=0.24\linewidth]{ios_analisis.jpg}\hfill\includegraphics[width=0.24\linewidth]{ios_calidad.jpg}\caption{App iPhone: Resumen, Decisiones, Análisis y Calidad}\end{figure}")
-items(["Registrar (encargado): valida cantidades, desactiva Guardar si faltan datos y pide confirmación mostrando la diferencia antes de guardar.",
-       "Decisiones: confirmación antes de cambiar el estado y motivo obligatorio al descartar; si falla, lo avisa (no falla en silencio).",
+items([       "Decisiones: confirmación antes de cambiar el estado y motivo obligatorio al descartar; si falla, lo avisa (no falla en silencio).",
        "Cada pantalla indica la fecha de los datos y se puede actualizar deslizando hacia abajo."])
 cap(1, "UMA: asistente con inteligencia artificial")
 p("UMA responde preguntas en lenguaje natural por chat o por voz. No inventa cifras: usa «herramientas» (funciones del servidor) que consultan el DW, y cada rol solo puede usar las suyas. Usa Gemini (en internet) y, si no hay conexión, un modelo local con Ollama.")
@@ -327,7 +326,7 @@ tabla(["Modelo entrenado", "Qué hace", "Resultado"], [
  ("Pronóstico estacional", "proyecta las ventas de los próximos 3 meses con la estacionalidad de un minorista real del Reino Unido (UCI)", "error 16,5 % frente a 24,5 % del método ingenuo"),
  ("Riesgo de abandono (Gradient Boosting)", "probabilidad de que un cliente deje de comprar", "AUC 0,80 con datos reales; 0,50 en Elite (datos sintéticos): se muestra como EXPERIMENTAL"),
  ("Anomalías (Isolation Forest)", "detecta las ventas más raras para revisar", "4.991 líneas (0,5 %) por £ 25,8 M")], "lXX", "Modelos de IA entrenados por el equipo")
-cap(1, "UMA en 3D y conexión automática (versión 1.7)")
+cap(1, "UMA en 3D y conexión automática")
 p("En la versión 1.7 UMA tiene el mismo cuerpo en 3D en la web y en el iPhone: casco naranja, visor oscuro, ojos y boca de luz, antena y un aro que gira. Reacciona a lo que hace: mira a los lados cuando espera, late cuando escucha, mueve la cabeza cuando piensa y mueve la boca cuando habla; además parpadea.")
 tabla(["", "Web", "iPhone"], [
  ("Tecnología", "WebGL (gráficos 3D del navegador), sin librerías externas", "SceneKit (motor 3D de Apple)"),
@@ -342,7 +341,7 @@ items(["Cada rol ve solo lo suyo, también el gerente (RF-04); probado con prueb
        "Usuario de base de datos de mínimo privilegio: la app no puede leer datos personales ni borrar tablas.",
        "HTTPS (Caddy), token CSRF en toda escritura, CSP estricta, contraseñas con hash, límite de intentos de login.",
        "Validación de entradas (números finitos, fechas reales, meta distinta del valor inicial).",
-       "41 pruebas automáticas (unitarias, API, tableros, contrato OpenAPI e integración)."])
+       "32 pruebas automáticas (unitarias, API, tableros, contrato OpenAPI e integración)."])
 cap(1, "Revisión externa y mejoras de experiencia de usuario")
 p("El trabajo se sometió a una revisión independiente con otro asistente de IA (Codex) en tres enfoques: técnico (nota 6,5/10, 19 hallazgos), diseño visual (6,5/10) y experiencia de usuario (5,5/10, evaluación heurística de Nielsen). Se corrigieron los hallazgos graves:")
 tabla(["Hallazgo", "Corrección"], [
@@ -386,14 +385,14 @@ cap(1, "Introducción")
 items(["Propósito: definir los requisitos del sistema de soporte a decisiones de Elite Retail UK.", "Alcance: carga TPS → DW con control de calidad, análisis y aplicación por rol. No modifica el TPS (RF-08 queda propuesto).",
        "Definiciones: TPS, DW, ETL, KPI, RTO (tiempo de recuperación), RPO (pérdida máxima de datos).", "Referencias: IEEE 830-1998, ISO 22301:2019, script del docente, dataset oficial."])
 cap(1, "Descripción general")
-items(["Perspectiva: se ubica entre el TPS y los usuarios de negocio (figura de arquitectura).", "Funciones: integrar, validar, almacenar, analizar, mostrar por rol, registrar inventario y devoluciones.",
-       "Usuarios: vendedor y encargado (uso diario), compras (semanal), gerente (mensual), administrador (técnico).", "Restricciones: SQL Server; UK GDPR; servidor local.",
+items(["Perspectiva: se ubica entre el TPS y los usuarios de negocio (figura de arquitectura).", "Funciones: integrar, validar, almacenar, analizar, mostrar por rol, registrar y medir decisiones.",
+       "Usuarios: gerente (estratégico, semanal), compras (táctico, semanal) y administrador (técnico). Vendedores y encargados usan el TPS, no el DSS.", "Restricciones: SQL Server; UK GDPR; servidor local.",
        "Supuestos: el TPS está disponible cada noche; metas = promedio + 5 % hasta que la empresa defina las suyas."])
 cap(1, "Requisitos específicos")
 tabla(["ID", "Requisito", "Prioridad", "Verificación"], [
  ("RF-01", "Carga nocturna incremental TPS → DW", "Alta", "2.ª ejecución = 0 filas"), ("RF-02", "Rechazar inválidas y marcar inconsistentes con motivo", "Alta", "tabla etl_rechazos"),
  ("RF-03", "Bitácora de cada carga", "Alta", "etl_bitacora OK/ERROR"), ("RF-04", "Acceso por rol", "Alta", "rol sin permiso → error 403"),
- ("RF-05", "Registrar conteos y devoluciones", "Media", "aparece en el DW tras la carga"), ("RF-06", "KPIs, calidad, modelos y matriz", "Alta", "pantallas del gerente"),
+ ("RF-05", "Aprobar, seguir y medir decisiones", "Alta", "avance calculado e historial auditable"), ("RF-06", "KPIs, calidad, modelos y matriz", "Alta", "pantallas del gerente"),
  ("RF-07", "Ejecutar la carga desde la app", "Media", "botón del administrador"), ("RF-08", "(Propuesto) validar en caja empleado, tienda y producto activo", "Alta", "0 % de esas advertencias"),
  ("RNF-01", "Cargar 1 millón de ventas en < 5 min", "Alta", "medido ~33 s"), ("RNF-02", "Contraseñas con hash; análisis sin datos personales", "Alta", "tabla usuarios, vista anónima"),
  ("RNF-03", "ETL idempotente", "Alta", "re-ejecución probada"), ("RNF-04", "RTO < 4 h, RPO ≤ 24 h", "Alta", "simulacro semestral"),
@@ -403,7 +402,7 @@ cap(0, "Plan de continuidad del negocio (ISO 22301)")
 p("Estructura según el ciclo PDCA: contexto (cl. 4), liderazgo (cl. 5), planificación (cl. 6), operación (cl. 8), evaluación (cl. 9) y mejora (cl. 10).")
 cap(1, "Contexto, alcance y roles")
 tabla(["Rol", "Responsabilidad"], [("Gerente general", "aprueba el plan y los recursos"), ("Administrador del DW", "respaldos, cargas y recuperación"),
-      ("Analista de BI", "valida datos y tableros tras recuperar"), ("Encargados de tienda", "registro manual temporal si la app no está disponible")], "lX")
+      ("Analista de BI", "valida datos y tableros tras recuperar"), ("Gerente general", "decide con el último respaldo mientras se recupera el sistema")], "lX")
 cap(1, "Análisis de impacto (BIA)")
 tabla(["Proceso", "Impacto si se detiene", "RTO", "RPO"], [("TPS de ventas", "no se puede vender", "1 h", "0"), ("ETL nocturno", "decisiones con datos de ayer", "4 h", "24 h"),
       ("Data Warehouse", "sin tableros ni análisis", "4 h", "24 h"), ("Aplicación por rol", "sin consultas ni registros", "8 h", "24 h")], "lXll", "Análisis de impacto en el negocio")
@@ -418,15 +417,13 @@ p("Simulacro de restauración cada semestre. Indicadores: tiempo real de recuper
 
 cap(0, "Manual de uso de la aplicación")
 items(["Abrir Docker Desktop (contenedores elite_mssql, app y caddy encendidos).", "Abrir https://localhost en la computadora (o la IP de la Mac desde el celular, en la misma Wi-Fi).",
-       "Elegir el rol de prueba e ingresar la contraseña (archivo .env, no se comparte).", "Vendedor: revisar la meta y la lista de clientes a contactar.",
-       "Encargado: en «Registrar», buscar el producto, escribir el stock del sistema y el contado, revisar la diferencia y confirmar.",
-       "Compras: revisar proveedores, categorías y precios.", "Gerente: Resumen → Clientes → Decisiones (aprobar una opción, iniciar, medir) → Análisis → Calidad de datos.",
-       "Administrador: pulsar «Ejecutar carga ahora» y revisar la bitácora.", "iPhone: abrir la app Elite Retail, iniciar sesión y usar las pestañas; el botón de estrellitas (arriba) abre a UMA."], "enumerate")
+       "Elegir el rol de prueba e ingresar la contraseña (archivo .env, no se comparte).", "Compras: revisar proveedores, categorías y precios.", "Gerente: Resumen → Clientes → Decisiones (aprobar una opción, iniciar, medir) → Análisis → Calidad de datos.",
+       "Administrador: pulsar «Ejecutar carga ahora» y revisar la bitácora.", "iPhone: abrir la app Elite Retail, iniciar sesión y usar las pestañas; UMA en 3D flota abajo a la derecha: tócala para abrir el chat."], "enumerate")
 
 cap(0, "Archivos del proyecto")
 tabla(["Carpeta / archivo", "Contenido"], [("sql/", "script original del docente y mejoras"), ("datos/cargar_tps_oficial.py", "carga del dataset oficial en el TPS"),
       ("etl/etl_elite_retail.py", "ETL incremental con control de calidad"), ("analisis/analisis.py", "KPIs, regresiones, RFM, alternativas y optimización"),
-      ("app/", "aplicación web por rol y asistente UMA"), ("ios/", "app nativa para iPhone (SwiftUI)"), ("tests/", "41 pruebas automáticas"), ("informe/", "informe, presentación, guía de defensa y diagramas")], "lX")
+      ("app/", "aplicación web por rol y asistente UMA"), ("ios/", "app nativa para iPhone (SwiftUI)"), ("tests/", "32 pruebas automáticas"), ("informe/", "informe, presentación, guía de defensa y diagramas")], "lX")
 w(r"\end{document}")
 
 open(f"{OUT}/informe.tex", "w").write("\n".join(L))

@@ -23,22 +23,22 @@ var NL = "\r\n";
 pkg("01 Casos de uso"); var d = dia("Casos de uso", "Use Case");
 nuevo(d, "Sistema de soporte a decisiones Elite Retail", "Boundary", "", 230, 15, 480, 800);
 var A = {}, U = {};
-var izq = [["Vendedor",70],["Encargado de tienda",250],["Jefe de compras",420],["Gerente general",560],["Administrador",690]];
+var izq = [["Jefe de compras",130],["Gerente general",380],["Administrador",660]];
 for (var i in izq){ A[izq[i][0]] = nuevo(d, izq[i][0], "Actor", "", 70, izq[i][1], 40, 70); }
 A.prog = nuevo(d, "Programador de tareas (cron)", "Actor", "", 800, 665, 40, 70);
-var cus = [["CU01","Consultar desempe\u00f1o y meta",260,50],["CU02","Consultar clientes a contactar",260,115],
-  ["CU03","Consultar tablero de la tienda",260,200],["CU04","Registrar conteo de inventario",260,265],["CU05","Registrar devoluci\u00f3n",260,330],
-  ["CU06","Analizar proveedores y categor\u00edas",260,405],["CU09","Consultar modelos estad\u00edsticos",260,470],
-  ["CU07","Consultar KPIs y calidad de datos",260,535],["CU08","Evaluar alternativas de decisi\u00f3n",260,600],
-  ["CU10","Ejecutar carga ETL",260,670],["CU11","Revisar bit\u00e1cora y control de calidad",260,735],["CU12","Validar sesi\u00f3n y rol",500,470]];
+var cus = [["CU06","Analizar proveedores y categor\u00edas",260,50],["CU09","Consultar modelos estad\u00edsticos",260,115],
+  ["CU08","Preguntar a UMA (asistente IA)",260,180],["CU01","Consultar resumen y KPIs",260,245],["CU02","Consultar clientes y segmentos",260,310],
+  ["CU07","Consultar calidad de datos",260,375],["CU03","Evaluar alternativas de decisi\u00f3n",260,440],
+  ["CU04","Aprobar y medir una decisi\u00f3n",260,505],["CU05","Cambiar estado de una decisi\u00f3n",260,570],
+  ["CU10","Ejecutar carga ETL",260,670],["CU11","Revisar bit\u00e1cora y control de calidad",260,735],["CU12","Validar sesi\u00f3n y rol",500,600]];
 for (var i in cus){ var c = cus[i]; U[c[0]] = nuevo(d, c[0] + " " + c[1], "UseCase", "", c[2], c[3], 190, 50); }
-var rel = [["Vendedor","CU01"],["Vendedor","CU02"],["Encargado de tienda","CU03"],["Encargado de tienda","CU04"],["Encargado de tienda","CU05"],
-  ["Jefe de compras","CU06"],["Jefe de compras","CU09"],["Gerente general","CU07"],["Gerente general","CU08"],["Gerente general","CU09"],
-  ["Administrador","CU10"],["Administrador","CU11"]];
+var rel = [["Jefe de compras","CU06"],["Jefe de compras","CU09"],["Jefe de compras","CU08"],
+  ["Gerente general","CU01"],["Gerente general","CU02"],["Gerente general","CU07"],["Gerente general","CU03"],["Gerente general","CU04"],["Gerente general","CU05"],["Gerente general","CU08"],["Gerente general","CU09"],
+  ["Administrador","CU10"],["Administrador","CU11"],["Administrador","CU08"]];
 for (var i in rel) con(A[rel[i][0]], U[rel[i][1]], "Association");
 con(A.prog, U["CU10"], "Association");
 var inc = ["CU04","CU05","CU10"]; for (var i in inc) con(U[inc[i]], U["CU12"], "Dependency", "", "include");
-nota(d, "El Gerente general puede ver todos los tableros (el decorador @rol deja pasar al gerente)." + NL + "Todas las consultas tambi\u00e9n validan sesi\u00f3n y rol; el \u00abinclude\u00bb se dibuja en las que escriben datos.", 720, 60, 230, 110);
+nota(d, "Un DSS es para quien decide: solo gerente (estrat\u00e9gico), compras (t\u00e1ctico) y administrador (t\u00e9cnico)." + NL + "Cada rol ve solo lo suyo (sin herencia). Ventas, conteos y devoluciones se registran en el TPS.", 720, 60, 230, 120);
 nota(d, "El cron de la Mac ejecuta la carga cada noche:" + NL + "0 2 * * * etl/cron_etl.sh", 740, 560, 200, 60);
 save(d, "uml_casos_uso");
 
@@ -97,9 +97,9 @@ save(d, "uml_paquetes");
 pkg("04 C4");
 // Nivel 1: contexto
 d = dia("C4 nivel 1 - Contexto", "Component");
-var per = [["Vendedor","ve su avance y clientes a llamar"],["Encargado de tienda","registra conteos y devoluciones"],["Jefe de compras","analiza proveedores y precios"],["Gerente general","decide con KPIs y alternativas"],["Administrador","supervisa cargas y calidad"]];
+var per = [["Jefe de compras","analiza proveedores y precios"],["Gerente general","decide, aprueba y mide decisiones"],["Administrador","supervisa cargas y calidad"]];
 var PP = [];
-for (var i = 0; i < per.length; i++) PP.push(nuevo(d, per[i][0] + NL + "[Persona]" + NL + per[i][1], "Actor", "person", 30 + i * 200, 20, 40, 70));
+for (var i = 0; i < per.length; i++) PP.push(nuevo(d, per[i][0] + NL + "[Persona]" + NL + per[i][1], "Actor", "person", 160 + i * 300, 20, 40, 70));
 var sis = nuevo(d, "Sistema de soporte a decisiones Elite Retail" + NL + "[Sistema de software: Python, Flask, SQL Server]" + NL + "Integra las ventas, mide la calidad y muestra tableros por rol", "Component", "software system", 300, 230, 400, 130);
 var tps = nuevo(d, "Sistema de ventas TPS" + NL + "[Sistema externo: SQL Server; datos de Kaggle]" + NL + "Registra las ventas de las tiendas", "Component", "external system", 60, 450, 330, 110);
 var kg = nuevo(d, "Kaggle" + NL + "[Sistema externo]" + NL + "Fuente del dataset oficial del caso", "Component", "external system", 610, 450, 330, 110);
@@ -118,12 +118,12 @@ c4.etl = nuevo(d, "ETL" + NL + "[Python, pymssql]" + NL + "Carga incremental TPS
 c4.an = nuevo(d, "An\u00e1lisis" + NL + "[Python, statsmodels, scipy]" + NL + "Regresiones, RFM, matriz y optimizaci\u00f3n", "Component", "container", 800, 360, 260, 100);
 c4.res = nuevo(d, "resultados.json" + NL + "[Archivo JSON]" + NL + "Resultados de los modelos", "Component", "container", 800, 190, 260, 100);
 c4.dw = nuevo(d, "Data Warehouse" + NL + "[SQL Server 2022]" + NL + "Modelo estrella, bit\u00e1cora y rechazos", "Component", "container", 480, 530, 260, 100);
-c4.tps = nuevo(d, "Base TPS" + NL + "[SQL Server 2022, externo al DSS]" + NL + "Ventas, cat\u00e1logo, conteos y devoluciones", "Component", "external system", 160, 330, 260, 100);
+c4.tps = nuevo(d, "Base TPS" + NL + "[SQL Server 2022, externo al DSS]" + NL + "Ventas, cat\u00e1logo, conteos y decisiones", "Component", "external system", 160, 330, 260, 100);
 con(usu, c4.spa, "Dependency", "usa [HTTPS]");
 con(c4.spa, c4.cad, "Dependency", "llama la API [JSON/HTTPS :443]");
 con(c4.cad, c4.api, "Dependency", "reenv\u00eda [HTTP :8800]");
 con(c4.api, c4.dw, "Dependency", "lee [TDS] (app_elite)");
-con(c4.api, c4.tps, "Dependency", "lee y registra conteos [TDS]");
+con(c4.api, c4.tps, "Dependency", "registra decisiones [TDS]");
 con(c4.api, c4.res, "Dependency", "lee [archivo]");
 con(c4.api, c4.etl, "Dependency", "lanza (admin) [subproceso]");
 con(c4.etl, c4.tps, "Dependency", "lee ventas nuevas [TDS]");
@@ -138,10 +138,10 @@ k.cad = nuevo(d, "Proxy de entrada" + NL + "[Caddy 2]", "Component", "container"
 k.seg = nuevo(d, "Filtro de seguridad" + NL + "[Flask before/after_request]" + NL + "CSRF, cabeceras CSP/HSTS, errores {codigo, error}", "Component", "component", 280, 20, 300, 90);
 k.aut = nuevo(d, "Autenticaci\u00f3n" + NL + "[login, logout, yo]" + NL + "Sesi\u00f3n, hash PBKDF2, l\u00edmite de intentos", "Component", "component", 650, 20, 300, 90);
 k.rol = nuevo(d, "Autorizaci\u00f3n por rol" + NL + "[decorador @rol]" + NL + "401 sin sesi\u00f3n, 403 sin permiso", "Component", "component", 280, 160, 300, 90);
-k.tab = nuevo(d, "Tableros" + NL + "[vendedor, encargado, compras, gerente]" + NL + "KPIs, metas, modelos", "Component", "component", 20, 310, 280, 90);
-k.reg = nuevo(d, "Registro en tienda" + NL + "[producto, conteo, devoluci\u00f3n]" + NL + "Valida y guarda en el TPS", "Component", "component", 330, 310, 280, 90);
+k.tab = nuevo(d, "Tableros" + NL + "[gerente, compras]" + NL + "KPIs, metas, modelos", "Component", "component", 20, 310, 280, 90);
+k.reg = nuevo(d, "Decisiones" + NL + "[aprobar, cambiar estado, medir]" + NL + "Valida y guarda en el TPS", "Component", "component", 330, 310, 280, 90);
 k.adm = nuevo(d, "Administraci\u00f3n" + NL + "[admin, admin/etl]" + NL + "Bit\u00e1cora y carga manual", "Component", "component", 640, 310, 260, 90);
-k.val = nuevo(d, "Validaci\u00f3n" + NL + "[seguridad.py]" + NL + "Rangos, motivos, b\u00fasqueda", "Component", "component", 640, 450, 260, 90);
+k.val = nuevo(d, "Validaci\u00f3n" + NL + "[seguridad.py]" + NL + "Decisi\u00f3n, estado y medici\u00f3n", "Component", "component", 640, 450, 260, 90);
 k.dat = nuevo(d, "Acceso a datos" + NL + "[Q() con cach\u00e9 de 10 min, pymssql]" + NL + "Consultas parametrizadas", "Component", "component", 330, 450, 280, 90);
 k.dw = nuevo(d, "Data Warehouse" + NL + "[SQL Server 2022]", "Component", "container", 200, 600, 200, 70);
 k.tps = nuevo(d, "Base TPS" + NL + "[SQL Server 2022]", "Component", "external system", 470, 600, 200, 70);
@@ -169,11 +169,11 @@ op(lim, "bloqueado(clave: str)", "bool"); op(lim, "fallo(clave: str)", "None"); 
 var ve = nuevo(d, "ValueError", "Class", "", 420, 40, 180, 60);
 var ei = nuevo(d, "EntradaInvalida", "Class", "", 420, 170, 180, 60);
 var mseg = nuevo(d, "seguridad", "Class", "module", 680, 40, 340, 230);
-attr(mseg, "MOTIVOS", "tuple[str]", "Public"); attr(mseg, "CABECERAS", "dict[str, str]", "Public"); attr(mseg, "USUARIOS_DEMO", "dict", "Public");
-op(mseg, "cargar_config(ruta_env, requeridas)", "dict"); op(mseg, "validar_conteo(d)", "tuple[int, int, int]"); op(mseg, "validar_devolucion(d)", "tuple[int, int, str]"); op(mseg, "validar_busqueda(q)", "str");
+attr(mseg, "ESTADOS_DECISION", "tuple[str]", "Public"); attr(mseg, "CABECERAS", "dict[str, str]", "Public"); attr(mseg, "USUARIOS_DEMO", "dict", "Public");
+op(mseg, "cargar_config(ruta_env, requeridas)", "dict"); op(mseg, "validar_decision(d)", "tuple"); op(mseg, "validar_estado(d)", "tuple[str, str]"); op(mseg, "validar_medicion(d)", "tuple[float, str]");
 var msrv = nuevo(d, "servidor", "Class", "module", 40, 300, 400, 230);
 attr(msrv, "app", "Flask", "Public"); attr(msrv, "INTENTOS", "LimiteIntentos", "Public"); attr(msrv, "CACHE", "dict", "Public");
-op(msrv, "Q(sql, params, name)", "DataFrame"); op(msrv, "db(name)", "Connection"); op(msrv, "rol(*permitidos)", "decorador"); op(msrv, "login()", "Response"); op(msrv, "conteo(u)", "Response"); op(msrv, "_csrf()", "Response | None");
+op(msrv, "Q(sql, params, name)", "DataFrame"); op(msrv, "db(name)", "Connection"); op(msrv, "rol(*permitidos)", "decorador"); op(msrv, "login()", "Response"); op(msrv, "nueva_decision(u)", "Response"); op(msrv, "_csrf()", "Response | None");
 con(ei, ve, "Generalization");
 var asc = con(msrv, lim, "Association", "INTENTOS"); mult(asc, "1", "1");
 con(msrv, mseg, "Dependency", "", "use");
@@ -223,19 +223,20 @@ msg(d, L[3], L[4], "fallo(ip)", 435, n++); msg(d, L[3], L[2], "401 {codigo, erro
 msg(d, L[3], L[4], "exito(ip)", 515, n++); msg(d, L[3], L[3], "crear sesi\u00f3n y token CSRF", 545, n++); msg(d, L[3], L[2], "200 {usuario, rol, csrf}", 575, n++);
 msg(d, L[2], L[1], "respuesta (HTTPS)", 615, n++);
 save(d, "uml_sec_login");
-// 6.2 Registrar conteo
-d = dia("SD2 Registrar conteo de inventario (CU04)", "Sequence");
-L = ll(d, [["Encargado de tienda","Actor"],[":SPA"],[":ServidorFlask"],[":seguridad"],[":TPS SQL Server"]], 600); n = 1;
-msg(d, L[0], L[1], "registrar(producto, stockSistema, stockContado)", 130, n++);
-msg(d, L[1], L[2], "POST /api/v1/conteo + X-CSRF-Token", 160, n++);
-msg(d, L[2], L[2], "_csrf() y @rol(encargado)", 190, n++);
-msg(d, L[2], L[3], "validar_conteo(datos)", 225, n++); msg(d, L[3], L[2], "(product_id, sistema, contado)", 255, n++);
-msg(d, L[2], L[4], "SELECT COUNT(*) FROM products_catalog WHERE product_id=%s", 290, n++); msg(d, L[4], L[2], "n", 320, n++);
-frag(d, 0, ["inv\u00e1lido", "v\u00e1lido"], 190, 359, 680, [34, 99]);
-msg(d, L[2], L[1], "400 {codigo, error}", 385, n++);
-msg(d, L[2], L[4], "INSERT INTO inventario_conteos (...)", 440, n++); msg(d, L[4], L[2], "ok", 470, n++); msg(d, L[2], L[1], "200 {ok, mensaje}", 505, n++);
-msg(d, L[1], L[0], "mostrar mensaje (aria-live)", 580, n++);
-save(d, "uml_sec_conteo");
+// 6.2 Aprobar y medir una decision
+d = dia("SD2 Aprobar y medir una decisi\u00f3n (CU04)", "Sequence");
+L = ll(d, [["Gerente general","Actor"],[":SPA"],[":ServidorFlask"],[":seguridad"],[":DataWarehouse"],[":TPS SQL Server"]], 640); n = 1;
+msg(d, L[0], L[1], "aprobar(alternativa, responsable, fecha, KPI, meta)", 130, n++);
+msg(d, L[1], L[2], "POST /api/v1/decisiones + X-CSRF-Token", 160, n++);
+msg(d, L[2], L[2], "_csrf() y @rol(gerente)", 190, n++);
+msg(d, L[2], L[3], "validar_decision(datos)", 225, n++); msg(d, L[3], L[2], "(alternativa, ..., meta)", 255, n++);
+frag(d, 0, ["inv\u00e1lido", "v\u00e1lido"], 280, 290, 720, [34, 99]);
+msg(d, L[2], L[1], "400 {codigo, error}", 315, n++);
+msg(d, L[2], L[4], "valor actual del KPI (\u00faltimo mes)", 370, n++); msg(d, L[4], L[2], "valor inicial", 400, n++);
+msg(d, L[2], L[5], "INSERT decisiones + evento Aprobada + medici\u00f3n inicial", 440, n++); msg(d, L[5], L[2], "decision_id", 470, n++);
+msg(d, L[2], L[1], "200 {ok, decision_id}", 505, n++);
+msg(d, L[1], L[0], "aparece en Seguimiento con su avance", 580, n++);
+save(d, "uml_sec_decision");
 // 6.3 Carga ETL
 d = dia("SD3 Ejecutar carga ETL (CU10)", "Sequence");
 L = ll(d, [["Administrador","Actor"],[":ServidorFlask"],[":ETL"],[":TPS SQL Server"],[":DataWarehouse"]], 640); n = 1;
@@ -303,13 +304,13 @@ save(d, "uml_est_sesion");
 // ============ 8. ACTIVIDAD (flujo principal, con carriles) ============
 pkg("08 Actividad"); d = dia("AC1 De la tienda a la decisi\u00f3n", "Activity");
 var sd = d.SwimlaneDef; sd.Orientation = 0;
-sd.Swimlanes.Add("Encargado de tienda", 210); sd.Swimlanes.Add("App web (Flask)", 210); sd.Swimlanes.Add("ETL", 400); sd.Swimlanes.Add("Gerente general", 230); d.Update();
+sd.Swimlanes.Add("Tienda (caja)", 210); sd.Swimlanes.Add("TPS (SQL Server)", 210); sd.Swimlanes.Add("ETL", 400); sd.Swimlanes.Add("Gerente general", 230); d.Update();
 function nd(n, t, l, tp, w, h){ return nuevo(d, n, t, "", l, tp, w, h); }
 var s0 = el(" ", "StateNode"); s0.Subtype = 100; s0.Update(); put(d, s0, 95, 50, 20, 20);
-var x1 = nd("Registrar conteo o devoluci\u00f3n", "Action", 25, 100, 170, 50);
-var x2 = nd("Validar CSRF, rol y datos", "Action", 230, 100, 170, 50);
+var x1 = nd("Registrar venta, conteo o devoluci\u00f3n", "Action", 25, 100, 170, 50);
+var x2 = nd("Validar restricciones del TPS", "Action", 230, 100, 170, 50);
 var dd1 = nd("", "Decision", 300, 180, 30, 30);
-var x3 = nd("Mostrar error al usuario", "Action", 25, 175, 170, 45);
+var x3 = nd("Avisar el error en caja", "Action", 25, 175, 170, 45);
 var x4 = nd("Guardar en el TPS", "Action", 230, 250, 170, 45);
 var x5 = nd("Extraer registros nuevos del TPS", "Action", 445, 250, 220, 45);
 var x6 = nd("Clasificar cada venta", "Action", 445, 320, 220, 45);
@@ -320,10 +321,11 @@ var mg = nd("", "MergeNode", 540, 575, 30, 30);
 var x9 = nd("Registrar la carga en etl_bitacora", "Action", 445, 640, 220, 45);
 var x10 = nd("Consultar KPIs y calidad de datos", "Action", 865, 640, 200, 45);
 var x11 = nd("Evaluar alternativas (matriz)", "Action", 865, 715, 200, 45);
-var ff = el(" ", "StateNode"); ff.Subtype = 101; ff.Update(); put(d, ff, 955, 795, 22, 22);
+var x12 = nd("Aprobar y medir la decisi\u00f3n", "Action", 865, 790, 200, 45);
+var ff = el(" ", "StateNode"); ff.Subtype = 101; ff.Update(); put(d, ff, 955, 865, 22, 22);
 function cf(a, b, g){ var c = con(a, b, "ControlFlow"); if (g){ c.TransitionGuard = g; c.Update(); } }
 cf(s0, x1); cf(x1, x2); cf(x2, dd1); cf(dd1, x3, "inv\u00e1lido"); cf(dd1, x4, "v\u00e1lido"); cf(x3, x1); cf(x4, x5, "pr\u00f3xima carga");
-cf(x5, x6); cf(x6, dd2); cf(dd2, x7, "regla de rechazo"); cf(dd2, x8, "referencias v\u00e1lidas"); cf(x7, mg); cf(x8, mg); cf(mg, x9); cf(x9, x10); cf(x10, x11); cf(x11, ff);
+cf(x5, x6); cf(x6, dd2); cf(dd2, x7, "regla de rechazo"); cf(dd2, x8, "referencias v\u00e1lidas"); cf(x7, mg); cf(x8, mg); cf(mg, x9); cf(x9, x10); cf(x10, x11); cf(x11, x12); cf(x12, ff);
 save(d, "uml_actividad_etl");
 
 // ============ 9. COMPONENTES E INTERFACES ============
