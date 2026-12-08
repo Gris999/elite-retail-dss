@@ -45,7 +45,7 @@
 \newgeometry{left=3.2cm,right=2.4cm,top=2.2cm,bottom=3.4cm}\centering
 {\large\bfseries UNIVERSIDAD AUTÓNOMA GABRIEL RENÉ MORENO\\[2pt] FACULTAD DE INGENIERÍA EN CIENCIAS DE LA\\[2pt] COMPUTACIÓN Y TELECOMUNICACIONES}\\[14pt]
 \includegraphics[width=4.6cm]{logo_ficct.png}\\[18pt]
-{\large\bfseries\MakeUppercase{Guía del proyecto: todo lo que hicimos y cómo funciona}}\\[6pt]
+{\large\bfseries\MakeUppercase{Guía de estudio: el problema, la solución y todo lo que hicimos}}\\[6pt]
 {\normalsize\bfseries\color{acento} Documento interno del grupo}\\[22pt]
 \arrayrulecolor{tinta}\setlength{\arrayrulewidth}{0.6pt}
 \begin{tabular}{|>{\columncolor{crema}}p{3.2cm}|p{9.2cm}|}\hline
@@ -63,377 +63,32 @@
 \end{titlepage}
 
 \tableofcontents
-\chapter*{Cómo leer esta guía}\addcontentsline{toc}{chapter}{CÓMO LEER ESTA GUÍA}
-Esta guía explica, en palabras simples, todo lo que construimos para el Proyecto Integrador de Elite Retail UK: de dónde salen los datos, qué hace cada programa, qué significa cada gráfico y cada pantalla, qué normas seguimos y por qué. Cada vez que aparece una palabra técnica, se explica en el momento y además está en el glosario (capítulo 2).
+\chapter*{Cómo usar esta guía}\addcontentsline{toc}{chapter}{CÓMO USAR ESTA GUÍA}
+Esta guía es para estudiar antes de la defensa. Cuenta todo el proyecto en palabras simples: cuál era el problema, qué construimos, cómo se usa el sistema en la web y en el iPhone, qué hicimos con inteligencia artificial y cómo está armado el informe punto por punto. Cuando aparece una palabra técnica, se explica en ese momento; al final hay un glosario.
 
-\caja{Idea central en una frase: la empresa tenía muchos datos de ventas pero no podía usarlos para decidir. Construimos un sistema que los junta, los limpia, los analiza y le muestra a cada persona solo lo que necesita para decidir; y después mide si la decisión funcionó.}
-\chapter[EL PROYECTO EN SIMPLE]{El proyecto en simple}
-\section{La empresa}
-Elite Retail UK es una cadena de tiendas del Reino Unido: 20 tiendas, 2.000 productos en 10 categorías, 100 proveedores, 500 empleados y unos 100.000 clientes. En 2025 hizo 1.000.000 de ventas por £ 8.621.562.381 (libras esterlinas).
+\caja{En una frase: Elite Retail tenía un millón de ventas registradas pero no podía usarlas para decidir. Hicimos un sistema que junta y limpia esos datos, los analiza, compara alternativas con dinero real y le muestra al gerente, en la web o en el iPhone, qué le conviene hacer.}
+\chapter[EL PROBLEMA]{El problema}
+Elite Retail UK es una cadena de 20 tiendas en el Reino Unido. En 2025 vendió £ 8.621.562.381 en 1.000.000 ventas, a 99.996 clientes, con un margen del 74,8 \%. Tenía muchos datos, pero guardados en un sistema hecho para registrar ventas, no para analizarlas. Los gerentes decidían con planillas sueltas y sin saber si los números eran confiables.
 
-\section{Qué nos dio el docente}
-\begin{itemize}
-\item La plantilla del Proyecto Integrador (6 fases que debe tener el trabajo).
-\item Un script de base de datos (DW\_Elite\_Retail\_Destino.sql) con el diseño de un «almacén de datos» vacío.
-\item El dataset oficial del caso (Kaggle): 1 millón de ventas reales del 2025 de la empresa, ya generadas.
-\end{itemize}
-\section{El problema que encontramos}
-1) El almacén de datos estaba diseñado pero vacío: nadie había programado cómo llenarlo. 2) Los datos de ventas tienen errores: el 96,2 \% de las ventas tiene al menos un problema (por ejemplo, el 95,0 \% la registró un empleado de otra tienda). Sin datos confiables, la gerencia no puede medir nada.
-
-\section{Lo que construimos}
-\begin{table}[H]\centering\small
-\caption{Las piezas del sistema}
-\begin{tabularx}{\linewidth}{lX}
-\toprule
-\textbf{Pieza} & \textbf{Para qué sirve} \\
-\midrule
-Carga de datos (ETL) & cada noche copia las ventas nuevas al almacén de datos, revisa errores y deja registro \\
-Almacén de datos (Data Warehouse) & base de datos ordenada para analizar, con el diseño del docente + mejoras \\
-Análisis estadístico & regresiones, segmentación de clientes, escenarios, optimización y matriz de decisión \\
-Modelos de IA & pronóstico de ventas, riesgo de que un cliente se vaya y ventas raras (anomalías) \\
-Aplicación web por rol & cada persona que decide (gerente, compras, administrador) ve solo lo suyo \\
-Registro de decisiones & el gerente aprueba una decisión y el sistema mide si funcionó \\
-App para iPhone & lo mismo que la web, hecha especialmente para el celular \\
-UMA & asistente con IA: se le pregunta por chat o por voz y responde con los datos reales \\
-\bottomrule
-\end{tabularx}
-\end{table}
-\chapter[GLOSARIO: LAS PALABRAS TÉCNICAS, EXPLICADAS]{Glosario: las palabras técnicas, explicadas}
-\begin{itemize}
-\item \textbf{WebGL}: la forma en que el navegador dibuja en 3D usando la tarjeta gráfica (así se ve UMA en la web).
-\item \textbf{Raymarching / SDF}: técnica 3D: por cada píxel se lanza un rayo y una fórmula de distancia dice dónde está la figura. La usamos para UMA.
-\item \textbf{TPS (sistema transaccional)}: el sistema que registra cada venta en el momento (como las cajas registradoras). Está hecho para guardar rápido, no para analizar.
-\item \textbf{Data Warehouse (DW, almacén de datos)}: una copia ordenada de los datos, pensada para analizar y comparar en el tiempo.
-\item \textbf{ETL}: Extraer (sacar los datos del TPS), Transformar (limpiar y revisar) y Cargar (guardarlos en el DW). Es el «camión» que lleva los datos de un lado al otro.
-\item \textbf{Modelo estrella}: forma de ordenar el DW: una tabla central de «hechos» (las ventas) rodeada de tablas de «dimensiones» (tiempo, tienda, producto, cliente...). Dibujado parece una estrella.
-\item \textbf{Hecho}: lo que se mide: cantidad vendida, precio, costo, margen.
-\item \textbf{Dimensión}: desde dónde se mira el hecho: por mes, por tienda, por producto, por cliente.
-\item \textbf{KPI (indicador clave)}: un número que resume si algo va bien o mal, por ejemplo «ventas del mes» o «margen \%».
-\item \textbf{Margen bruto}: lo que queda de cada venta después de pagar el costo del producto: (precio − costo) / precio.
-\item \textbf{Ticket promedio}: cuánto gasta en promedio cada compra: ventas / número de compras.
-\item \textbf{Regresión}: técnica estadística que mide si una cosa (por ejemplo el tamaño de la tienda) explica otra (las ventas).
-\item \textbf{R² (R cuadrado)}: de 0 a 1: qué parte de los cambios se explica con el modelo. 0,73 = explica el 73 \%.
-\item \textbf{p (valor p)}: qué tan probable es que el resultado sea casualidad. Si p < 0,05 decimos que la relación es real («significativa»).
-\item \textbf{Elasticidad (β)}: cuánto cambian las ventas si cambia el precio un 1 \%. Cerca de 0 = el precio casi no influye.
-\item \textbf{RFM}: segmentar clientes por Recencia (hace cuánto compró), Frecuencia (cuántas veces) y Monto (cuánto gastó).
-\item \textbf{CLV}: valor de vida del cliente: cuánto dinero deja un cliente durante todo el tiempo que compra.
-\item \textbf{Pareto (80/20)}: comprobar si pocos productos o clientes hacen la mayoría de las ventas.
-\item \textbf{Programación lineal}: método matemático para repartir un presupuesto de la mejor forma posible respetando reglas (como Solver de Excel).
-\item \textbf{Matriz multicriterio}: tabla que puntúa cada alternativa según varios criterios con pesos (aquí: 50 \% rentabilidad, 25 \% riesgo, 25 \% facilidad).
-\item \textbf{ROI}: retorno de la inversión: cuánto se gana por cada libra invertida.
-\item \textbf{API}: la «ventanilla» del servidor: la web y el iPhone le piden datos por internet y el servidor responde en formato JSON.
-\item \textbf{JSON}: formato de texto para enviar datos entre programas.
-\item \textbf{Rol}: tipo de usuario (gerente, compras, administrador). Cada rol tiene permisos distintos. Solo hay roles que deciden: vender o contar inventario se hace en el TPS de la tienda.
-\item \textbf{HTTPS}: conexión cifrada: nadie en la red puede leer lo que se envía.
-\item \textbf{CSRF}: ataque donde otra página intenta hacer acciones en tu nombre. Lo bloqueamos con un código secreto (token) en cada escritura.
-\item \textbf{CSP}: regla del navegador que solo deja ejecutar el código de nuestra app, nada inyectado desde afuera.
-\item \textbf{Hash de contraseña}: las contraseñas se guardan transformadas de forma irreversible: ni nosotros podemos leerlas.
-\item \textbf{Mínimo privilegio}: cada programa tiene solo los permisos que necesita. La app no puede borrar tablas ni ver datos personales.
-\item \textbf{Docker}: programa que empaqueta cada parte (base de datos, app, servidor web) en «contenedores» que funcionan igual en cualquier computadora.
-\item \textbf{Caddy}: servidor web que pone el HTTPS delante de nuestra app.
-\item \textbf{Cron}: programador de tareas: ejecuta la carga de datos todas las noches a las 02:00.
-\item \textbf{Idempotente}: que se puede repetir sin efectos dobles: si la carga corre dos veces, no duplica ventas.
-\item \textbf{Bitácora (log)}: registro de cada carga: cuándo empezó, cuándo terminó, si salió bien y cuántas filas cargó.
-\item \textbf{LLM}: modelo de lenguaje (como Gemini o ChatGPT): entiende preguntas escritas o habladas.
-\item \textbf{Herramientas (tool-calling)}: funciones del servidor que el LLM puede usar para traer datos reales en vez de inventarlos.
-\item \textbf{Ollama}: programa para correr un LLM en la propia computadora, sin internet.
-\item \textbf{AUC}: nota de 0,5 a 1 de un modelo que clasifica: 0,5 = adivina al azar, 1 = perfecto.
-\item \textbf{Isolation Forest}: modelo de IA que encuentra datos «raros» que no se parecen al resto.
-\item \textbf{Gradient Boosting}: modelo de IA que combina muchos árboles de decisión pequeños para predecir.
-\item \textbf{SwiftUI}: el lenguaje y herramientas de Apple para hacer apps de iPhone.
-\item \textbf{UML}: lenguaje de diagramas estándar para dibujar sistemas (casos de uso, secuencia, clases...).
-\item \textbf{WCAG}: norma de accesibilidad: que la app la puedan usar personas con discapacidad (contraste, teclado, lector de pantalla).
-\item \textbf{RTO / RPO}: RTO = en cuánto tiempo volvemos a funcionar tras una falla (4 h). RPO = cuántos datos podemos perder como máximo (24 h).
-\end{itemize}
-\chapter[DE DÓNDE SALEN LOS DATOS]{De dónde salen los datos}
-No tenemos cajas registradoras reales. El dataset del docente simula lo que las cajas habrían registrado durante 2025. Lo cargamos en una base llamada TPS\_Elite\_Retail, que hace de «sistema de ventas» de la empresa. A partir de ahí, todo funciona como en una empresa de verdad:
-
-\begin{enumerate}
-\item Cajas (fuera del proyecto) → registran cada venta en el TPS.
-\item Cada noche a las 02:00 el cron ejecuta el ETL.
-\item El ETL copia solo las ventas nuevas al Data Warehouse, revisa errores y anota todo en la bitácora.
-\item La web, el iPhone y UMA leen del Data Warehouse.
-\item Lo único que se escribe desde la app: las decisiones del gerente (aprobar, cambiar estado y medir). Ventas, conteos y devoluciones los registra el TPS de la tienda y la próxima carga los lleva al DW.
-\end{enumerate}
-\begin{figure}[H]\centering
-\includegraphics[width=0.95\linewidth]{diag_arquitectura.png}
-\caption{Arquitectura: TPS → ETL → Data Warehouse → aplicación → decisión}
-\end{figure}
-\caja{Si en la defensa preguntan «¿y dónde está el sistema de ventas?»: el TPS es la base TPS\_Elite\_Retail, cargada con el dataset oficial. En una empresa real, las cajas escribirían ahí; nuestro sistema empieza desde ese punto.}
-\chapter[LA BASE DE DATOS]{La base de datos}
-\section{Dos bases: TPS y Data Warehouse}
-\begin{table}[H]\centering\small
-\begin{tabularx}{\linewidth}{llX}
-\toprule
-\textbf{Base} & \textbf{Qué guarda} & \textbf{Quién escribe} \\
-\midrule
-TPS\_Elite\_Retail & las ventas como las registraría la caja, más conteos, devoluciones y decisiones & la carga inicial, el TPS de la tienda y la app (solo decisiones) \\
-DW\_Elite\_Retail\_Destino & las ventas ordenadas en modelo estrella, listas para analizar & solo el ETL \\
-\bottomrule
-\end{tabularx}
-\end{table}
-\section{El modelo estrella}
-\begin{figure}[H]\centering
-\includegraphics[width=0.8\linewidth]{diag_estrella.png}
-\caption{Modelo estrella: la venta en el centro y las dimensiones alrededor}
-\end{figure}
-Respetamos íntegro el diseño del docente y le agregamos (sql/02\_mejoras\_propuestas.sql): fecha diaria, inventario, devoluciones, metas, bitácora del ETL, tabla de rechazos y vistas sin datos personales.
-
-\section{Los scripts SQL}
+\section{Lo que encontramos al revisar los datos}
 \begin{table}[H]\centering\small
 \begin{tabularx}{\linewidth}{lX}
 \toprule
-\textbf{Archivo} & \textbf{Qué hace} \\
+\textbf{Hallazgo} & \textbf{Qué significa} \\
 \midrule
-01\_DW\_Elite\_Retail\_Destino\_original.sql & diseño original del docente, sin cambios \\
-02\_mejoras\_propuestas.sql & las tablas y vistas que agregamos \\
-03\_usuario\_app.sql & usuarios de la base con mínimo privilegio (app\_elite y etl\_elite) \\
-04\_decisiones.sql & tablas del registro de decisiones con su historial \\
+96,2 \% de las ventas con algún error & casi todas las ventas tienen algo raro: vendedor de otra tienda, venta antes del alta del cliente o producto inactivo \\
+95,0 \% vendidas por empleados de otra tienda & el sistema no controla quién vende en cada tienda \\
+10,8 \% de la venta en productos inactivos & se venden productos que figuran como dados de baja \\
+20.679 clientes en riesgo & eran buenos clientes y dejaron de venir; valen el 25,0 \% de la venta \\
+El tamaño de la tienda no explica la venta & tener más metros cuadrados no hace vender más \\
 \bottomrule
 \end{tabularx}
 \end{table}
-\chapter[LA CARGA DE DATOS (ETL)]{La carga de datos (ETL)}
-Programa: etl/etl\_elite\_retail.py. Se ejecuta solo cada noche (etl/crontab.txt) o con el botón «Ejecutar carga ahora» del administrador.
+La pregunta del proyecto fue: ¿cómo ayudamos a quien decide a usar estos datos para elegir bien en qué invertir, a qué clientes cuidar y qué corregir?
 
-\begin{itemize}
-\item Extrae solo las ventas nuevas (compara el número de transacción): por eso es incremental.
-\item Rechaza las filas imposibles (cantidad 0 o negativa, producto o tienda inexistente) y las guarda en etl\_rechazos con el motivo.
-\item Marca como ADVERTENCIA las filas sospechosas pero posibles (por ejemplo, empleado de otra tienda): se cargan igual para no perder ventas, pero quedan señaladas.
-\item Anota cada carga en etl\_bitacora: inicio, fin, estado OK/ERROR y filas.
-\item Resultado real: 1.000.000 de ventas cargadas en unos 33 segundos, 0 rechazadas, 1,2 millones de advertencias. Si corre otra vez: 0 filas nuevas (no duplica).
-\end{itemize}
-\section{Los problemas de calidad que encontró}
-\begin{table}[H]\centering\small
-\caption{Alertas de calidad}
-\begin{tabularx}{\linewidth}{Xlr}
-\toprule
-\textbf{Problema} & \textbf{Tabla} & \textbf{\%} \\
-\midrule
-Empleado de otra tienda registró la venta & sales\_raw\_oltp & 95,0 \% \\
-Venta anterior al registro del cliente & sales\_raw\_oltp & 14,4 \% \\
-Venta de producto inactivo & sales\_raw\_oltp & 10,6 \% \\
-Email repetido en otro cliente & customers\_master & 24,0 \% \\
-Gerente (manager\_id) no existe en staff\_records & store\_locations & 100,0 \% \\
-\bottomrule
-\end{tabularx}
-\end{table}
-\begin{figure}[H]\centering
-\includegraphics[width=0.75\linewidth]{05_calidad.png}
-\caption{Gráfico de calidad: porcentaje de registros con cada problema}
-\end{figure}
-Cómo leer el gráfico: cada barra es un tipo de error y su largo es el porcentaje de registros afectados. La barra más larga (empleado de otra tienda, 95 \%) muestra que no se puede saber qué vendedor vendió qué.
+\chapter[LA SOLUCIÓN: UN DSS]{La solución: un DSS}
+DSS significa Sistema de Soporte a la Toma de Decisiones. No decide solo: ordena los datos, prueba alternativas y le muestra a la persona cuál conviene y por qué. La decisión final la toma el gerente. Seguimos el modelo clásico de Sprague, que dice que un DSS tiene cuatro partes:
 
-\chapter[EL ANÁLISIS Y QUÉ SIGNIFICA CADA GRÁFICO]{El análisis y qué significa cada gráfico}
-Programa: analisis/analisis.py. Lee el DW y guarda todos los resultados en analisis/resultados.json y los gráficos en analisis/graficos/.
-
-\section{Ventas mensuales}
-\begin{figure}[H]\centering
-\includegraphics[width=0.8\linewidth]{01_ventas_mensuales.png}
-\caption{Ventas de cada mes de 2025}
-\end{figure}
-Cada barra es un mes. Son casi iguales: varían solo 3,0 \% y el segundo semestre creció 1,0 \%. En una tienda real esperaríamos picos (Navidad). Conclusión: ventas muy estables (dataset sintético).
-
-\section{Ventas por metro cuadrado de cada tienda}
-\begin{figure}[H]\centering
-\includegraphics[width=0.8\linewidth]{02_tiendas_m2.png}
-\caption{Venta por m² de cada tienda}
-\end{figure}
-Cuánto vende cada tienda por cada m² de espacio. Va de £ 28.925 a £ 209.594: las tiendas grandes desaprovechan espacio.
-
-\section{Categorías}
-\begin{figure}[H]\centering
-\includegraphics[width=0.8\linewidth]{03_categorias.png}
-\caption{Ventas y margen por categoría}
-\end{figure}
-Compara las 10 categorías de productos. Sirve a Compras para decidir dónde poner el presupuesto de promoción.
-
-\section{Tamaño de la tienda contra sus ventas (regresión 1)}
-\begin{figure}[H]\centering
-\includegraphics[width=0.7\linewidth]{04_tamano_vs_ventas.png}
-\caption{Cada punto es una tienda: tamaño (m²) contra ventas}
-\end{figure}
-Si las tiendas grandes vendieran más, los puntos subirían hacia la derecha. No pasa: la línea es casi plana. La regresión lo confirma: p = 0,573 (mayor que 0,05), así que el tamaño no explica las ventas. El R² de 0,732 viene solo del mes. Decisión: no agrandar tiendas; revisar las grandes con poca venta por m².
-
-\section{Precio contra unidades (regresión 2)}
-Por producto, ¿se vende menos si es más caro? Elasticidad -0,0 con p = 0,999: el precio casi no cambia cuánto se vende. Decisión: probar precios en pocas tiendas antes de cambiarlos.
-
-\section{Ventas por día (regresión 3)}
-¿Hay días de la semana que venden más? R² = 0,072 y p = 0,0672: no. Decisión: personal parejo toda la semana.
-
-\section{Segmentos de clientes (RFM)}
-\begin{figure}[H]\centering
-\includegraphics[width=0.7\linewidth]{06_rfm.png}
-\caption{Porcentaje de ventas de cada grupo de clientes}
-\end{figure}
-\begin{table}[H]\centering\small
-\begin{tabularx}{\linewidth}{lrrX}
-\toprule
-\textbf{Grupo} & \textbf{Clientes} & \textbf{\% ventas} & \textbf{Qué hacer} \\
-\midrule
-Campeones & 24.516 & 33,0 \% & VIP y preventas \\
-En riesgo (eran buenos) & 20.679 & 25,0 \% & llamada + descuento \\
-Nuevos / prometedores & 20.679 & 16,0 \% & incentivo a la 2.ª compra \\
-Necesitan atención & 17.300 & 14,0 \% & correo con novedades \\
-Perdidos & 16.822 & 12,0 \% & campaña masiva barata \\
-\bottomrule
-\end{tabularx}
-\end{table}
-\section{Matriz de alternativas}
-\begin{figure}[H]\centering
-\includegraphics[width=0.8\linewidth]{07_alternativas.png}
-\caption{Prioridad de cada alternativa de decisión}
-\end{figure}
-Cada barra es una decisión posible con su puntaje (1 a 5). Gana «Validar en caja empleado + tienda + producto activo» porque es rentable, de bajo riesgo, fácil, y arregla la causa raíz: sin datos confiables no se puede medir ninguna otra decisión.
-
-\section{Escenario y optimización}
-Escenario: si los 3 proveedores principales suben 10 \% su costo, el margen cae poco porque las compras están muy repartidas (100 proveedores en 86 países). Optimización: repartir £ 500.000 de promoción entre categorías con programación lineal da £ 255.400 de margen neto, frente a £ 247.600 repartiendo igual.
-
-\section{Diagrama de Ishikawa}
-\begin{figure}[H]\centering
-\includegraphics[width=0.95\linewidth]{diag_ishikawa.png}
-\caption{Causa-efecto: por qué la empresa no puede decidir con datos}
-\end{figure}
-Se lee de derecha a izquierda: el problema está en la «cabeza» del pescado y cada espina es un tipo de causa (datos, tecnología, procesos, gestión, legal, personas).
-
-\chapter[LOS MODELOS DE INTELIGENCIA ARTIFICIAL]{Los modelos de inteligencia artificial}
-Programa: analisis/ia\_entrenar.py → analisis/ia\_resultados.json. Los entrenamos nosotros con scikit-learn (librería de Python).
-
-\begin{itemize}
-\item \textbf{Pronóstico de ventas}: nivel del último año × índice estacional aprendido de un minorista real del Reino Unido (UCI). Error 16,5 \% frente a 24,5 \% de repetir el último mes. Sirve para planificar compras y personal.
-\item \textbf{Riesgo de abandono}: Gradient Boosting (scikit-learn) con rasgos RFM en percentiles. Con clientes reales logra AUC 0,796 (bueno). Con los datos de Elite da AUC 0,5 (azar), porque el dataset es sintético: por eso en la app aparece como EXPERIMENTAL. Esto también es un hallazgo honesto.
-\item \textbf{Anomalías}: Isolation Forest (scikit-learn), 0,5 \% de líneas más raras. Revisó 1.000.000 líneas y marcó 4.991 como raras (£ 25.847.804). Sirve para auditar ventas sospechosas.
-\end{itemize}
-\chapter[LA APLICACIÓN WEB, PANTALLA POR PANTALLA]{La aplicación web, pantalla por pantalla}
-Programa: app/servidor.py (Flask, Python) y la interfaz en app/static (HTML, CSS y JavaScript). Se entra con usuario y contraseña; según el rol se ven pestañas distintas.
-
-\begin{table}[H]\centering\small
-\caption{Qué ve cada rol}
-\begin{tabularx}{\linewidth}{llXX}
-\toprule
-\textbf{Rol} & \textbf{Nivel} & \textbf{Pestañas} & \textbf{Qué decide} \\
-\midrule
-Compras & táctico & Proveedores, Precios & a quién comprar, qué promocionar \\
-Gerente & estratégico & Resumen, Clientes, Decisiones, Análisis, Calidad de datos & en qué invertir y si funcionó \\
-Administrador & técnico & Estado del sistema & si la carga funcionó y relanzarla \\
-\bottomrule
-\end{tabularx}
-\end{table}
-\section{Resumen}
-\begin{figure}[H]\centering
-\includegraphics[width=0.88\linewidth]{web_resumen.jpg}
-\caption{Pantalla Resumen (gerente)}
-\end{figure}
-La tarjeta naranja es la cifra principal (ventas del año) con una mini curva de los meses. Al lado: margen, clientes y ticket. El gráfico de barras compara cada mes con la meta (línea punteada). A la derecha, las decisiones prioritarias.
-
-\section{Clientes}
-\begin{figure}[H]\centering
-\includegraphics[width=0.88\linewidth]{web_clientes.jpg}
-\caption{Pantalla Clientes (gerente)}
-\end{figure}
-Clientes que vuelven, valor de un cliente (CLV), gasto anual y frecuencia. La dona muestra qué parte de las ventas hace cada grupo RFM y la lista dice qué hacer con cada uno.
-
-\section{Decisiones}
-\begin{figure}[H]\centering
-\includegraphics[width=0.88\linewidth]{web_decisiones.jpg}
-\caption{Pantalla Decisiones (gerente)}
-\end{figure}
-Arriba: cuántas decisiones están en seguimiento, por decidir y cerradas. Los 4 pasos explican el flujo. Cada decisión muestra el indicador, la meta, el avance y los botones según su estado.
-
-\section{Análisis}
-\begin{figure}[H]\centering
-\includegraphics[width=0.88\linewidth]{web_analisis.jpg}
-\caption{Pantalla Análisis (gerente)}
-\end{figure}
-Las regresiones contadas como preguntas: ¿tiendas grandes venden más? No. ¿El precio cambia las ventas? Casi no. ¿Hay días de más venta? No. Debajo, la venta por m² de cada tienda.
-
-\section{Calidad de datos}
-\begin{figure}[H]\centering
-\includegraphics[width=0.88\linewidth]{web_calidad.jpg}
-\caption{Pantalla Calidad de datos (gerente)}
-\end{figure}
-Porcentaje de ventas con alguna alerta, tipos de alerta y ventas descartadas (0: ninguna se pierde). Cada barra es un problema y su porcentaje.
-
-\section{Detalles de diseño}
-\begin{itemize}
-\item Cada pantalla dice de cuándo son los datos («Datos al 5 dic 2026, 19:18»).
-\item Números con coma decimal y fechas legibles.
-\item Lo técnico (R², p, tablas) queda plegado en «Detalle técnico».
-\item Modo oscuro automático si el equipo lo usa.
-\item Accesible (WCAG 2.1 AA): se usa con teclado, con lector de pantalla y con buen contraste.
-\item Si una pantalla falla, aparece «Reintentar».
-\end{itemize}
-\chapter[EL REGISTRO DE DECISIONES]{El registro de decisiones}
-Es lo que convierte el tablero en un sistema de soporte a decisiones completo: analizar → decidir → ejecutar → medir.
-
-\begin{enumerate}
-\item Paso 1 · Elegir: el gerente ve las alternativas ordenadas por prioridad.
-\item Paso 2 · Aprobar: asigna responsable, fecha límite, indicador (ventas del mes, margen \% o ticket) y meta. El sistema guarda el valor inicial.
-\item Paso 3 · Medir: el avance se calcula solo con el DW o se ingresa una medición manual.
-\item Paso 4 · Cerrar: Terminar (Hecha) o Descartar con motivo. Todo queda en el historial.
-\end{enumerate}
-\[ \text{avance} = \frac{\text{valor actual} - \text{valor inicial}}{\text{meta} - \text{valor inicial}} \times 100 \]
-Ejemplo: margen inicial 74,8 \%, meta 76 \%, actual 75,4 \% → avance = (75,4 − 74,8) / (76 − 74,8) = 50 \%. Si el indicador empeora, el avance es negativo y la app dice «Empeoró».
-
-\chapter[LA APP PARA IPHONE]{La app para iPhone}
-Carpeta ios/. Hecha en SwiftUI (nativa, no es la web metida en el teléfono). Nombre visible: «Elite Retail»; UMA es la asistente que vive dentro.
-
-\begin{figure}[H]\centering\includegraphics[width=0.24\linewidth]{ios_resumen.jpg}\hfill\includegraphics[width=0.24\linewidth]{ios_decisiones.jpg}\hfill\includegraphics[width=0.24\linewidth]{ios_analisis.jpg}\hfill\includegraphics[width=0.24\linewidth]{ios_calidad.jpg}\caption{App iPhone: Resumen, Decisiones, Análisis y Calidad}\end{figure}
-\begin{itemize}
-\item Mismas pestañas por rol que la web, con gráficos de Swift Charts.
-\item Botón «Exportar a Excel»: genera un archivo CSV con todas las tablas de la pestaña.
-\item UMA en 3D flota abajo a la derecha: tócala y se abre el chat.
-\item Al abrir busca sola el servidor (Wi-Fi o hotspot del iPhone) en 3 segundos.
-\item Contraseña guardada en el Llavero de iOS (seguro).
-\item Conexión HTTPS que solo confía en el certificado de nuestro servidor (pinning).
-\item Siri: «Pregúntale a UMA en Elite Retail».
-\item Decisiones pide confirmación antes de cambiar el estado y un motivo al descartar.
-\end{itemize}
-\chapter[UMA, LA ASISTENTE CON IA]{UMA, la asistente con IA}
-Programa: app/uma.py. UMA entiende preguntas escritas o habladas («¿cuánto vendí este mes?») y responde con los datos reales.
-
-\begin{itemize}
-\item Usa un LLM: Gemini por internet; si no hay internet, un modelo local con Ollama.
-\item No inventa números: llama a «herramientas» del servidor que consultan el DW.
-\item Cada rol solo puede usar sus herramientas (compras no puede preguntar por los clientes en riesgo del gerente).
-\item Límite de 20 preguntas por minuto para evitar abusos.
-\item Habla en voz alta y tiene avatar 3D que reacciona (escucha, piensa, habla).
-\end{itemize}
-\section{Cómo hicimos a UMA en 3D}
-\begin{itemize}
-\item \textbf{Web: WebGL + raymarching}: el navegador dibuja en 3D con la tarjeta gráfica. Por cada píxel se lanza un rayo que avanza a saltos; una fórmula (SDF) dice qué tan lejos está la cabeza, el visor, los ojos o el aro. Cuando llega a casi cero, pinta ese punto con luz y brillo. No usamos librerías de afuera.
-\item \textbf{iPhone: SceneKit}: el motor 3D de Apple. UMA está armada con piezas (esferas, cápsulas, cilindros y un toroide) con materiales que reflejan la luz como objetos reales (PBR).
-\item \textbf{Animación por estados}: lista: mira a los lados; escucha: late; piensa: mueve la cabeza; habla: mueve la boca. Siempre parpadea.
-\item \textbf{Respaldo}: si la computadora no puede dibujar 3D, sale la cara plana de antes, así nunca se rompe.
-\end{itemize}
-\chapter[SEGURIDAD]{Seguridad}
-\begin{table}[H]\centering\small
-\caption{Medidas de seguridad}
-\begin{tabularx}{\linewidth}{lX}
-\toprule
-\textbf{Medida} & \textbf{Qué evita} \\
-\midrule
-Login con contraseña con hash y límite de 5 intentos & que adivinen contraseñas \\
-Roles sin herencia & que alguien vea lo que no le corresponde \\
-Usuario de base de mínimo privilegio & que un error o ataque borre tablas o lea datos personales \\
-HTTPS con Caddy & que lean los datos en la red \\
-Token CSRF & que otra página haga acciones en tu nombre \\
-CSP estricta y escape de HTML & que inyecten código (XSS) \\
-Validación de entradas & datos imposibles (negativos, fechas falsas, infinito) \\
-Secretos en .env, fuera de Git & que se filtren contraseñas y claves \\
-\bottomrule
-\end{tabularx}
-\end{table}
-Referencias: OWASP ASVS nivel 1 (lista de controles de seguridad web) e ISO/IEC 25010 (calidad del software).
-
-\chapter[LA TEORÍA: ¿QUÉ ES UN DSS?]{La teoría: ¿qué es un DSS?}
-Un DSS (sistema de soporte a decisiones) ayuda a una persona a decidir cuando el problema no tiene una receta fija (semiestructurado). No decide solo: da datos, alternativas y una recomendación. Estas son las tres ideas que el profe puede preguntar:
-
-\begin{itemize}
-\item \textbf{Gorry y Scott Morton}: ordenan las decisiones por nivel (operativo, táctico, estratégico) y por estructura. El DSS sirve en las semiestructuradas de los niveles táctico y estratégico. Por eso solo tenemos gerente, compras y admin: vender o contar inventario es operativo y lo hace el TPS.
-\item \textbf{Simon: las fases de una decisión}: inteligencia (ver el problema: Fases 1 y 2), diseño (crear alternativas: Fases 3 y 4), elección (escoger: Fase 5) e implementación (aplicar y medir: Fase 6 y el registro de decisiones).
-\item \textbf{Sprague: las partes de un DSS}: base de datos (nuestro Data Warehouse), base de modelos (regresiones, matriz, optimización, IA) e interfaz (web, iPhone, UMA). Hoy se suma una base de conocimiento: UMA.
-\item \textbf{Tipo de DSS (Power)}: el nuestro es orientado a datos y a modelos, con una parte orientada al conocimiento (UMA).
-\end{itemize}
 \begin{figure}[H]\centering
 \begin{tikzpicture}[font=\small, >=stealth,
   comp/.style={draw=acento, line width=0.9pt, fill=crema!45, rounded corners=4pt, align=center, minimum width=4.4cm, minimum height=1.7cm, inner sep=5pt},
@@ -450,71 +105,230 @@ Un DSS (sistema de soporte a decisiones) ayuda a una persona a decidir cuando el
 \draw[flecha] (kb.south) -- (kb.south |- ui.north);
 \draw[<->, line width=0.9pt, color=tinta!80] (ui.south) -- node[right, font=\footnotesize, text=tinta!70]{pregunta y recibe alternativas} (us.north);
 \end{tikzpicture}
-\caption{Las partes de un DSS en nuestro proyecto}\end{figure}
-\chapter[METODOLOGÍAS Y NORMAS QUE USAMOS]{Metodologías y normas que usamos}
+\caption{Las cuatro partes de nuestro DSS}\end{figure}
 \begin{itemize}
-\item \textbf{Kimball}: método para construir el Data Warehouse en modelo estrella, paso a paso.
-\item \textbf{CRISP-DM}: 6 pasos para proyectos de análisis de datos: negocio, datos, preparación, modelado, evaluación y despliegue.
-\item \textbf{Scrum}: forma de organizar el trabajo en sprints (bloques de 2 semanas) con una lista priorizada de tareas.
-\item \textbf{UML 2.5}: diagramas estándar del sistema.
-\item \textbf{ISO/IEC/IEEE 29148}: cómo escribir los requisitos del software (tabla de requisitos en la Fase 1); es la norma que reemplazó a la IEEE 830.
-\item \textbf{ISO 22301}: plan de continuidad: qué hacer si algo falla (Anexo B del informe).
-\item \textbf{OWASP ASVS}: controles de seguridad para aplicaciones web.
-\item \textbf{WCAG 2.1 AA}: accesibilidad.
-\item \textbf{ISO/IEC 25010}: características de calidad del software (seguridad, usabilidad, mantenibilidad...).
+\item \textbf{Base de datos}: un Data Warehouse (almacén de datos) con las ventas limpias, ordenadas para analizar rápido.
+\item \textbf{Base de modelos}: las fórmulas y programas que calculan: estadística, VAN y TIR, programación lineal, cartera óptima y los modelos de IA.
+\item \textbf{Base de conocimiento}: UMA, un asistente con IA que responde preguntas usando los datos reales.
+\item \textbf{Interfaz}: las pantallas: la web por rol, la app de iPhone y la voz.
 \end{itemize}
-\chapter[LOS DIAGRAMAS UML: QUÉ MUESTRA CADA UNO]{Los diagramas UML: qué muestra cada uno}
+Solo lo usan quienes deciden: el gerente (decide), compras (proveedores y precios) y el administrador (que todo funcione). Los vendedores no lo usan porque no toman estas decisiones.
+
+\chapter[CÓMO FUNCIONA EL SISTEMA POR DENTRO]{Cómo funciona el sistema por dentro}
+El recorrido de un dato es así: la venta se registra en el sistema de la tienda (TPS, sistema transaccional). Cada noche a las 02:00 un programa llamado ETL la copia, la revisa y la guarda limpia en el Data Warehouse. Después los análisis y modelos leen de ahí, y la web, el iPhone y UMA muestran los resultados.
+
+\begin{itemize}
+\item \textbf{ETL (Extraer, Transformar, Cargar)}: programa que copia los datos, los revisa y los carga. Carga el millón de ventas en unos 33 segundos. Si se ejecuta dos veces no duplica nada. Los errores no se borran: se anotan (1.223.572 anotaciones) para que la empresa los corrija.
+\item \textbf{Data Warehouse en estrella}: una tabla central con las ventas (hechos) y alrededor tablas que la describen (cliente, producto, tienda, empleado, proveedor, fecha, método de pago). Parece una estrella; por eso el nombre.
+\item \textbf{Servidor}: un programa en Python (Flask) que entrega las pantallas y los datos. Todo corre en Docker, que empaqueta la base de datos, el servidor y el candado HTTPS para que se instale igual en cualquier computadora.
+\item \textbf{Base de datos}: SQL Server 2022. Hay dos bases: la de ventas original (TPS\_Elite\_Retail) y el almacén (DW\_Elite\_Retail\_Destino).
+\end{itemize}
+\section{Seguridad, en simple}
+\begin{itemize}
+\item Las contraseñas se guardan cifradas (no se pueden leer).
+\item Tras 5 intentos fallidos se bloquea el acceso un rato.
+\item Cada rol ve solo sus pantallas; el sistema lo revisa en el servidor, no solo en la pantalla.
+\item La conexión va por HTTPS (con candado), y la web tiene protecciones contra ataques comunes (CSRF y CSP).
+\item La web y el ETL usan usuarios de base de datos distintos, cada uno con el mínimo permiso que necesita.
+\end{itemize}
+\chapter[CÓMO SE USA LA WEB]{Cómo se usa la web}
+Se entra con usuario y contraseña. Según el rol, aparecen distintas pestañas:
+
 \begin{table}[H]\centering\small
-\begin{tabularx}{\linewidth}{lX}
+\begin{tabularx}{\linewidth}{llX}
 \toprule
-\textbf{Diagrama} & \textbf{Qué muestra} \\
+\textbf{Rol} & \textbf{Pestañas} & \textbf{Para qué sirven} \\
 \midrule
-Casos de uso & qué puede hacer cada actor (gerente, compras, administrador) con el sistema \\
-Secuencia & el orden de los mensajes entre partes, por ejemplo al iniciar sesión \\
-Actividad & el flujo de trabajo de la tienda a la decisión \\
-Clases del DW & las tablas del modelo estrella y cómo se relacionan \\
-Despliegue & en qué máquina corre cada parte (Docker en la Mac) \\
-Paquetes & cómo se agrupa el código en 4 capas \\
-Diagramas de máquina de estados & los estados de una carga, una venta o una sesión \\
-C4 (niveles 1 a 3) & el sistema visto de lejos a cerca: contexto, contenedores y componentes \\
+Gerente & Resumen & ventas, margen, clientes y ticket del año, con la tendencia mensual \\
+ & Clientes & grupos RFM, clientes en riesgo y su valor \\
+ & Decisiones & alternativas con VAN y TIR; se aprueba una, se mide su avance y se cierra \\
+ & Análisis & regresiones, escenarios y pronóstico \\
+ & Calidad & errores de datos encontrados por el ETL \\
+Compras & Proveedores y Precios & concentración de proveedores, márgenes y efecto de subir o bajar precios \\
+Administrador & Estado del sistema & si la carga nocturna salió bien, cuántas filas, cuánto tardó \\
 \bottomrule
 \end{tabularx}
 \end{table}
 \begin{figure}[H]\centering
-\includegraphics[width=0.85\linewidth]{uml_casos_uso.png}
-\caption{Ejemplo: diagrama de casos de uso}
+\includegraphics[width=0.85\linewidth]{web_resumen.jpg}
+\caption{Pantalla Resumen del gerente}
 \end{figure}
-\chapter[PRUEBAS, REVISIONES Y CÓMO SE EJECUTA]{Pruebas, revisiones y cómo se ejecuta}
-\section{Pruebas automáticas}
-Carpeta tests/: 32 pruebas que se corren con pytest. Prueban la seguridad, la API, los tableros, el contrato de la API (OpenAPI), el asistente UMA y la carga de datos con SQL Server.
+El registro de decisiones sigue tres pasos: aprobar → medir → cerrar. El avance se calcula así: avance = (valor actual − valor inicial) ÷ (meta − valor inicial) × 100. Por ejemplo, si había 20.679 clientes en riesgo, la meta es bajar a 18.000 y hoy hay 19.500, el avance es del 44 \%.
 
-\section{Revisión externa con Codex}
-Pedimos a otra IA (Codex) que revise el trabajo como revisor independiente en tres enfoques. Notas iniciales: técnica 6,5/10, diseño 6,5/10, experiencia de usuario 5,5/10. Corregimos lo grave: permisos por rol, modelo de abandono rotulado como experimental, decisiones medibles y auditadas, validación en el iPhone, lenguaje de negocio, fecha de los datos y botones más claros.
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{web_decisiones.jpg}
+\caption{Pantalla Decisiones: alternativas y seguimiento}
+\end{figure}
+\chapter[CÓMO SE USA LA APP DE IPHONE]{Cómo se usa la app de iPhone}
+La app está hecha en SwiftUI, el lenguaje de Apple para pantallas. Lee los mismos datos del mismo servidor, así que muestra lo mismo que la web pero en el bolsillo.
 
-\section{Cómo encenderlo}
-\begin{enumerate}
-\item Abrir Docker Desktop.
-\item En la carpeta del proyecto: docker compose up -d (base de datos, app y Caddy).
-\item Abrir https://localhost (o la IP de la Mac desde el celular en la misma Wi-Fi).
-\item Usuarios de prueba: gerente, compras, admin (contraseñas en .env; no se comparten por chat).
-\item iPhone: abrir la app Elite Retail.
-\end{enumerate}
-\chapter[MAPA DE CARPETAS]{Mapa de carpetas}
+\begin{itemize}
+\item Se conecta sola: busca el servidor en el Wi-Fi de casa o en el hotspot del celular, sin escribir direcciones.
+\item Gráficos con Swift Charts y botón para exportar a CSV (para abrir en Excel).
+\item Guarda la sesión en el Llavero del iPhone (Keychain) y verifica el certificado del servidor, para que nadie se haga pasar por él.
+\item Funciona con Siri y tiene a UMA en 3D flotando para preguntar con la voz.
+\end{itemize}
+\begin{figure}[H]\centering\includegraphics[width=0.3\linewidth]{ios_resumen.jpg}\hspace{1cm}\includegraphics[width=0.3\linewidth]{ios_decisiones.jpg}\caption{App de iPhone: Resumen y Decisiones}\end{figure}
+\chapter[LO QUE HICIMOS CON INTELIGENCIA ARTIFICIAL]{Lo que hicimos con inteligencia artificial}
+Usamos IA de dos formas distintas: dentro del sistema (para que el gerente tenga predicciones y un asistente) y como herramienta para construir el proyecto.
+
+\section{IA dentro del sistema: tres modelos}
+Los tres están en analisis/ia\_entrenar.py, hechos con Python y la librería scikit-learn (la más usada para aprendizaje automático). Siempre con la misma semilla (42), para que den el mismo resultado si se vuelven a correr. Como el dataset oficial es sintético (inventado, sin patrones reales), usamos también un dataset real de un minorista del Reino Unido (UCI Online Retail II) para aprender comportamientos reales.
+
 \begin{table}[H]\centering\small
-\begin{tabularx}{\linewidth}{lX}
+\begin{tabularx}{\linewidth}{p{2.4cm}p{4.2cm}p{3cm}X}
 \toprule
-\textbf{Carpeta} & \textbf{Contenido} \\
+\textbf{Modelo} & \textbf{Qué hace} & \textbf{Resultado} & \textbf{Cómo leerlo} \\
 \midrule
-sql/ & scripts de la base de datos \\
-datos/ & carga del dataset y preparación de la base \\
-etl/ & carga nocturna y cron \\
-analisis/ & análisis, gráficos y modelos de IA \\
-app/ & servidor web, seguridad, UMA y la interfaz \\
-ios/ & app de iPhone \\
-tests/ & pruebas automáticas \\
-docs/ & API (openapi.yaml) y diagramas \\
-informe/ & informe, presentación, guías y generadores de documentos \\
+Pronóstico de ventas & toma el nivel del último año y lo ajusta con la temporada aprendida del minorista real & error 16,5 \% (sin modelo: 24,5 \%) & predice enero a marzo de 2026, mejor que repetir el último mes \\
+Riesgo de abandono & Gradient Boosting: muchos árboles de decisión pequeños que se corrigen entre sí, con datos RFM & AUC 0,796 en datos reales; 0,5 en Elite & EXPERIMENTAL: funciona con datos reales, pero en Elite no se puede confirmar porque los datos son inventados; marca 21.741 clientes \\
+Ventas raras & Isolation Forest: aísla las ventas que se parecen poco a las demás & 4.991 de 1.000.000 líneas (£ 25,8 M) & no dice que sean fraude: son las que conviene revisar a mano \\
 \bottomrule
 \end{tabularx}
 \end{table}
+\begin{itemize}
+\item \textbf{AUC}: nota de 0,5 a 1 que mide si el modelo separa bien a los que se van de los que se quedan. 0,5 es como tirar una moneda; 0,8 es bueno.
+\item \textbf{Error del pronóstico}: cuánto se equivoca en promedio, en porcentaje.
+\end{itemize}
+\section{UMA: el asistente}
+UMA es un agente construido sobre un modelo de lenguaje (LLM, el mismo tipo de tecnología de ChatGPT). Puede usar Gemini (de Google, por internet) u Ollama (un modelo que corre en la propia computadora, sin internet). Cuando el gerente pregunta algo, UMA no inventa: elige una herramienta, que es una consulta fija a la base de datos, y responde con ese dato.
+
+\begin{itemize}
+\item Herramientas: resumen general, ventas por tienda, pronóstico, clientes en riesgo, ventas raras, compras y proveedores, y cómo funciona UMA.
+\item Cada rol solo puede usar sus herramientas (compras no ve clientes, por ejemplo).
+\item Límite de 20 preguntas por minuto para no abusar del servicio.
+\item Habla con voz y tiene un avatar en 3D (en la web con WebGL, en el iPhone con SceneKit).
+\end{itemize}
+\section{IA para construir el proyecto}
+Usamos dos asistentes de programación. La regla fue: la IA propone, nosotros revisamos y decidimos.
+
+\begin{itemize}
+\item \textbf{Claude Code}: asistente de programación de Anthropic. Ayudó a escribir el ETL, los análisis, el servidor web, la app de iPhone y los programas que generan el informe, las guías y esta presentación.
+\item \textbf{Codex}: asistente de OpenAI. Lo usamos como revisor externo: calificó el sistema al principio (técnica 6,5, diseño 6,5, facilidad de uso 5,5) y con esa crítica mejoramos. También ayudó a reescribir partes del informe.
+\end{itemize}
+Para que nada dependa de 'creerle a la IA', cada número del informe sale de una consulta real (analisis/analisis.py) que se puede volver a ejecutar, y hay 32 pruebas automáticas que revisan que el sistema siga funcionando.
+
+\chapter[TODO LO QUE USAMOS]{Todo lo que usamos}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\textbf{Herramienta} & \textbf{Para qué} \\
+\midrule
+SQL Server 2022 & base de datos de ventas y almacén de datos \\
+Python (pandas, statsmodels, scipy, scikit-learn) & análisis, estadística, optimización e IA \\
+Flask & servidor web \\
+HTML, CSS y JavaScript & pantallas de la web \\
+SwiftUI, Swift Charts, SceneKit & app de iPhone \\
+Docker y Caddy & empaquetar todo y dar HTTPS \\
+Gemini / Ollama & modelo de lenguaje de UMA \\
+Enterprise Architect y TikZ & diagramas \\
+LaTeX (tectonic) & informe y guías en PDF \\
+PowerPoint (pptxgenjs) & presentación \\
+Git y GitHub & guardar versiones del código \\
+Claude Code y Codex & asistentes de IA para programar y revisar \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\chapter[EL INFORME, PUNTO POR PUNTO]{El informe, punto por punto}
+El informe sigue exactamente la plantilla del docente: los mismos títulos y en el mismo orden. Esta tabla dice qué pusimos en cada parte y cómo cubrimos cada punto.
+
+\section{Parte inicial}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\textbf{Sección} & \textbf{Qué contiene} \\
+\midrule
+Resumen ejecutivo & el problema, lo que hicimos y la recomendación final, en una página \\
+Introducción & presentación del caso Elite Retail y alcance (qué entra y qué no) \\
+Marco teórico & qué es un DSS (Gorry y Scott Morton, Simon, Sprague, Power), BI y Data Warehouse (Kimball, Inmon), estadística, finanzas y optimización \\
+Metodología & Kimball para el almacén de datos y CRISP-DM para el análisis; cómo se reparten en las 6 fases \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section{Las seis fases}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\textbf{Fase y punto} & \textbf{Cómo lo cubrimos} \\
+\midrule
+1. Problema u oportunidad & diagnóstico con Ishikawa (espina de pescado) y los errores reales encontrados en los datos \\
+1. Objetivo & objetivo general y específicos medibles \\
+1. Requerimientos de información & qué necesita saber cada rol para decidir \\
+1. KPIs & ventas, margen, ticket promedio, crecimiento, clientes en riesgo; cada uno con su fórmula \\
+2. Fuentes de datos & las tablas del sistema de ventas y qué trae cada una \\
+2. Integración y limpieza & el ETL y sus reglas; los errores se anotan, no se borran \\
+2. Modelo de datos & diagrama estrella completo (1 tabla de hechos + 7 dimensiones) \\
+2. Construcción del DW & cuántas filas tiene cada tabla y cómo se carga cada noche \\
+3. Análisis exploratorio & ventas por mes, por tienda y por categoría \\
+3. Relaciones y patrones & correlaciones y ANOVA (prueba que compara promedios de grupos) \\
+3. Métodos estadísticos & regresiones: el tamaño no explica la venta (p = 0,573), el mes sí (R² = 0,732) \\
+3. Interpretación & qué significan los resultados para el negocio \\
+3. Variables y modelo & qué se puede controlar (precio, promoción) y qué no (temporada); modelo de margen \\
+3. Escenarios & pesimista −9,1 \%, base, optimista +4,7 \% y sensibilidad: el precio es lo que más pesa \\
+4. Indicadores financieros & margen, ROI, ticket y su evolución \\
+4. Alternativas & 5 alternativas con VAN, TIR y periodo de recuperación al 12 \% a 3 años \\
+4. Impacto financiero & cuánto gana o pierde la empresa con cada una \\
+4. Clientes y mercado & concentración con el índice HHI por región, tipo de tienda, categoría y proveedor \\
+4. Segmentación & grupos RFM: campeones, en riesgo, nuevos, necesitan atención, perdidos \\
+4. Indicadores de marketing & clientes activos, retención, valor por cliente \\
+4. Oportunidades & recuperar clientes en riesgo y corregir la venta de productos inactivos \\
+5. Problema de decisión & en qué proyectos invertir con £ 12 M y cómo repartir £ 500.000 de promoción \\
+5. Variables y restricciones & sí/no para cada proyecto, techo de dinero, mínimos y máximos por categoría \\
+5. Modelo de optimización & programación entera (cartera) y programación lineal (promoción) \\
+5. Mejor alternativa & Reactivar clientes + Validar en caja: £ 11 M invertidos, VAN £ 7.410.890 \\
+6. Integración & arquitectura en capas, flujo del ETL y roles \\
+6. Visualización de KPIs & pantallas de la web y del iPhone \\
+6. Presentación de resultados & tabla con los resultados principales \\
+6. Recomendaciones & qué hacer, en qué orden y cómo medirlo \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section{Parte final}
+Conclusiones por cada objetivo, limitaciones (los datos son sintéticos, el modelo de abandono es experimental, la fecha llega solo a nivel de mes) y bibliografía con 9 fuentes.
+
+\chapter[RESULTADOS QUE HAY QUE SABER DE MEMORIA]{Resultados que hay que saber de memoria}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\textbf{Dato} & \textbf{Valor} \\
+\midrule
+Ventas 2025 & £ 8.621.562.381 \\
+Margen & 74,8 \% \\
+Ventas registradas & 1.000.000 \\
+Ventas con algún error & 96,2 \% \\
+Clientes en riesgo & 20.679 (25,0 \% de la venta) \\
+Mejor puntaje & Reactivar clientes: 4,74 de 5, TIR 53,5 \%, se paga en 1,4 años \\
+Más VAN solo & Validar en caja: £ 5,08 M \\
+Cartera óptima & Reactivar + Validar: £ 11 M de inversión, VAN £ 7,41 M \\
+Cerrar la tienda más chica & pierde £ 387 M: descartada \\
+Promoción óptima & £ 255.400 de margen vs. £ 247.600 repartiendo igual \\
+Escenarios & pesimista −9,1 \%, optimista +4,7 \% \\
+Pronóstico & error 16,5 \% vs. 24,5 \% \\
+Ventas raras & 4.991 líneas, £ 25,8 M \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\chapter[GLOSARIO]{Glosario}
+\begin{itemize}
+\item \textbf{DSS}: sistema que ayuda a decidir; no decide solo.
+\item \textbf{BI (Inteligencia de negocios)}: convertir datos en información útil para la empresa.
+\item \textbf{TPS}: sistema que registra las ventas del día a día.
+\item \textbf{Data Warehouse}: almacén de datos ordenado para analizar.
+\item \textbf{ETL}: programa que extrae, revisa y carga los datos.
+\item \textbf{Modelo estrella}: tabla de hechos en el centro y tablas descriptivas alrededor.
+\item \textbf{KPI}: indicador clave; un número que dice si vamos bien.
+\item \textbf{Regresión}: fórmula que mide cuánto influye una cosa en otra.
+\item \textbf{Valor p}: si es menor a 0,05, la relación es real y no casualidad.
+\item \textbf{R²}: qué parte de la variación explica el modelo (0 a 1).
+\item \textbf{ANOVA}: prueba que compara los promedios de varios grupos.
+\item \textbf{RFM}: Recencia, Frecuencia y Monto de compra de cada cliente.
+\item \textbf{VAN}: cuánto gana hoy la empresa con un proyecto, descontando el paso del tiempo.
+\item \textbf{TIR}: rentabilidad anual del proyecto.
+\item \textbf{HHI}: índice de concentración: menos de 1.500 repartido, más de 2.500 concentrado.
+\item \textbf{Programación lineal}: método que encuentra el mejor reparto respetando límites.
+\item \textbf{Programación entera}: igual, pero con decisiones de sí o no.
+\item \textbf{LLM}: modelo de lenguaje: IA que entiende y escribe texto.
+\item \textbf{Kimball}: método para construir almacenes de datos en estrella.
+\item \textbf{CRISP-DM}: ciclo de 6 pasos para proyectos de análisis de datos.
+\end{itemize}
 \end{document}

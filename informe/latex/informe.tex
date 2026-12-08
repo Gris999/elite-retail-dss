@@ -64,98 +64,74 @@
 
 \tableofcontents\listoffigures\listoftables
 \chapter*{Resumen ejecutivo}\addcontentsline{toc}{chapter}{RESUMEN EJECUTIVO}
-Elite Retail UK es una cadena de 20 tiendas del Reino Unido con 1.000.000 de ventas en 2025 (£ 8.621.562.381), 100.000 clientes y 2.000 productos. El docente entregó el diseño de un Data Warehouse en SQL Server y el dataset oficial del sistema de ventas (TPS).
+Elite Retail UK dispone de 1.000.000 transacciones por £ 8.621.562.381, correspondientes a 99.996 clientes y 2.000 productos. El diagnóstico revela que el 96,2 \% de las ventas presenta al menos una alerta. El problema no es la ausencia de datos, sino que la organización no contaba con una cadena común para integrarlos, evaluar su calidad, convertirlos en evidencia y seguir el resultado de una decisión.
 
-Problema: el Data Warehouse estaba diseñado pero vacío, sin carga ni control de calidad, y el TPS acepta datos inconsistentes: el 96.2 \% de las ventas tiene al menos un problema (el 95.0 \% registrada por personal de otra tienda, 212 productos inactivos vendidos, 23.967 clientes con email repetido). La empresa no puede medir el resultado de sus decisiones.
+La solución sigue las seis fases de la plantilla del proyecto, con el enfoque dimensional de Kimball para el Data Warehouse y CRISP-DM como guía del análisis de datos. El ETL integra las fuentes, separa rechazos de advertencias y deja bitácora; el Data Warehouse organiza los hechos y dimensiones; y los análisis estadísticos, financieros, de marketing y optimización convierten los datos en alternativas comparables.
 
-Solución: un ETL nocturno automático que integra 1 millón de ventas en unos 33 segundos y marca cada problema con su motivo; el Data Warehouse del docente ampliado (fecha diaria, inventario, devoluciones, metas, bitácora); y una aplicación web por rol para quienes deciden (gerente, compras y administrador).
+El análisis registra un margen bruto de 74,8 \%, una asociación venta-margen de \(r=0{,}95\) y ausencia de evidencia individual para usar la superficie como criterio de expansión, con \(p=0{,}5730\). En promoción, la asignación optimizada produce £ 255.400, frente a £ 247.600 con reparto uniforme.
 
-Resultados: el tamaño de la tienda no explica las ventas (p = 0.573); el precio no explica las unidades (p = 0.999); el programa de fidelidad no diferencia el gasto. La matriz de decisión recomienda «Validar en caja empleado + tienda + producto activo», porque corrige la causa raíz y permite medir todas las demás decisiones.
+La evaluación actualizada prioriza «Reactivar clientes en riesgo»: inversión de £ 3.000.000, VAN de £ 2.327.187, TIR de 53,5 \% y recuperación en 1,4 años. «Validar en caja empleado + tienda + producto activo» obtiene un VAN mayor, £ 5.083.704, pero queda en segundo lugar al combinarse el retorno normalizado con riesgo y facilidad. La optimización de cartera, con un techo de inversión de £ 12.000.000, recomienda financiar ambas: invierten £ 11.000.000 y suman un VAN de £ 7.410.890. La reactivación se ejecuta primero como piloto medido, con responsable, indicador, meta y plazo registrados en el sistema.
 
 \chapter[INTRODUCCIÓN]{Introducción}
 \section{Presentación del caso}
-\subsection{La empresa Elite Retail UK}
-Cadena minorista del Reino Unido con 20 tiendas (físicas, outlets y almacenes online), 2.000 productos en 10 categorías, 100 proveedores, 500 empleados y 100.000 clientes con niveles de fidelidad (Bronze, Silver, Gold y Platinum). Sus ventas se registran en un sistema transaccional (TPS).
+Elite Retail UK es una cadena minorista del Reino Unido con 20 tiendas, 2.000 productos, 100 proveedores y 99.996 clientes con compras. Durante 2025 registró 1.000.000 líneas de venta por un total de £ 8.621.562.381. La empresa guarda su operación en sistemas transaccionales separados (ventas, clientes, catálogo, proveedores, tiendas y personal), pero no cuenta con una forma común de integrar esos datos, comprobar su calidad y convertirlos en información para decidir.
 
-\subsection{Material entregado por el docente}
-\begin{itemize}
-\item Plantilla del Proyecto Integrador con 6 fases y el aporte de cada materia.
-\item Script DW\_Elite\_Retail\_Destino.sql: modelo estrella en SQL Server (1 hecho y 7 dimensiones), vacío.
-\item Dataset oficial del caso: Elite Retail Transaction Dataset – UK (Kaggle, CC BY 4.0), 1.000.000 de ventas del 01/01/2025 al 30/12/2025.
-\end{itemize}
-\subsection{Enfoque de sistemas}
-\begin{center}\small
-\begin{tabularx}{\linewidth}{lX}
-\toprule
-\textbf{Elemento} & \textbf{En Elite Retail} \\
-\midrule
-Entradas & ventas, clientes, productos, compras, conteos de inventario \\
-Procesos & venta, reposición, integración de datos (ETL), análisis \\
-Salidas & tableros e indicadores por rol, recomendaciones \\
-Retroalimentación & lo registrado en tienda vuelve al DW y se mide el efecto de cada decisión \\
-\bottomrule
-\end{tabularx}
-\end{center}
-\section{Problema central}
-Resumen del diagnóstico de la Fase 1 (diseño del DW y datos del TPS):
+El caso entrega tres materiales: la plantilla del Proyecto Integrador, que define las seis fases del trabajo; el script de un Data Warehouse en SQL Server, que sirve como punto de partida del modelo de datos; y el conjunto de datos oficial Elite Retail Transaction Dataset – UK (Kaggle, CC BY 4.0), que representa la operación de la empresa. El proyecto no toma estos materiales como terminados: los revisa, detecta lo que les falta y construye el proceso completo que va desde la transacción hasta la decisión.
 
-\begin{center}\fcolorbox{acento}{white}{\parbox{0.9\linewidth}{\vspace{4pt}
-Elite Retail UK no tiene gobierno de datos: el sistema de ventas acepta datos sin controles y no existe un proceso que los integre, valide y entregue a quien decide. Por eso la empresa no puede medir el resultado de sus decisiones (tiendas, precios, fidelidad, proveedores) y gestiona a ciegas.
+Visto con enfoque de sistemas, la solución recibe como entradas los registros operativos y las reglas de calidad; los procesa mediante la integración, el Data Warehouse, el análisis estadístico, la evaluación de alternativas y la optimización; y entrega como salidas indicadores, alertas, segmentos de clientes, escenarios y alternativas evaluadas para cada rol. La retroalimentación cierra el ciclo: cada decisión se registra con un responsable y una meta, y sus mediciones vuelven al sistema para comprobar si funcionó.
 
-\vspace{2pt}}}\end{center}
-\section{Objetivos}
-\subsection{Objetivo general}
-Desarrollar un sistema de soporte a decisiones que integre automáticamente los datos de ventas de Elite Retail UK en un Data Warehouse con control de calidad y entregue a quienes deciden (nivel táctico y estratégico) los indicadores, análisis y modelos que necesitan para decidir y medir sus decisiones.
-
-\subsection{Objetivos específicos}
-\begin{enumerate}
-\item Diagnosticar con enfoque de sistemas las brechas del diseño del Data Warehouse y de los datos de ventas.
-\item Automatizar la carga TPS → DW con control de calidad y bitácora.
-\item Analizar estadísticamente qué factores explican las ventas.
-\item Evaluar alternativas de decisión financieras, de marketing y de optimización.
-\item Entregar tableros por rol que permitan registrar y medir las decisiones tomadas.
-\end{enumerate}
 \section{Alcance}
-\begin{itemize}
-\item Incluye: carga TPS → DW, control de calidad, análisis estadístico, financiero, de marketing y de optimización, aplicación web por rol, app de iPhone y asistente UMA.
-\item No incluye: modificar el sistema de ventas (TPS) de las tiendas; la validación en caja queda como recomendación.
-\end{itemize}
-\chapter[MARCO TEÓRICO: SISTEMAS DE SOPORTE A DECISIONES]{Marco teórico: sistemas de soporte a decisiones}
-Un sistema de soporte a decisiones (DSS) es un sistema interactivo que combina datos, modelos y una interfaz sencilla para ayudar a una persona a resolver problemas semiestructurados: no reemplaza a quien decide, le da información y alternativas evaluadas (Sharda, Delen y Turban, 2018). Este capítulo ubica el proyecto dentro de esa teoría.
+El proyecto abarca la integración de las fuentes del caso, la construcción del Data Warehouse, el análisis estadístico y la modelización empresarial, la evaluación financiera y de marketing, la optimización de recursos y la presentación de resultados mediante tableros web por rol, una aplicación para iPhone, un asistente de consultas (UMA) y un registro de seguimiento de decisiones.
 
-\section{Tipos de decisión (Gorry y Scott Morton)}
-Gorry y Scott Morton (1971) cruzan el grado de estructura de la decisión con el nivel de la organización (Anthony, 1965). Los DSS son útiles en la zona semiestructurada de los niveles táctico y estratégico; las decisiones estructuradas y operativas las resuelve el TPS. Por eso el sistema tiene solo los roles gerente, compras y administrador.
+Quedan fuera del alcance la cuota de mercado frente a competidores, porque el conjunto de datos no contiene ventas externas, y la ejecución real de las iniciativas en la empresa. Además, las relaciones estadísticas no se presentan como causas y los flujos financieros se basan en supuestos declarados, no en resultados observados; por eso toda recomendación se plantea como un piloto que debe medirse.
 
-\begin{table}[H]\centering\small
-\caption{Decisiones de Elite Retail en la matriz de Gorry y Scott Morton}
-\begin{tabularx}{\linewidth}{lXXX}
+\chapter[MARCO TEÓRICO]{Marco teórico}
+\section{Sistemas de soporte a la toma de decisiones}
+Un sistema de soporte a decisiones (DSS) combina datos, modelos y una interfaz para apoyar problemas semiestructurados. No reemplaza al directivo: reduce la incertidumbre, deja visibles los supuestos y permite comparar alternativas antes de actuar.
+
+Herbert Simon divide el proceso de decisión en cuatro fases: inteligencia, en la que se reconoce y delimita el problema; diseño, en la que se formulan alternativas; elección, en la que se compara y selecciona; e implementación, en la que se ejecuta y se evalúa el resultado. Las fases del proyecto siguen ese mismo orden, como muestra la figura.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\small, >=Stealth,
+  caja/.style={draw=tinta!70, line width=0.8pt, fill=gray!6, rounded corners=3pt, align=center, inner sep=4pt},
+  clave/.style={draw=acento, line width=1pt, fill=crema!45, rounded corners=3pt, align=center, inner sep=4pt},
+  persona/.style={draw=oscuro, line width=0.8pt, fill=oscuro, text=white, rounded corners=6pt, align=center, inner sep=4pt},
+  banda/.style={draw=acento!75, line width=0.8pt, fill=crema!30, rounded corners=3pt, align=center, inner sep=4pt},
+  fl/.style={->, line width=0.8pt, color=tinta!75}]
+\node[caja, text width=2.85cm, minimum height=1.1cm] (s0) at (0.0,0) {\textbf{Inteligencia}\\{\scriptsize ¿qué pasa y por qué?}};
+\node[clave, text width=2.7cm, font=\scriptsize] (f0) at (0.0,-1.45) {Fases 1 y 2};
+\draw[line width=0.8pt, color=tinta!50, dashed] (s0) -- (f0);
+\node[caja, text width=2.85cm, minimum height=1.1cm] (s1) at (3.5,0) {\textbf{Diseño}\\{\scriptsize ¿qué opciones hay?}};
+\node[clave, text width=2.7cm, font=\scriptsize] (f1) at (3.5,-1.45) {Fases 3 y 4};
+\draw[line width=0.8pt, color=tinta!50, dashed] (s1) -- (f1);
+\draw[fl] (s0) -- (s1);
+\node[caja, text width=2.85cm, minimum height=1.1cm] (s2) at (7.0,0) {\textbf{Elección}\\{\scriptsize ¿cuál conviene?}};
+\node[clave, text width=2.7cm, font=\scriptsize] (f2) at (7.0,-1.45) {Fase 5};
+\draw[line width=0.8pt, color=tinta!50, dashed] (s2) -- (f2);
+\draw[fl] (s1) -- (s2);
+\node[caja, text width=2.85cm, minimum height=1.1cm] (s3) at (10.5,0) {\textbf{Implementación}\\{\scriptsize ¿funcionó?}};
+\node[clave, text width=2.7cm, font=\scriptsize] (f3) at (10.5,-1.45) {Fase 6};
+\draw[line width=0.8pt, color=tinta!50, dashed] (s3) -- (f3);
+\draw[fl] (s2) -- (s3);
+\draw[fl, color=acento] (s3.north) -- ++(0,0.45) -| node[pos=0.25, above, font=\scriptsize]{el resultado alimenta una nueva decisión} (s0.north);
+\end{tikzpicture}
+\caption{Fases de la decisión según Simon y fases del proyecto que las cubren}\end{figure}
+Gorry y Scott Morton cruzan el nivel de la decisión con su grado de estructura. Un DSS es útil en la zona semiestructurada: hay datos y modelos, pero sigue haciendo falta criterio.
+
+\begin{table}[H]\centering\scriptsize
+\caption{Matriz de Gorry y Scott Morton aplicada a Elite Retail}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
 \toprule
-\textbf{Nivel} & \textbf{Estructurada} & \textbf{Semiestructurada (zona del DSS)} & \textbf{No estructurada} \\
+\textbf{Nivel} & \textbf{Estructurada} & \textbf{Semiestructurada} & \textbf{No estructurada} \\
 \midrule
-Operativo & registrar una venta, un conteo o una devolución (TPS) & — & — \\
-Táctico (compras) & reponer según stock mínimo & consolidar proveedores, fijar precios y promociones & — \\
-Estratégico (gerente) & — & validar en caja, reactivar clientes, rediseñar la fidelidad & cerrar o reducir una tienda \\
+Operativo & Registrar una venta o una carga repetible. & Resolver una excepción de calidad. & Atender una situación operativa inédita. \\
+Táctico & Reponer según una regla definida. & Asignar promociones y negociar proveedores (este DSS). & Rediseñar un proceso entre áreas. \\
+Estratégico & Revisar KPIs con una definición estable. & Priorizar inversiones y segmentos (este DSS). & Cerrar una tienda o cambiar el modelo comercial. \\
 \bottomrule
 \end{tabularx}
 \end{table}
-\section{Proceso de decisión de Simon}
-Simon (1977) describe la decisión en fases: inteligencia (detectar el problema), diseño (crear alternativas), elección (escoger una) e implementación (aplicarla y revisar). Las 6 fases de la plantilla del docente recorren ese ciclo, y la versión final lo cierra midiendo cada decisión aprobada.
-
-\begin{table}[H]\centering\small
-\caption{El proyecto según el modelo de Simon}
-\begin{tabularx}{\linewidth}{llX}
-\toprule
-\textbf{Fase de Simon} & \textbf{Pregunta} & \textbf{Dónde está en el proyecto} \\
-\midrule
-Inteligencia & ¿qué está pasando? & Fase 1 (diagnóstico, Ishikawa, KPIs) y Fase 2 (datos confiables en el DW) \\
-Diseño & ¿qué podemos hacer? & Fase 3 (regresiones y escenarios) y Fase 4 (alternativas financieras y de marketing) \\
-Elección & ¿cuál conviene más? & Fase 5 (matriz de decisión y programación lineal) \\
-Implementación y revisión & ¿funcionó? & Fase 6 y registro de decisiones: responsable, meta, avance medido desde el DW e historial \\
-\bottomrule
-\end{tabularx}
-\end{table}
-\section{Componentes de un DSS (Sprague)}
-Sprague (1980) define tres componentes: la base de datos (DBMS), la base de modelos (MBMS) y la interfaz de diálogo (DGMS). Los DSS actuales suman una base de conocimiento (Power, 2002). Los cuatro están en Elite Retail:
+Sprague describe un DSS con tres componentes: base de datos, base de modelos e interfaz de diálogo. Según la clasificación de Power, esta solución es un DSS orientado a datos (KPIs desde el Data Warehouse) y a modelos (regresión, escenarios, VAN y optimización), con un componente de conocimiento (UMA).
 
 \begin{figure}[H]\centering
 \begin{tikzpicture}[font=\small, >=stealth,
@@ -164,896 +140,1052 @@ Sprague (1980) define tres componentes: la base de datos (DBMS), la base de mode
   usu/.style={draw=oscuro, line width=0.9pt, fill=oscuro, text=white, rounded corners=4pt, align=center, minimum width=5cm, minimum height=1.2cm},
   flecha/.style={->, line width=0.9pt, color=tinta!80}]
 \node[comp] (db) at (-4.6,0) {\textbf{Base de datos}\\[1pt]{\footnotesize\color{oscuro}DBMS}\\[3pt]{\footnotesize Data Warehouse en estrella}\\{\footnotesize ETL con control de calidad}};
-\node[comp] (mb) at (0,0) {\textbf{Base de modelos}\\[1pt]{\footnotesize\color{oscuro}MBMS}\\[3pt]{\footnotesize regresiones, RFM, matriz}\\{\footnotesize programación lineal, IA}};
-\node[comp] (kb) at (4.6,0) {\textbf{Base de conocimiento}\\[1pt]{\footnotesize\color{oscuro}Power, 2002}\\[3pt]{\footnotesize UMA: asistente con IA}\\{\footnotesize herramientas por rol}};
-\node[dial] (ui) at (0,-2.5) {\textbf{Interfaz de diálogo} {\footnotesize\color{oscuro}(DGMS)}\\[3pt]{\footnotesize web por rol \quad·\quad app de iPhone \quad·\quad voz y chat con UMA}};
+\node[comp] (mb) at (0,0) {\textbf{Base de modelos}\\[1pt]{\footnotesize\color{oscuro}MBMS}\\[3pt]{\footnotesize regresiones y RFM}\\{\footnotesize finanzas y optimización}};
+\node[comp] (kb) at (4.6,0) {\textbf{Base de conocimiento}\\[1pt]{\footnotesize\color{oscuro}Power}\\[3pt]{\footnotesize UMA con herramientas}\\{\footnotesize restringidas por rol}};
+\node[dial] (ui) at (0,-2.5) {\textbf{Interfaz de diálogo} {\footnotesize\color{oscuro}(DGMS)}\\[3pt]{\footnotesize web por rol \quad·\quad aplicación para iPhone \quad·\quad UMA}};
 \node[usu] (us) at (0,-4.6) {\textbf{Quien decide}\\[2pt]{\footnotesize gerente \;·\; compras \;·\; administrador}};
 \draw[flecha] (db.south) -- (db.south |- ui.north);
 \draw[flecha] (mb.south) -- (ui.north);
 \draw[flecha] (kb.south) -- (kb.south |- ui.north);
-\draw[<->, line width=0.9pt, color=tinta!80] (ui.south) -- node[right, font=\footnotesize, text=tinta!70]{pregunta y recibe alternativas} (us.north);
+\draw[<->, line width=0.9pt, color=tinta!80] (ui.south) -- (us.north);
 \end{tikzpicture}
-\caption{Componentes de un DSS (Sprague, 1980) y su implementación en Elite Retail}\end{figure}
+\caption{Componentes de un DSS (Sprague) y su implementación en Elite Retail}\end{figure}
+\section{Inteligencia de negocios y Data Warehouse}
+La inteligencia de negocios es el conjunto de procesos y herramientas que transforma los datos operativos de una empresa en información consistente para la gestión. Su pieza central es el Data Warehouse, que según Inmon es un almacén temático, integrado, histórico y no volátil: reúne en un solo lugar datos que en la operación están dispersos y los conserva de forma estable para la consulta.
+
+Kimball propone construir el Data Warehouse con modelos dimensionales en estrella. El método comienza eligiendo un proceso de negocio y declarando su grano, es decir, qué representa exactamente una fila de la tabla de hechos. Luego se definen las dimensiones, que describen el contexto de cada hecho (quién, qué, dónde, cuándo y cómo), y los hechos, que son las medidas numéricas que se suman o promedian. El grano es la decisión más importante: si no se respeta, los indicadores mezclan niveles de detalle y dejan de ser comparables.
+
+\section{Análisis estadístico y modelización empresarial}
+El análisis estadístico permite pasar de la descripción a la evidencia. La correlación mide si dos variables se mueven juntas; el análisis de varianza (ANOVA) compara el promedio de varios grupos; y la regresión lineal estima el efecto de cada variable manteniendo constantes las demás. Un valor \(p\) bajo indica que un efecto probablemente no se debe al azar, pero no dice si es grande o importante para el negocio; por eso se interpreta junto con el coeficiente de determinación \(R^2\) y el tamaño del efecto. Además, que dos variables estén relacionadas no prueba que una cause la otra.
+
+La modelización empresarial traduce esos resultados en variables que la empresa puede controlar, como el precio o el costo, y en escenarios que muestran cómo cambiaría el resultado si cambian los supuestos. En marketing, el análisis RFM agrupa a los clientes según la recencia, la frecuencia y el monto de sus compras, y el valor de vida del cliente (CLV) estima el margen que un cliente aporta durante su relación con la empresa, lo que ayuda a fijar cuánto conviene invertir en retenerlo.
+
+\section{Evaluación financiera, marketing y optimización}
+Para comparar inversiones se usan tres indicadores complementarios. El valor actual neto (VAN) descuenta los flujos futuros a una tasa que representa el costo de oportunidad; una inversión crea valor si \(VAN>0\). La tasa interna de retorno (TIR) es la tasa que hace el VAN igual a cero, y conviene cuando supera la tasa de descuento. El periodo de recuperación (payback) indica en cuánto tiempo se recupera la inversión, aunque no reemplaza al VAN porque ignora lo que ocurre después.
+
+La concentración de las ventas se mide con el índice de Herfindahl-Hirschman (HHI), que suma los cuadrados de las participaciones: cuanto más alto, más dependen las ventas de pocos grupos. Por último, la programación lineal y la programación entera buscan la mejor asignación posible de recursos limitados: definen un objetivo que se quiere maximizar y las restricciones que no se pueden superar, y entregan la solución óptima bajo esos supuestos.
+
+\chapter[METODOLOGÍA]{Metodología}
+El trabajo sigue las seis fases definidas en la plantilla del Proyecto Integrador, desde la identificación del problema hasta la solución de inteligencia de negocios. Dentro de ese recorrido se aplicaron dos métodos reconocidos: Kimball, para diseñar y construir el Data Warehouse, y CRISP-DM, para ordenar el análisis de los datos.
+
+\section{Kimball}
+El script del Data Warehouse entregado por el caso ya estaba planteado con el enfoque de Kimball: una tabla de hechos de ventas rodeada de dimensiones, cada una con una clave sustituta numérica generada por el propio Data Warehouse (columnas terminadas en \_key, de tipo IDENTITY), independiente de los códigos de los sistemas de origen. El proyecto respetó ese diseño y lo completó siguiendo los mismos pasos del método.
+
+El proceso de negocio elegido fue la venta; el grano, una línea de venta, es decir, un producto dentro de una transacción; las dimensiones, tiempo, cliente, producto, proveedor, tienda, empleado y método de pago; y los hechos, la cantidad, el precio, el costo, la venta y el margen bruto. Sobre esa base se agregaron, en un script aparte, los hechos de inventario, devoluciones y metas, que comparten las dimensiones de tiempo, producto y tienda (dimensiones conformadas). La evidencia de cada paso se presenta en la Fase 2: la matriz de bus, el modelo estrella con sus claves y la cantidad de filas cargadas en cada tabla.
+
+\section{CRISP-DM}
+CRISP-DM se utilizó como ciclo analítico, no como una secuencia rígida. Cada fase produce evidencia que puede obligar a volver a una anterior: un diagnóstico de calidad modifica la preparación; un residuo anómalo modifica el modelo; y una recomendación imposible de medir obliga a redefinir el objetivo de negocio.
+
 \begin{table}[H]\centering\small
-\caption{Componentes del DSS}
-\begin{tabularx}{\linewidth}{lXl}
+\caption{Relación entre CRISP-DM y las fases del informe}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3cm}}
 \toprule
-\textbf{Componente} & \textbf{En Elite Retail} & \textbf{Capítulo} \\
+\textbf{Fase CRISP-DM} & \textbf{Aplicación en el proyecto} & \textbf{Fase del informe} \\
 \midrule
-Base de datos & Data Warehouse en estrella alimentado por un ETL con control de calidad y bitácora & Fase 2 \\
-Base de modelos & regresiones, RFM y CLV, matriz de decisión, programación lineal, pronóstico, riesgo de abandono y anomalías & Fases 3 a 5 \\
-Base de conocimiento & UMA: modelo de lenguaje que responde usando funciones del servidor, limitado por rol & Fase 6 \\
-Interfaz de diálogo & aplicación web por rol, app nativa de iPhone, voz y chat & Fase 6 \\
+Comprensión del negocio & Problema, objetivos, decisiones y KPIs. & Fase 1 \\
+Comprensión de los datos & Fuentes, calidad, distribución y grano. & Fases 1 y 2 \\
+Preparación de los datos & Validación, ETL, dimensiones, hechos y conciliación. & Fase 2 \\
+Modelado & ANOVA, regresiones, RFM, escenarios y programación lineal. & Fases 3 y 5 \\
+Evaluación & Diagnósticos, VAN, TIR, payback, riesgo y facilidad. & Fases 3 y 4 \\
+Despliegue & Tableros, iPhone, UMA y seguimiento de decisiones. & Fase 6 \\
 \bottomrule
 \end{tabularx}
 \end{table}
-\section{Tipo de DSS}
-Según la clasificación de Power (2002), Elite Retail es un DSS principalmente orientado a datos (KPIs y calidad desde el DW) y orientado a modelos (estadística y optimización), con un componente orientado al conocimiento (UMA). No es solo un tablero: además de mostrar datos, evalúa alternativas, recomienda una y mide si la decisión funcionó.
+\chapter[FASE 1. IDENTIFICACIÓN DEL PROBLEMA EMPRESARIAL]{FASE 1. Identificación del problema empresarial}
+Materia que aporta: Proyecto Integrador I. Esta fase define qué problema se resuelve, con qué objetivo, qué información necesitan los decisores y con qué indicadores se medirá.
 
-\chapter[METODOLOGÍA DEL PROYECTO]{Metodología del proyecto}
-Este es un proyecto de inteligencia de negocios, no de desarrollo de software a gran escala. Por eso se usan las metodologías propias de BI y, de la ingeniería de software, solo lo que aporta valor (UML para la aplicación y Scrum para organizar al equipo). La combinación de CRISP-DM con Kimball está documentada en la literatura (Oliveira, 2021).
+\section{Identificación del problema u oportunidad.}
+\subsection{Diagnóstico del Data Warehouse}
+El script entregado por el caso (DW\_Elite\_Retail\_Destino) define un modelo estrella con siete dimensiones y un hecho de ventas, pero llega vacío: no trae ningún proceso de carga. Al revisarlo se identificaron cuatro carencias: no existe un ETL que lleve los datos de las fuentes al Data Warehouse; no hay bitácora que registre cuándo y cuánto se cargó; no hay dónde dejar las filas con problemas, por lo que un error simplemente desaparecería o contaminaría los totales; y no hay hechos para inventario, devoluciones ni metas, aunque la empresa necesita medirlos.
 
-\section{Kimball: construcción del Data Warehouse}
-Ciclo de vida de Kimball (Kimball y Ross, 2013): requisitos del negocio → modelo dimensional (estrella) → diseño y desarrollo del ETL → aplicación de BI → despliegue y mantenimiento. Se eligió frente a Inmon y Data Vault porque es incremental, orientado a procesos de negocio (ventas) y entrega resultados rápido.
+Además, el hecho de ventas no guarda la fecha exacta de la venta (solo el mes), lo que impide analizar por día de la semana. Por eso el proyecto conservó el diseño original y le agregó, en un script aparte, la fecha de venta, la bitácora, la tabla de rechazos y los hechos complementarios. Así el Data Warehouse puede responder preguntas de gestión con trazabilidad.
 
-\section{CRISP-DM: análisis de datos}
-\begin{center}\small
-\begin{tabularx}{\linewidth}{lX}
-\toprule
-\textbf{Fase CRISP-DM} & \textbf{Dónde se aplica} \\
-\midrule
-Comprensión del negocio & Fase 1 (problema, objetivos, KPIs) \\
-Comprensión de los datos & Fase 1 y 2 (diagnóstico de calidad) \\
-Preparación de los datos & Fase 2 (ETL, limpieza, modelo estrella) \\
-Modelado & Fase 3 y 5 (regresiones, RFM, programación lineal) \\
-Evaluación & Fase 4 (matriz de decisión, impacto financiero) \\
-Despliegue & Fase 6 (aplicación por rol) \\
-\bottomrule
-\end{tabularx}
-\end{center}
-\section{Scrum: gestión del proyecto}
-Se usa Scrum liviano: tres sprints de dos semanas, un product backlog priorizado y reunión breve en cada sesión. Product Owner = docente; Scrum Master y equipo = integrantes del grupo.
-
-\subsection{Historias de usuario}
+\subsection{Diagnóstico de los datos}
 \begin{table}[H]\centering\small
-\caption{Historias de usuario}
-\begin{tabularx}{\linewidth}{llXX}
+\caption{Alertas observadas en las fuentes}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.7cm}rr}
 \toprule
-\textbf{ID} & \textbf{Como...} & \textbf{quiero...} & \textbf{para...} \\
+\textbf{Origen} & \textbf{Problema} & \textbf{Tratamiento} & \textbf{Filas} & \textbf{Proporción} \\
 \midrule
-HU01 & Gerente & ver KPIs, calidad y finanzas en una pantalla & decidir con datos confiables \\
-HU02 & Gerente & comparar alternativas con una matriz & elegir la mejor inversión \\
-HU03 & Gerente & aprobar una decisión y medir su avance & saber si funcionó \\
-HU04 & Gerente & preguntar en lenguaje natural (UMA) & obtener datos sin buscar pantallas \\
-HU05 & Compras & ver proveedores, inactivos y precio vs demanda & comprar mejor \\
-HU06 & Administrador & ver la bitácora y lanzar la carga & asegurar continuidad \\
-HU07 & Sistema (ETL) & rechazar o marcar filas con problemas & no perder ni ensuciar datos \\
+sales\_raw\_oltp & Empleado de otra tienda registró la venta & ADVERTENCIA & 949.755 & 95,0 \% \\
+sales\_raw\_oltp & Venta anterior al registro del cliente & ADVERTENCIA & 143.804 & 14,4 \% \\
+sales\_raw\_oltp & Venta de producto inactivo & ADVERTENCIA & 106.026 & 10,6 \% \\
+customers\_master & Email repetido en otro cliente & ADVERTENCIA & 23.967 & 24,0 \% \\
+store\_locations & Gerente (manager\_id) no existe en staff\_records & ADVERTENCIA & 20 & 100,0 \% \\
 \bottomrule
 \end{tabularx}
 \end{table}
-\subsection{Product backlog}
-\begin{table}[H]\centering\small
-\caption{Product backlog priorizado}
-\begin{tabularx}{\linewidth}{lXccc}
-\toprule
-\textbf{ID} & \textbf{Elemento} & \textbf{Prioridad} & \textbf{Sprint} & \textbf{Puntos} \\
-\midrule
-PB01 & Diagnóstico del DW y de los datos & Alta & 1 & 5 \\
-PB02 & Problema, Ishikawa, objetivos, KPIs & Alta & 1 & 3 \\
-PB03 & Carga del TPS y ETL con rechazos & Alta & 2 & 8 \\
-PB04 & Mejoras al DW (inventario, devoluciones, metas) & Alta & 2 & 5 \\
-PB05 & Regresiones, RFM, CLV & Media & 3 & 5 \\
-PB06 & Matriz de decisión y programación lineal & Media & 3 & 3 \\
-PB07 & Aplicación web por rol & Alta & 3 & 8 \\
-PB08 & Informe, diagramas UML y defensa & Media & 3 & 5 \\
-\bottomrule
-\end{tabularx}
-\end{table}
-\subsection{Estimación PERT}
-Tiempo esperado te = (o + 4m + p) / 6, en días de trabajo (o = optimista, m = más probable, p = pesimista).
+En conjunto, el 96,2 \% de las ventas tiene al menos una alerta. Las advertencias se conservan para no alterar los totales; los registros imposibles se separan como rechazos.
 
-\begin{table}[H]\centering\small
-\caption{Estimación PERT}
-\begin{tabularx}{\linewidth}{Xcccc}
-\toprule
-\textbf{Actividad} & \textbf{o} & \textbf{m} & \textbf{p} & \textbf{te} \\
-\midrule
-Diagnóstico de datos y DW & 2 & 3 & 5 & 3.2 \\
-Problema, Ishikawa, objetivos y KPIs & 1 & 2 & 3 & 2.0 \\
-Carga del TPS y ETL & 3 & 5 & 8 & 5.2 \\
-Data Warehouse y vistas & 2 & 3 & 5 & 3.2 \\
-Modelos estadísticos y financieros & 3 & 4 & 6 & 4.2 \\
-Optimización y matriz de decisión & 1 & 2 & 4 & 2.2 \\
-Aplicación por rol & 4 & 6 & 9 & 6.2 \\
-Informe, diagramas y defensa & 2 & 3 & 5 & 3.2 \\
-\bottomrule
-\end{tabularx}
-\end{table}
-Duración total estimada: 29.2 días de trabajo, que caben en los tres sprints.
-
-\subsection{Cronograma (Gantt)}
-\begin{center}\small\setlength{\tabcolsep}{2pt}\begin{tabular}{l*{6}{p{1.2cm}}}
-\textbf{Actividad} & S1 & S2 & S3 & S4 & S5 & S6\\\hline
-Diagnóstico y problema & \cellcolor{acento!60} & \cellcolor{acento!60} &  &  &  & \\
-TPS y ETL &  &  & \cellcolor{acento!60} & \cellcolor{acento!60} &  & \\
-Data Warehouse &  &  & \cellcolor{acento!60} & \cellcolor{acento!60} &  & \\
-Modelos y finanzas &  &  &  &  & \cellcolor{acento!60} & \\
-Optimización &  &  &  &  & \cellcolor{acento!60} & \cellcolor{acento!60}\\
-Aplicación &  &  &  & \cellcolor{acento!60} & \cellcolor{acento!60} & \cellcolor{acento!60}\\
-Informe y defensa &  &  &  &  &  & \cellcolor{acento!60}\\
-\end{tabular}\end{center}
-
-S1–S2 = Sprint 1, S3–S4 = Sprint 2, S5–S6 = Sprint 3 (semanas).
-
-\subsection{Recursos}
-\begin{table}[H]\centering\small
-\caption{Recursos del proyecto}
-\begin{tabularx}{\linewidth}{llX}
-\toprule
-\textbf{Recurso} & \textbf{Tipo} & \textbf{Uso} \\
-\midrule
-Integrantes del grupo & humano & análisis, ETL, aplicación, informe \\
-Docente (Product Owner) & humano & revisión y validación \\
-SQL Server 2022 en Docker & software (gratuito) & TPS y Data Warehouse \\
-Python, Flask, pandas, statsmodels & software libre & ETL, análisis, aplicación \\
-Enterprise Architect & software & diagramas UML 2.5 \\
-LaTeX (tectonic) & software libre & informe \\
-Computadora personal & hardware & desarrollo y pruebas \\
-\bottomrule
-\end{tabularx}
-\end{table}
-\subsection{Riesgos del proyecto}
-\begin{table}[H]\centering\small
-\caption{Riesgos del proyecto y respuesta}
-\begin{tabularx}{\linewidth}{lccX}
-\toprule
-\textbf{Riesgo} & \textbf{Prob.} & \textbf{Impacto} & \textbf{Respuesta} \\
-\midrule
-Datos del docente con errores o sintéticos & Alta & Alto & diagnóstico de calidad y reglas de rechazo/advertencia en el ETL \\
-Cambio de dataset o de requisitos & Media & Alto & ETL parametrizado; scripts que regeneran todo \\
-Falta de tiempo al cierre & Media & Medio & backlog priorizado; lo esencial primero \\
-Falla del equipo o pérdida de archivos & Baja & Alto & copias en la nube y respaldo de la base \\
-Integrante no disponible & Media & Medio & tareas documentadas y compartidas \\
-Herramienta sin licencia (EA en prueba) & Media & Bajo & modelo .qea exportable desde una licencia institucional \\
-\bottomrule
-\end{tabularx}
-\end{table}
-\section{UML para la aplicación}
-De PUDS se toman la lista de actores y casos de uso priorizados y la especificación de un caso de uso. Los diagramas se modelaron en Enterprise Architect siguiendo UML 2.5: casos de uso, secuencia, actividad, componentes, despliegue, clases y paquetes.
-
-\section{Normas de calidad}
-\begin{itemize}
-\item ISO/IEC/IEEE 29148:2018: requisitos funcionales y no funcionales (Fase 1).
-\item ISO 22301:2019: continuidad del negocio (Fase 6).
-\end{itemize}
-\chapter[FASE 1 · IDENTIFICACIÓN DEL PROBLEMA EMPRESARIAL]{Fase 1 · Identificación del problema empresarial}
-\section{Diagnóstico del diseño del Data Warehouse}
-\begin{table}[H]\centering\small
-\caption{Hallazgos en el diseño entregado}
-\begin{tabularx}{\linewidth}{lXX}
-\toprule
-\textbf{\#} & \textbf{Evidencia en el script} & \textbf{Problema que revela} \\
-\midrule
-H1 & Tablas creadas vacías, sin proceso de carga & Los datos del TPS no llegan al análisis \\
-H2 & «Verificar claves naturales contra el TPS» & Origen no verificado: aparecen inconsistencias graves \\
-H3 & Dimensiones tipo 1 (sin historia) & Se pierde la historia de clientes y productos \\
-H4 & Tiempo solo a nivel mes & No hay análisis diario ni semanal \\
-H5 & No hay hecho de inventario & No se detectan faltantes \\
-H6 & CHECK quantity > 0; el TPS no tiene devoluciones & Las devoluciones no se registran \\
-H7 & Sin promociones, canal ni metas & No se mide el cumplimiento ni las campañas \\
-H8 & Email, teléfono y nacimiento en el DW & Datos personales expuestos (UK GDPR) \\
-H9 & Sin bitácora ni respaldo; CREATE INDEX no re-ejecutable & Una falla no se detecta ni se recupera \\
-H10 & Existe otro DW (dw\_elite\_retail\_uk) & Sin requisitos documentados \\
-\bottomrule
-\end{tabularx}
-\end{table}
-\section{Diagnóstico de los datos de ventas}
-Al verificar el TPS, el 96.2 \% de las ventas presenta al menos una inconsistencia:
-
-\begin{table}[H]\centering\small
-\caption{Problemas de calidad detectados por el ETL}
-\begin{tabularx}{\linewidth}{lXrr}
-\toprule
-\textbf{Tabla} & \textbf{Problema} & \textbf{Filas} & \textbf{\%} \\
-\midrule
-sales\_raw\_oltp & Empleado de otra tienda registró la venta & 949.755 & 95.0 \% \\
-sales\_raw\_oltp & Venta anterior al registro del cliente & 143.804 & 14.4 \% \\
-sales\_raw\_oltp & Venta de producto inactivo & 106.026 & 10.6 \% \\
-customers\_master & Email repetido en otro cliente & 23.967 & 24.0 \% \\
-store\_locations & Gerente (manager\_id) no existe en staff\_records & 20 & 100.0 \% \\
-\bottomrule
-\end{tabularx}
-\end{table}
-\begin{itemize}
-\item Inventory Clerks (personal de depósito) registran ventas: falta separación de funciones.
-\item El TPS no guarda el precio cobrado (solo el de lista): no se miden descuentos ni promociones.
-\item 100 proveedores en 86 países, ninguno con más del 2 \%: no hay estrategia de compras.
-\item Las cifras son demasiado uniformes (tiendas, meses, medios de pago varían menos del 3 \%): o no hay gestión diferenciada, o los datos no reflejan la realidad.
-\end{itemize}
-\begin{figure}[H]\centering
-\includegraphics[width=0.8\linewidth]{05_calidad.png}
-\caption{Porcentaje de ventas con problemas de calidad}
-\end{figure}
-\section{Diagrama de Ishikawa}
-\begin{figure}[H]\centering
-\includegraphics[width=0.95\linewidth]{diag_ishikawa.png}
-\caption{Diagrama causa-efecto del problema central}
-\end{figure}
-\section{Requerimientos de información}
-\begin{center}\small
-\begin{tabularx}{\linewidth}{lX}
-\toprule
-\textbf{Usuario} & \textbf{Pregunta que necesita responder} \\
-\midrule
-Compras & ¿Qué proveedores y productos convienen? \\
-Gerente & ¿Qué decisiones mejoran el resultado y cuánto valen? \\
-Administrador & ¿La carga funcionó? ¿Los datos son confiables? \\
-\bottomrule
-\end{tabularx}
-\end{center}
-\section{Indicadores clave (KPIs)}
-\begin{table}[H]\centering\small
-\caption{Indicadores clave}
-\begin{tabularx}{\linewidth}{lXr}
-\toprule
-\textbf{KPI} & \textbf{Fórmula} & \textbf{Valor 2025} \\
-\midrule
-Ventas & suma de cantidad × precio & £ 8.621.562.381 \\
-Crecimiento & 2.º semestre / 1.er semestre − 1 & 1.0 \% \\
-Ticket promedio & ventas / transacciones & £ 8.622 \\
-Margen bruto & (precio − costo) / precio & 74.8 \% \\
-Ventas por m² & ventas tienda / m² & £ 28.925 – 209.594 \\
-Calidad del dato & ventas con advertencia / ventas & 96.2 \% \\
-Avance de una decisión & (actual − inicial) / (meta − inicial) & se mide en la app \\
-\bottomrule
-\end{tabularx}
-\end{table}
-\section{Requisitos del sistema}
-\begin{table}[H]\centering\small
-\caption{Requisitos funcionales y no funcionales}
-\begin{tabularx}{\linewidth}{lXll}
-\toprule
-\textbf{ID} & \textbf{Requisito} & \textbf{Prioridad} & \textbf{Verificación} \\
-\midrule
-RF-01 & Carga nocturna incremental TPS → DW & Alta & 2.ª ejecución = 0 filas \\
-RF-02 & Rechazar inválidas y marcar inconsistentes con motivo & Alta & tabla etl\_rechazos \\
-RF-03 & Bitácora de cada carga & Alta & etl\_bitacora OK/ERROR \\
-RF-04 & Acceso por rol & Alta & rol sin permiso → error 403 \\
-RF-05 & Aprobar, seguir y medir decisiones & Alta & avance calculado e historial auditable \\
-RF-06 & KPIs, calidad, modelos y matriz & Alta & pantallas del gerente \\
-RF-07 & Ejecutar la carga desde la app & Media & botón del administrador \\
-RF-08 & (Propuesto) validar en caja empleado, tienda y producto activo & Alta & 0 \% de esas advertencias \\
-RNF-01 & Cargar 1 millón de ventas en < 5 min & Alta & medido \textasciitilde{}33 s \\
-RNF-02 & Contraseñas con hash; análisis sin datos personales & Alta & tabla usuarios, vista anónima \\
-RNF-03 & ETL idempotente & Alta & re-ejecución probada \\
-RNF-04 & RTO < 4 h, RPO ≤ 24 h & Alta & simulacro semestral \\
-RNF-05 & Funciona sin internet & Media & librerías locales \\
-\bottomrule
-\end{tabularx}
-\end{table}
-\chapter[FASE 2 · CONSTRUCCIÓN Y ORGANIZACIÓN DE LOS DATOS]{Fase 2 · Construcción y organización de los datos}
-\section{Fuentes de datos}
-\begin{table}[H]\centering\small
-\caption{Fuentes y destino}
-\begin{tabularx}{\linewidth}{Xrl}
-\toprule
-\textbf{Tabla del TPS} & \textbf{Filas} & \textbf{Destino en el DW} \\
-\midrule
-sales\_raw\_oltp & 1.000.000 & fact\_ventas \\
-customers\_master & 100.000 & dim\_cliente \\
-products\_catalog + product\_categories & 2.000 / 10 & dim\_producto \\
-supplier\_directory & 100 & dim\_proveedor \\
-store\_locations & 20 & dim\_tienda \\
-staff\_records & 500 & dim\_empleado \\
-inventario\_conteos, devoluciones\_registradas (nuevas) & desde el TPS de la tienda & fact\_inventario, fact\_devoluciones \\
-\bottomrule
-\end{tabularx}
-\end{table}
-Único supuesto: las metas de venta (la fuente no las trae) = promedio mensual de cada tienda + 5 \%.
-
-\section{Integración y limpieza}
-ETL automatizado en Python (equivalente a un paquete SSIS con SQL Agent): extrae solo lo nuevo (incremental por txn\_id), valida cada fila, rechaza las inválidas (cantidad ≤ 0, referencias inexistentes) y marca con ADVERTENCIA las inconsistentes, sin perder ventas reales. Resultado: 1.000.000 de ventas cargadas, 0 rechazadas, 1.223.572 advertencias, en unos 33 segundos; la segunda ejecución carga 0 filas.
-
-\section{Modelo de datos}
 \begin{figure}[H]\centering
 \begin{tikzpicture}[font=\small, >=Stealth,
-  caja/.style={draw=tinta!70, line width=0.8pt, fill=gray!6, rounded corners=3pt, align=center, inner sep=5pt},
-  clave/.style={draw=acento, line width=1pt, fill=crema!45, rounded corners=3pt, align=center, inner sep=5pt},
-  persona/.style={draw=oscuro, line width=0.8pt, fill=oscuro, text=white, rounded corners=8pt, align=center, inner sep=5pt},
-  externo/.style={draw=tinta!50, line width=0.8pt, dashed, fill=white, rounded corners=3pt, align=center, inner sep=5pt},
-  limite/.style={draw=acento!70, line width=0.8pt, dashed, rounded corners=6pt, inner sep=14pt},
-  fl/.style={->, line width=0.8pt, color=tinta!75},
-  et/.style={font=\scriptsize, text=tinta!75, fill=white, inner sep=1.5pt}]
-\node[clave, minimum width=3.4cm, minimum height=1.5cm] (f) at (0,0) {\textbf{fact\_ventas}\\{\footnotesize cantidad, precio,}\\{\footnotesize costo, margen}};
-\node[caja, minimum width=2.9cm, minimum height=0.8cm] (d0) at (90:4.0cm and 2.9cm) {\textbf{dim\_tiempo}};
-\draw[line width=0.8pt, color=tinta!60] (f) -- (d0);
-\node[caja, minimum width=2.9cm, minimum height=0.8cm] (d1) at (38:4.0cm and 2.9cm) {\textbf{dim\_tienda}};
-\draw[line width=0.8pt, color=tinta!60] (f) -- (d1);
-\node[caja, minimum width=2.9cm, minimum height=0.8cm] (d2) at (-14:4.0cm and 2.9cm) {\textbf{dim\_producto}};
-\draw[line width=0.8pt, color=tinta!60] (f) -- (d2);
-\node[caja, minimum width=2.9cm, minimum height=0.8cm] (d3) at (-66:4.0cm and 2.9cm) {\textbf{dim\_proveedor}};
-\draw[line width=0.8pt, color=tinta!60] (f) -- (d3);
-\node[caja, minimum width=2.9cm, minimum height=0.8cm] (d4) at (-114:4.0cm and 2.9cm) {\textbf{dim\_empleado}};
-\draw[line width=0.8pt, color=tinta!60] (f) -- (d4);
-\node[caja, minimum width=2.9cm, minimum height=0.8cm] (d5) at (-166:4.0cm and 2.9cm) {\textbf{dim\_cliente}};
-\draw[line width=0.8pt, color=tinta!60] (f) -- (d5);
-\node[caja, minimum width=2.9cm, minimum height=0.8cm] (d6) at (142:4.0cm and 2.9cm) {\textbf{dim\_metodo\_pago}};
-\draw[line width=0.8pt, color=tinta!60] (f) -- (d6);
-\node[externo, minimum width=4.6cm, anchor=north] at (0,-3.7) {\textbf{Hechos agregados en este proyecto}\\{\footnotesize fact\_inventario, fact\_devoluciones, fact\_metas}\\{\footnotesize comparten las mismas dimensiones}};
+  caja/.style={draw=tinta!70, line width=0.8pt, fill=gray!6, rounded corners=3pt, align=center, inner sep=4pt},
+  clave/.style={draw=acento, line width=1pt, fill=crema!45, rounded corners=3pt, align=center, inner sep=4pt},
+  persona/.style={draw=oscuro, line width=0.8pt, fill=oscuro, text=white, rounded corners=6pt, align=center, inner sep=4pt},
+  banda/.style={draw=acento!75, line width=0.8pt, fill=crema!30, rounded corners=3pt, align=center, inner sep=4pt},
+  fl/.style={->, line width=0.8pt, color=tinta!75}]
+
+\draw[line width=1.2pt, color=tinta!80] (-6.1,0) -- (5.0,0);
+\draw[line width=1.2pt, color=tinta!80] (5.0,0) -- (4.35,0.38);
+\draw[line width=1.2pt, color=tinta!80] (5.0,0) -- (4.35,-0.38);
+\node[clave, text width=3.1cm, minimum height=1.05cm, anchor=west] at (5.05,0)
+  {\textbf{Decisiones sin información confiable}};
+
+\draw[line width=0.85pt, color=tinta!70] (-4.8,0) -- (-5.8,2.0);
+\draw[line width=0.85pt, color=tinta!70] (-1.7,0) -- (-2.7,2.0);
+\draw[line width=0.85pt, color=tinta!70] (1.4,0) -- (0.4,2.0);
+\draw[line width=0.85pt, color=tinta!70] (-3.3,0) -- (-4.3,-2.0);
+\draw[line width=0.85pt, color=tinta!70] (-0.2,0) -- (-1.2,-2.0);
+\draw[line width=0.85pt, color=tinta!70] (2.9,0) -- (1.9,-2.0);
+
+\node[caja, text width=2.65cm, anchor=south] at (-5.8,2.0)
+  {\textbf{Mano de obra}\\{\scriptsize responsables no definidos}};
+\node[caja, text width=2.65cm, anchor=south] at (-2.7,2.0)
+  {\textbf{Métodos}\\{\scriptsize ETL no implementado}};
+\node[caja, text width=2.65cm, anchor=south] at (0.4,2.0)
+  {\textbf{Maquinaria}\\{\scriptsize DW sin carga}};
+\node[caja, text width=2.65cm, anchor=north] at (-4.3,-2.0)
+  {\textbf{Materiales}\\{\scriptsize datos con alertas}};
+\node[caja, text width=2.65cm, anchor=north] at (-1.2,-2.0)
+  {\textbf{Medición}\\{\scriptsize indicadores dispersos}};
+\node[caja, text width=2.65cm, anchor=north] at (1.9,-2.0)
+  {\textbf{Medio ambiente}\\{\scriptsize fuentes desconectadas}};
+
 \end{tikzpicture}
-\caption{Modelo estrella del docente (1 hecho y 7 dimensiones) y hechos agregados}\end{figure}
-Se conserva íntegro el modelo del docente y se agregan (02\_mejoras\_propuestas.sql) fecha diaria, fact\_inventario, fact\_devoluciones, fact\_metas, etl\_bitacora, etl\_rechazos y vistas sin datos personales.
+\caption{Diagrama de Ishikawa con las causas del problema central}\end{figure}
+\subsection{Problema central}
+Elite Retail UK no dispone de una cadena confiable y trazable que convierta sus datos operativos en indicadores, modelos y seguimiento de decisiones. Esto limita la comparación entre alternativas y la verificación posterior de resultados.
 
-\section{Construcción del Data Warehouse}
-Capas de datos (nomenclatura de la industria): Bronce = tablas del TPS tal cual; Plata = datos validados por el ETL con advertencias y bitácora; Oro = modelo estrella listo para el análisis y la app.
+\subsection{Oportunidad}
+La oportunidad consiste en integrar las fuentes en un Data Warehouse, aplicar controles explícitos de calidad y vincular el análisis con tableros y un registro de decisiones. Así, una alerta deja de ser un dato oculto y se convierte en una condición gestionable.
 
-\chapter[FASE 3 · ANÁLISIS ESTADÍSTICO Y MODELIZACIÓN]{Fase 3 · Análisis estadístico y modelización}
-\section{Análisis exploratorio}
-\begin{figure}[H]\centering
-\includegraphics[width=0.85\linewidth]{01_ventas_mensuales.png}
-\caption{Ventas mensuales 2025}
-\end{figure}
-Las ventas son muy estables: variación mensual de 3.0 \% y crecimiento de 1.0 \% entre semestres. La mejor y la peor tienda difieren 2.4 \%, aunque el tamaño varía ×7.2. Se necesita el 70.5 \% de los productos para llegar al 80 \% de las ventas.
+\section{Objetivo del proyecto.}
+\subsection{Objetivo general}
+Desarrollar una solución de inteligencia de negocios que integre los datos de Elite Retail UK, produzca análisis verificables y apoye la selección, ejecución y seguimiento de decisiones.
 
-\section{Definición de variables}
-\begin{center}\small
-\begin{tabularx}{\linewidth}{Xll}
+\subsection{Objetivos específicos}
+\begin{enumerate}
+\item Integrar y depurar las fuentes mediante un ETL incremental y auditable.
+\item Organizar el Data Warehouse con un grano y claves consistentes.
+\item Definir KPIs y analizar relaciones, diferencias y patrones con métodos estadísticos.
+\item Comparar escenarios y alternativas con criterios financieros y de marketing.
+\item Optimizar la asignación del presupuesto de promoción bajo restricciones.
+\item Presentar resultados por rol y registrar el seguimiento de las decisiones.
+\end{enumerate}
+\section{Requerimientos de información.}
+\begin{table}[H]\centering\scriptsize
+\caption{Requerimientos de información para decisiones}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{2cm}}
 \toprule
-\textbf{Variable} & \textbf{Tipo} & \textbf{Fuente} \\
+\textbf{Decisión} & \textbf{Pregunta} & \textbf{Indicador} & \textbf{Grano} & \textbf{Frecuencia} & \textbf{Fuente} \\
 \midrule
-Ventas (£), unidades & dependiente & fact\_ventas \\
-Tamaño de tienda (m²) & independiente & dim\_tienda \\
-Mes, día de la semana & independiente categórica & dim\_tiempo \\
-Precio, costo & independiente / parámetro & dim\_producto \\
-Presupuesto por categoría & decisión & modelo de optimización \\
+Desempeño comercial & ¿Cómo evolucionan las ventas? & Ventas y crecimiento & Mes & Mensual & Ventas TPS \\
+Rentabilidad & ¿Cuánto margen genera la operación? & Margen bruto & Línea de venta & Mensual & Ventas TPS \\
+Tiendas & ¿Qué local usa mejor su espacio? & Ventas por m² & Tienda & Mensual & Tiendas y ventas \\
+Clientes & ¿Qué segmentos requieren acción? & RFM y CLV & Cliente & Mensual & Clientes y ventas \\
+Compras & ¿Dónde existe concentración? & Participación y HHI & Proveedor & Mensual & Proveedores y ventas \\
+Promoción & ¿Cómo asignar el presupuesto? & Margen neto & Categoría & Por campaña & Categorías y ventas \\
 \bottomrule
 \end{tabularx}
-\end{center}
-\section{Regresión 1: tamaño de tienda y ventas}
-Modelo: ventas = β0 + β1·m² + mes (n = 240 tienda-mes). R² = 0.732 (ajustado 0.711), pero β1 = £ -6.120 no es significativo (p = 0.573). El tamaño de la tienda no explica sus ventas; solo influye el mes. Ejemplo: Elite Retail - New Jenniferfort vende £ 28.925 por m², frente a £ 209.594 de Elite Retail - East Elizabethmouth.
+\end{table}
+La tabla se lee de izquierda a derecha: cada decisión se traduce en una pregunta; la pregunta se responde con un indicador; y el grano, la frecuencia y la fuente definen cómo producirlo sin mezclar niveles de detalle.
 
-\begin{figure}[H]\centering
-\includegraphics[width=0.75\linewidth]{04_tamano_vs_ventas.png}
-\caption{Tamaño de la tienda vs ventas}
-\end{figure}
-\section{Regresión 2: precio y unidades}
-Modelo log-log por producto (n = 2000): elasticidad = -0.0, p = 0.999, R² = 0.005. El precio NO explica cuánto se vende de cada producto (p ≥ 0,05). Los precios se fijan sin relación con la demanda.
-
-\section{Regresión 3: ventas diarias}
-Modelo: ventas del día = tendencia + día de la semana (n = 364). R² = 0.072, p = 0.0672: no hay patrón semanal (variación diaria 2.2 \%).
-
-\section{Interpretación de resultados}
-Que casi nada sea significativo es en sí un hallazgo: tiendas, precios, fidelidad y medios de pago rinden igual. O no existe gestión diferenciada, o los datos no reflejan la realidad; en ambos casos las decisiones actuales no se pueden evaluar.
-
-\section{Análisis de escenarios}
-Si los 3 proveedores principales (Sanchez, Wheeler and Harvey, James Group, Suarez LLC) suben su costo un 10 \%, el margen cae £ 9.666.388 (a 74.7 \%). El impacto es bajo porque las compras están dispersas.
-
-\chapter[FASE 4 · ANÁLISIS FINANCIERO Y DE MARKETING]{Fase 4 · Análisis financiero y de marketing}
-\section{Indicadores financieros}
-\begin{center}\small
-\begin{tabularx}{\linewidth}{lrX}
+\section{Definición de indicadores clave (KPIs).}
+\begin{table}[H]\centering\small
+\caption{Indicadores clave}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{3.2cm}}
 \toprule
-\textbf{Indicador} & \textbf{Valor} & \textbf{Lectura} \\
+\textbf{KPI} & \textbf{Definición} & \textbf{Valor observado} \\
 \midrule
-Margen bruto & 74.8 \% & de 15.9 \% a 99.5 \% por producto \\
-Ventas por m² & £ 46.814 & muy desigual entre tiendas \\
-Ventas por empleado & £ 17.243.125 & no atribuible (95 \% en otra tienda) \\
-Productos inactivos vendidos & 212 & 10.8 \% de las ventas \\
+Ventas & \(\sum (q_i p_i)\) & £ 8.621.562.381 \\
+Margen bruto & \(\sum q_i(p_i-c_i)\) & £ 6.447.386.729 \\
+Margen porcentual & \(100\,M/V\) & 74,8 \% \\
+Ticket promedio & \(V/N\) & £ 8.621,56 \\
+Ventas por empleado & \(V/E\) & £ 17.243.125 \\
+Ventas por m² & \(V/A\) & £ 46.814 \\
+Retención & \(100\,(1-\text{abandono})\) & 99,4 \% \\
+CLV & \(\text{gasto anual}\times\text{margen}\times\text{vida esperada}\) & £ 322.382 \\
 \bottomrule
 \end{tabularx}
-\end{center}
-\section{Evaluación de alternativas de decisión}
-Método: matriz multicriterio. Puntaje = 50 \% ROI (normalizado 1-5) + 25 \% riesgo bajo + 25 \% facilidad. Montos estimados con supuestos declarados, a validar en un piloto.
+\end{table}
+En las fórmulas, \(q_i\), \(p_i\) y \(c_i\) son la cantidad, el precio y el costo unitario de la línea de venta \(i\); \(V\) son las ventas totales, \(M\) el margen bruto, \(N\) el número de transacciones, \(E\) el número de empleados y \(A\) la superficie total de las tiendas en m². Cada KPI responde a una fila de la tabla de requerimientos: ventas y margen a desempeño y rentabilidad, ventas por m² a tiendas, y retención y CLV a clientes.
+
+\chapter[FASE 2. CONSTRUCCIÓN Y ORGANIZACIÓN DE LOS DATOS]{FASE 2. Construcción y organización de los datos}
+Materia que aporta: Data Warehousing. Esta fase identifica las fuentes, las integra y limpia, y construye el Data Warehouse que alimenta todo el análisis posterior.
+
+\section{Identificación de fuentes de datos.}
+\begin{table}[H]\centering\small
+\caption{Fuentes operativas principales}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.2cm}}
+\toprule
+\textbf{Fuente} & \textbf{Contenido} & \textbf{Uso} \\
+\midrule
+sales\_raw\_oltp & Transacciones y líneas de venta & Hecho de ventas y métricas \\
+customers\_master & Datos y nivel de fidelidad & Dimensión cliente y RFM \\
+products\_catalog & Producto, estado y categoría & Dimensión producto \\
+supplier\_directory & Proveedor y ubicación & Dimensión proveedor \\
+store\_locations & Tienda, región, tipo y superficie & Dimensión tienda \\
+staff\_records & Empleado y cargo & Dimensión empleado \\
+\bottomrule
+\end{tabularx}
+\end{table}
+La procedencia declarada en los resultados es: Elite Retail Transaction Dataset - UK (dataset oficial del caso, Kaggle, CC BY 4.0) · ventas 01/01/2025 – 30/12/2025.
+
+\section{Integración y limpieza de datos.}
+El proceso de etl/etl\_elite\_retail.py carga primero las dimensiones. Usa MERGE para actualizar atributos existentes e insertar miembros nuevos en cliente, producto, proveedor, tienda, empleado y método de pago. La dimensión tiempo se completa con los periodos que aún no existen; después se cargan los hechos y se aplica MERGE a fact\_metas.
+
+\begin{itemize}
+\item Extracción incremental: selecciona únicamente transacciones posteriores al último identificador cargado.
+\item Rechazo: una fila imposible no entra al hecho y se registra en etl\_rechazos con la acción RECHAZADA.
+\item Advertencia: una fila sospechosa pero utilizable entra al hecho y también queda en etl\_rechazos con la acción ADVERTENCIA.
+\item Trazabilidad: la bitácora conserva el estado y las cantidades procesadas de cada ejecución.
+\item Idempotencia: las claves de origen y las comprobaciones de existencia evitan duplicar hechos.
+\end{itemize}
+Esta separación es importante: eliminar toda fila advertida sesgaría ventas y margen, mientras cargar una fila imposible rompería la integridad del modelo.
+
+\section{Diseño del modelo de datos.}
+El grano de fact\_ventas es una línea de venta por transacción y producto. Todas las medidas deben interpretarse en ese nivel antes de agregarse.
 
 \begin{table}[H]\centering\small
-\caption{Matriz de decisión}
-\begin{tabularx}{\linewidth}{Xrrrr}
+\caption{Matriz de bus del Data Warehouse}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.3cm}ccccccc}
 \toprule
-\textbf{Alternativa} & \textbf{Inversión £} & \textbf{Beneficio £/año} & \textbf{ROI} & \textbf{Puntaje} \\
+\textbf{Proceso} & \textbf{Tiempo} & \textbf{Cliente} & \textbf{Producto} & \textbf{Proveedor} & \textbf{Tienda} & \textbf{Empleado} & \textbf{Pago} \\
 \midrule
-Validar en caja empleado + tienda + producto activo & 60.000 & 32.236.934 & 53.628 \% & 3.82 \\
-Consolidar proveedores (100 → 40) & 80.000 & 65.225.270 & 81.432 \% & 3.5 \\
-Reactivar clientes «en riesgo» & 1.033.950 & 162.595.934 & 15.626 \% & 3.13 \\
-Rediseñar programa de fidelidad & 43.101.265 & 64.464.075 & 50 \% & 2.0 \\
-Cerrar / reducir la tienda con menor venta por m² & 250.000 & 1.200.000 & 380 \% & 1.26 \\
+Ventas & X & X & X & X & X & X & X \\
+Inventario & X &  & X &  & X &  &  \\
+Devoluciones & X &  & X &  & X &  &  \\
+Metas & X &  &  &  & X &  &  \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\small, >=Stealth,
+  caja/.style={draw=tinta!70, line width=0.8pt, fill=gray!6, rounded corners=3pt, align=center, inner sep=4pt},
+  clave/.style={draw=acento, line width=1pt, fill=crema!45, rounded corners=3pt, align=center, inner sep=4pt},
+  persona/.style={draw=oscuro, line width=0.8pt, fill=oscuro, text=white, rounded corners=6pt, align=center, inner sep=4pt},
+  banda/.style={draw=acento!75, line width=0.8pt, fill=crema!30, rounded corners=3pt, align=center, inner sep=4pt},
+  fl/.style={->, line width=0.8pt, color=tinta!75}]
+\node[clave, inner sep=5pt] (f) at (0,0) {\begin{minipage}{3.9cm}\centering\textbf{fact\_ventas}\par\vspace{1pt}\hrule\vspace{2pt}\raggedright {\scriptsize \underline{\textbf{venta\_key}} \textcolor{acento}{PK}}\\[-1pt]{\scriptsize sale\_id, sale\_detail\_id}\\[-1pt]{\scriptsize tiempo\_key \textcolor{acento}{FK}}\\[-1pt]{\scriptsize cliente\_key \textcolor{acento}{FK}}\\[-1pt]{\scriptsize producto\_key \textcolor{acento}{FK}}\\[-1pt]{\scriptsize proveedor\_key \textcolor{acento}{FK}}\\[-1pt]{\scriptsize tienda\_key \textcolor{acento}{FK}}\\[-1pt]{\scriptsize empleado\_key \textcolor{acento}{FK}}\\[-1pt]{\scriptsize metodo\_pago\_key \textcolor{acento}{FK}}\\[-1pt]{\scriptsize \textit{quantity, unit\_price, unit\_cost}}\\[-1pt]{\scriptsize \textit{sales\_amount, cost\_amount}}\\[-1pt]{\scriptsize \textit{gross\_margin}}\end{minipage}};
+\node[caja, inner sep=4pt] (w0) at (-5.9,3.2) {\begin{minipage}{3.2cm}\centering\textbf{dim\_tiempo}\par\vspace{1pt}\hrule\vspace{2pt}\raggedright {\scriptsize \underline{\textbf{tiempo\_key}} \textcolor{acento}{PK}}\\[-1pt]{\scriptsize mes, nombre\_mes}\\[-1pt]{\scriptsize semestre, año}\end{minipage}};
+\draw[line width=0.8pt, color=tinta!70] (w0.east) -- ++(0.55,0) |- (f.west |- 0,1.7600000000000002);
+\node[font=\scriptsize\bfseries, color=acento, anchor=south] at ([xshift=4pt]w0.east) {1};
+\node[font=\scriptsize\bfseries, color=acento, anchor=south] at ([xshift=-6pt]f.west |- 0,1.7600000000000002) {N};
+\node[caja, inner sep=4pt] (w1) at (-5.9,0) {\begin{minipage}{3.2cm}\centering\textbf{dim\_cliente}\par\vspace{1pt}\hrule\vspace{2pt}\raggedright {\scriptsize \underline{\textbf{cliente\_key}} \textcolor{acento}{PK}}\\[-1pt]{\scriptsize customer\_id}\\[-1pt]{\scriptsize full\_name, gender}\\[-1pt]{\scriptsize city, country}\\[-1pt]{\scriptsize loyalty\_tier\_name}\\[-1pt]{\scriptsize registration\_date}\end{minipage}};
+\draw[line width=0.8pt, color=tinta!70] (w1.east) -- ++(0.55,0) |- (f.west |- 0,0.0);
+\node[font=\scriptsize\bfseries, color=acento, anchor=south] at ([xshift=4pt]w1.east) {1};
+\node[font=\scriptsize\bfseries, color=acento, anchor=south] at ([xshift=-6pt]f.west |- 0,0.0) {N};
+\node[caja, inner sep=4pt] (w2) at (-5.9,-3.2) {\begin{minipage}{3.2cm}\centering\textbf{dim\_metodo\_pago}\par\vspace{1pt}\hrule\vspace{2pt}\raggedright {\scriptsize \underline{\textbf{metodo\_pago\_key}} \textcolor{acento}{PK}}\\[-1pt]{\scriptsize payment\_method\_name}\end{minipage}};
+\draw[line width=0.8pt, color=tinta!70] (w2.east) -- ++(0.55,0) |- (f.west |- 0,-1.7600000000000002);
+\node[font=\scriptsize\bfseries, color=acento, anchor=south] at ([xshift=4pt]w2.east) {1};
+\node[font=\scriptsize\bfseries, color=acento, anchor=south] at ([xshift=-6pt]f.west |- 0,-1.7600000000000002) {N};
+\node[caja, inner sep=4pt] (e0) at (5.9,3.0) {\begin{minipage}{3.2cm}\centering\textbf{dim\_producto}\par\vspace{1pt}\hrule\vspace{2pt}\raggedright {\scriptsize \underline{\textbf{producto\_key}} \textcolor{acento}{PK}}\\[-1pt]{\scriptsize product\_id, sku\_code}\\[-1pt]{\scriptsize product\_name, brand}\\[-1pt]{\scriptsize category\_name}\\[-1pt]{\scriptsize department, is\_active}\end{minipage}};
+\draw[line width=0.8pt, color=tinta!70] (e0.west) -- ++(-0.55,0) |- (f.east |- 0,1.6500000000000001);
+\node[font=\scriptsize\bfseries, color=acento, anchor=south] at ([xshift=-4pt]e0.west) {1};
+\node[font=\scriptsize\bfseries, color=acento, anchor=south] at ([xshift=6pt]f.east |- 0,1.6500000000000001) {N};
+\node[caja, inner sep=4pt] (e1) at (5.9,0) {\begin{minipage}{3.2cm}\centering\textbf{dim\_proveedor}\par\vspace{1pt}\hrule\vspace{2pt}\raggedright {\scriptsize \underline{\textbf{proveedor\_key}} \textcolor{acento}{PK}}\\[-1pt]{\scriptsize supplier\_id}\\[-1pt]{\scriptsize company\_name, country}\\[-1pt]{\scriptsize credit\_limit}\\[-1pt]{\scriptsize payment\_terms}\end{minipage}};
+\draw[line width=0.8pt, color=tinta!70] (e1.west) -- ++(-0.55,0) |- (f.east |- 0,0.0);
+\node[font=\scriptsize\bfseries, color=acento, anchor=south] at ([xshift=-4pt]e1.west) {1};
+\node[font=\scriptsize\bfseries, color=acento, anchor=south] at ([xshift=6pt]f.east |- 0,0.0) {N};
+\node[caja, inner sep=4pt] (e2) at (5.9,-3.0) {\begin{minipage}{3.2cm}\centering\textbf{dim\_tienda}\par\vspace{1pt}\hrule\vspace{2pt}\raggedright {\scriptsize \underline{\textbf{tienda\_key}} \textcolor{acento}{PK}}\\[-1pt]{\scriptsize store\_id, store\_name}\\[-1pt]{\scriptsize store\_type, region}\\[-1pt]{\scriptsize square\_footage}\end{minipage}};
+\draw[line width=0.8pt, color=tinta!70] (e2.west) -- ++(-0.55,0) |- (f.east |- 0,-1.6500000000000001);
+\node[font=\scriptsize\bfseries, color=acento, anchor=south] at ([xshift=-4pt]e2.west) {1};
+\node[font=\scriptsize\bfseries, color=acento, anchor=south] at ([xshift=6pt]f.east |- 0,-1.6500000000000001) {N};
+\node[caja, inner sep=4pt] (s) at (0,-5.3) {\begin{minipage}{3.2cm}\centering\textbf{dim\_empleado}\par\vspace{1pt}\hrule\vspace{2pt}\raggedright {\scriptsize \underline{\textbf{empleado\_key}} \textcolor{acento}{PK}}\\[-1pt]{\scriptsize staff\_id, staff\_name}\\[-1pt]{\scriptsize job\_title, hire\_date}\\[-1pt]{\scriptsize is\_full\_time}\end{minipage}};
+\draw[line width=0.8pt, color=tinta!70] (s.north) -- (f.south);
+\node[font=\scriptsize\bfseries, color=acento, anchor=west] at ([yshift=4pt]s.north) {1};
+\node[font=\scriptsize\bfseries, color=acento, anchor=west] at ([yshift=-7pt]f.south) {N};
+\end{tikzpicture}
+\caption{Modelo estrella de ventas: atributos, claves primarias (PK), foráneas (FK) y cardinalidad 1:N}\end{figure}
+\begin{table}[H]\centering\small
+\caption{Descripción de las dimensiones}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Dimensión} & \textbf{Descripción} \\
+\midrule
+dim\_tiempo & Mes, nombre del mes, semestre y año. \\
+dim\_cliente & Cliente, ubicación y nivel de fidelidad. \\
+dim\_producto & Producto, categoría, marca, estado y atributos. \\
+dim\_proveedor & Proveedor, país y condiciones comerciales. \\
+dim\_tienda & Tienda, región, tipo, responsable y superficie. \\
+dim\_empleado & Empleado, cargo, fecha de contratación y jornada. \\
+dim\_metodo\_pago & Método usado en la transacción. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+El esquema físico se encuentra en sql/ y mantiene las relaciones PK/FK mostradas en el diagrama.
+
+\section{Construcción del Data Warehouse.}
+\begin{table}[H]\centering\small
+\caption{Orden de ejecución de scripts SQL}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Orden} & \textbf{Script} & \textbf{Propósito} \\
+\midrule
+Base & 01\_DW\_Elite\_Retail\_Destino\_original.sql & Crea dimensiones, hecho de ventas, relaciones e índices. \\
+Mejoras & 02\_mejoras\_propuestas.sql & Agrega bitácora, rechazos, hechos complementarios y vistas. \\
+Acceso & 03\_usuario\_app.sql & Define usuarios y permisos mínimos. \\
+Decisiones & 04\_decisiones.sql & Crea el registro y seguimiento de decisiones. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+La carga respeta el orden dimensiones → hechos. Las claves sustitutas aíslan el Data Warehouse de cambios en las claves operativas; las claves foráneas protegen la integridad; y los índices de las claves y fechas apoyan uniones y filtros.
+
+\begin{table}[H]\centering\small
+\caption{Filas observadas por tabla}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xr>{\raggedright\arraybackslash}Xr}
+\toprule
+\textbf{Tabla} & \textbf{Filas} & \textbf{Tabla} & \textbf{Filas} \\
+\midrule
+dim\_cliente & 100.000 & dim\_empleado & 500 \\
+dim\_metodo\_pago & 4 & dim\_producto & 2.000 \\
+dim\_proveedor & 100 & dim\_tiempo & 12 \\
+dim\_tienda & 20 & etl\_bitacora & 10 \\
+etl\_rechazos & 1.223.572 & fact\_devoluciones & 0 \\
+fact\_inventario & 0 & fact\_metas & 240 \\
+fact\_ventas & 1.000.000 &  &  \\
 \bottomrule
 \end{tabularx}
 \end{table}
 \begin{itemize}
-\item Validar en caja empleado + tienda + producto activo: desarrollo en el TPS £ 60k; permite metas y comisiones reales → +0,5 \% de ventas.
-\item Consolidar proveedores (100 → 40): negociación y transición £ 80k; ahorro 3 \% del costo de compra.
-\item Reactivar clientes «en riesgo»: £ 50 por cliente (llamada + descuento); se recupera el 10 \% de su gasto.
-\item Rediseñar programa de fidelidad: beneficios = 1 \% de ventas Gold/Platinum; suben su gasto 2 \%.
-\item Cerrar / reducir la tienda con menor venta por m²: costo de cierre £ 250k; ahorro de alquiler y personal ≈ £ 1,2 M/año, ventas se trasladan a otras tiendas.
+\item Validación de conteos entre fuente, hechos y dimensiones.
+\item Validación de claves foráneas sin correspondencia.
+\item Comprobación de duplicados mediante claves de origen.
+\item Conciliación de ventas, margen y cantidad con los KPIs publicados.
+\item Revisión separada de rechazos y advertencias por motivo.
 \end{itemize}
-\begin{figure}[H]\centering
-\includegraphics[width=0.85\linewidth]{07_alternativas.png}
-\caption{Puntaje por alternativa}
-\end{figure}
-\section{Impacto financiero de las decisiones}
-Mejor alternativa: «Validar en caja empleado + tienda + producto activo». No es la de mayor ROI, pero combina ROI alto, bajo riesgo y facilidad, y corrige la causa raíz que hoy impide medir las demás. Recuperar el 10 \% del gasto de los clientes «en riesgo» equivale a unas £ 217.426.229.
+\chapter[FASE 3. ANÁLISIS ESTADÍSTICO Y MODELIZACIÓN]{FASE 3. Análisis estadístico y modelización}
+Materias que aportan: Métodos y Programas Estadísticos para Ciencia de Datos IV (puntos 6.1 a 6.4) y Modelización Empresarial I (puntos 6.5 a 6.7).
 
-\section{Análisis de clientes y segmentación}
+\section{Análisis exploratorio de datos.}
 \begin{figure}[H]\centering
-\includegraphics[width=0.75\linewidth]{06_rfm.png}
-\caption{Segmentos RFM: porcentaje de ventas}
+\includegraphics[width=0.9\linewidth]{01_ventas_mensuales.png}
+\caption{Ventas mensuales}
 \end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.82\linewidth]{02_tiendas_m2.png}
+\caption{Ventas por metro cuadrado de cada tienda}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.82\linewidth]{03_categorias.png}
+\caption{Margen bruto porcentual por categoría con costos observados}
+\end{figure}
+Las ventas mensuales tienen un coeficiente de variación de 3,0 \%. La mejor tienda registra £ 436.651.817 y la diferencia entre la mejor y la peor es 2,4 \%. Sin embargo, la productividad por superficie varía desde £ 28.925 hasta £ 209.594 por m².
+
+El 70,5 \% de los productos acumula el ochenta por ciento de las ventas, por lo que no aparece un Pareto concentrado. Además, 212 productos inactivos generan £ 930.672.816.
+
+\section{Identificación de relaciones y patrones.}
 \begin{table}[H]\centering\small
-\caption{Segmentación RFM y acción}
-\begin{tabularx}{\linewidth}{lrrX}
+\caption{Matriz de correlación}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.5cm}rrrrr}
 \toprule
-\textbf{Segmento} & \textbf{Clientes} & \textbf{\% ventas} & \textbf{Decisión} \\
+\textbf{Variable} & \textbf{Cantidad} & \textbf{Precio} & \textbf{Costo} & \textbf{Venta} & \textbf{Margen} \\
 \midrule
-Campeones & 24.516 & 33.0 \% & programa VIP, preventa \\
-En riesgo (eran buenos) & 20.679 & 25.0 \% & llamada del equipo de ventas + incentivo \\
-Nuevos / prometedores & 20.679 & 16.0 \% & incentivo a la segunda compra \\
-Necesitan atención & 17.300 & 14.0 \% & campaña por email \\
-Perdidos & 16.822 & 12.0 \% & campaña masiva de bajo costo \\
+Cantidad & 1,00 & 0,00 & 0,00 & 0,88 & 0,77 \\
+Precio & 0,00 & 1,00 & 0,02 & 0,42 & 0,49 \\
+Costo & 0,00 & 0,02 & 1,00 & 0,01 & -0,25 \\
+Venta & 0,88 & 0,42 & 0,01 & 1,00 & 0,95 \\
+Margen & 0,77 & 0,49 & -0,25 & 0,95 & 1,00 \\
 \bottomrule
 \end{tabularx}
 \end{table}
-\section{Indicadores de marketing}
-\begin{center}\small
-\begin{tabularx}{\linewidth}{Xr}
+La relación más alta es venta-margen, con \(r=0{,}95\). Cantidad y venta alcanzan \(r=0{,}88\). Estas asociaciones son coherentes con la construcción aritmética de las medidas y no prueban causalidad.
+
+\begin{table}[H]\centering\small
+\caption{ANOVA de importe de venta por factor}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xrrrr}
+\toprule
+\textbf{Factor} & \textbf{Grupos} & \textbf{\(F\)} & \textbf{\(p\)} & \textbf{\(\eta^2\)} \\
+\midrule
+nivel & 4 & 0,66 & 0,5765 & 0,000 \% \\
+pago & 4 & 1,00 & 0,3905 & 0,000 \% \\
+categoria & 10 & 20,18 & 0,0000 & 0,090 \% \\
+tipo & 3 & 0,33 & 0,7153 & 0,000 \% \\
+region & 5 & 0,31 & 0,8683 & 0,000 \% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+El ANOVA usa 200.000 observaciones. Categoría presenta \(F=20{,}18\), \(p=0{,}0000\) y \(\eta^2=0{,}090\) por ciento. Aunque el contraste detecta diferencias, el tamaño del efecto es muy pequeño; no justifica una política general sin analizar rentabilidad y capacidad.
+
+\section{Aplicación de métodos estadísticos.}
+\subsection{Regresión de ventas mensuales por tienda}
+\(H_0\): los coeficientes explicativos son iguales a cero. \(H_1\): al menos un coeficiente es distinto de cero.
+
+\[
+Y_{tm}=\beta_0+\beta_1\,\text{tipo}_t+\beta_2\,\text{región}_t+\beta_3\,\text{miles de m}^2_t+\varepsilon_{tm}
+\]
+
+\begin{table}[H]\centering\scriptsize
+\caption{Coeficientes: regresión de ventas mensuales por tienda}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{2.4cm}>{\raggedleft\arraybackslash}p{2.4cm}>{\raggedleft\arraybackslash}p{1.4cm}>{\raggedleft\arraybackslash}p{1.5cm}}
+\toprule
+\textbf{Variable} & \textbf{\(b\)} & \textbf{EE} & \textbf{\(t\)} & \textbf{\(p\)} \\
+\midrule
+Constante & 36.861.516,224 & 231.168,050 & 159,46 & 0,0000 \\
+Tipo: Online Warehouse & -32.683,179 & 125.516,639 & -0,26 & 0,7948 \\
+Tipo: Supermarket & 17.690,658 & 119.999,106 & 0,15 & 0,8829 \\
+Región: Este & 268.970,875 & 164.242,656 & 1,64 & 0,1029 \\
+Región: Norte & 179.572,264 & 163.144,952 & 1,10 & 0,2722 \\
+Región: Sur & 168.539,377 & 168.716,598 & 1,00 & 0,3189 \\
+Región: Oeste & 97.221,915 & 149.065,896 & 0,65 & 0,5149 \\
+Superficie (miles de m²) & -6.119,604 & 10.850,125 & -0,56 & 0,5733 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{table}[H]\centering\small
+\caption{Resumen y diagnósticos del modelo}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{rrrrrr}
+\toprule
+\textbf{\(n\)} & \textbf{\(F\)} & \textbf{\(p_F\)} & \textbf{\(R^2\)} & \textbf{Durbin-Watson} & \textbf{\(p_{JB}\)} \\
+\midrule
+240 & 33,60 & 0,0000 & 0,732 & 1,90 & 0,7751 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\subsection{Regresión de unidades por precio}
+\(H_0\): la elasticidad precio es igual a cero. \(H_1\): la elasticidad precio es distinta de cero.
+
+\[
+\log(Q_i)=\beta_0+\beta_1\log(P_i)+\varepsilon_i
+\]
+
+\begin{table}[H]\centering\scriptsize
+\caption{Coeficientes: regresión de unidades por precio}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{2.4cm}>{\raggedleft\arraybackslash}p{2.4cm}>{\raggedleft\arraybackslash}p{1.4cm}>{\raggedleft\arraybackslash}p{1.5cm}}
+\toprule
+\textbf{Variable} & \textbf{\(b\)} & \textbf{EE} & \textbf{\(t\)} & \textbf{\(p\)} \\
+\midrule
+Constante & 8,564 & 0,028 & 306,10 & 0,0000 \\
+log(precio) & 0,000 & 0,004 & 0,00 & 0,9993 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{table}[H]\centering\small
+\caption{Resumen y diagnósticos del modelo}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{rrrrrr}
+\toprule
+\textbf{\(n\)} & \textbf{\(F\)} & \textbf{\(p_F\)} & \textbf{\(R^2\)} & \textbf{Durbin-Watson} & \textbf{\(p_{JB}\)} \\
+\midrule
+2.000 & 0,93 & 0,5084 & 0,005 & 1,75 & 0,0067 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\subsection{Regresión de ventas diarias por día de la semana}
+\(H_0\): las medias condicionadas por día son iguales. \(H_1\): al menos un día presenta una diferencia.
+
+\[
+Y_d=\beta_0+\sum_j\beta_j D_{jd}+\varepsilon_d
+\]
+
+\begin{table}[H]\centering\scriptsize
+\caption{Coeficientes: regresión de ventas diarias por día de la semana}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{2.4cm}>{\raggedleft\arraybackslash}p{2.4cm}>{\raggedleft\arraybackslash}p{1.4cm}>{\raggedleft\arraybackslash}p{1.5cm}}
+\toprule
+\textbf{Variable} & \textbf{\(b\)} & \textbf{EE} & \textbf{\(t\)} & \textbf{\(p\)} \\
+\midrule
+Lunes & 388.835,838 & 99.050,603 & 3,93 & 0,0001 \\
+Sábado & 79.536,259 & 98.987,985 & 0,80 & 0,4222 \\
+Domingo & 229.800,266 & 99.019,299 & 2,32 & 0,0209 \\
+Jueves & 140.811,789 & 98.956,659 & 1,42 & 0,1556 \\
+Martes & 123.002,623 & 99.050,545 & 1,24 & 0,2151 \\
+Miércoles & 93.655,269 & 98.987,947 & 0,95 & 0,3447 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{table}[H]\centering\small
+\caption{Resumen y diagnósticos del modelo}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{rrrrrr}
+\toprule
+\textbf{\(n\)} & \textbf{\(F\)} & \textbf{\(p_F\)} & \textbf{\(R^2\)} & \textbf{Durbin-Watson} & \textbf{\(p_{JB}\)} \\
+\midrule
+364 & 1,58 & 0,0672 & 0,072 & 2,03 & 0,7375 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section{Interpretación de resultados.}
+El primer resultado es que el tamaño de la tienda no explica sus ventas. Aunque el modelo de tiendas alcanza \(R^2=0{,}732\), esa capacidad explicativa viene de la región y el formato; el coeficiente de la superficie es negativo y no significativo (\(p=0{,}5730\)). Para la empresa esto significa que ampliar un local no garantiza vender más: las decisiones de espacio deben basarse en la venta por metro cuadrado y en el margen, no en los metros por sí solos.
+
+El segundo resultado es que, con estos datos, el precio no explica las unidades vendidas. La elasticidad estimada es prácticamente cero (\(p=0{,}9990\), \(R^2=0{,}005\)). Esto no prueba que los clientes sean indiferentes al precio, porque los datos no provienen de un experimento con cambios controlados; lo que indica es que no hay evidencia suficiente para fijar una política general de precios. La forma correcta de averiguarlo es probar cambios de precio en pilotos por producto y tienda.
+
+El tercer resultado es que la semana no muestra un patrón firme. El modelo de ventas diarias no es significativo en conjunto (\(p=0{,}0672\)) y explica apenas el 7,2 \% de la variación, de modo que no se justifica rediseñar turnos ni promociones por día.
+
+El ANOVA lleva a la misma lectura. El nivel de fidelidad, el método de pago, el tipo de tienda y la región no cambian el importe promedio de una compra. Llama la atención el caso de la fidelidad: un cliente Gold o Platinum gasta lo mismo por compra que uno Bronze, lo que sugiere que el programa no está premiando el comportamiento que debería. La categoría sí presenta una diferencia estadísticamente significativa, pero explica apenas el 0,090 \% de la variación; con 200.000 observaciones, hasta diferencias mínimas resultan significativas, y esta no alcanza para cambiar el surtido.
+
+Finalmente, el análisis de sensibilidad muestra que el margen depende sobre todo del precio: una variación de 10 \% en el precio mueve el margen en 13,4 \%, mientras que la misma variación en el costo lo mueve solo 3,4 \%. Por lo tanto, proteger el precio es más importante que recortar costos.
+
+En conjunto, el negocio resulta muy uniforme: casi ninguna variable distingue a tiendas, días o clientes. Esto puede deberse a que el conjunto de datos es sintético o a que la empresa no diferencia metas ni acciones. En ambos casos la conclusión práctica es la misma: antes de aplicar reglas generales conviene probar con pilotos y medir los resultados.
+
+\section{Definición de variables empresariales.}
+\begin{table}[H]\centering\small
+\caption{Variables del modelo empresarial}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedleft\arraybackslash}X}
+\toprule
+\textbf{Variable} & \textbf{Tipo} & \textbf{Unidad} & \textbf{Rango de análisis} & \textbf{Valor base} \\
+\midrule
+Ventas base V & No controlable directamente & £ & Valor observado & £ 8.621.562.381 \\
+Costo base C & No controlable directamente & £ & Valor observado & £ 2.174.175.652 \\
+Cambio de cantidad Δq & No controlable directamente & \% & -10 \% a +10 \% & 0,0 \% \\
+Cambio de precio Δp & Controlable & \% & -10 \% a +10 \% & 0,0 \% \\
+Cambio de costo Δc & Parcialmente controlable & \% & -10 \% a +10 \% & 0,0 \% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section{Construcción del modelo.}
+\[
+M=V(1+\Delta q)(1+\Delta p)-C(1+\Delta q)(1+\Delta c)
+\]
+
+Los valores base son \(V=8.621.562.381\) y \(C=2.174.175.652\). En el escenario base, \(\Delta q=\Delta p=\Delta c=0\), por lo que el margen coincide con £ 6.447.386.729.
+
+\begin{itemize}
+\item La cantidad modifica ventas y costo en la misma proporción.
+\item El precio modifica el ingreso, pero no el costo unitario.
+\item El costo unitario modifica el costo total, pero no el ingreso.
+\item No se modelan interacciones adicionales, impuestos, capacidad ni reacción competitiva.
+\item Los escenarios son pruebas de sensibilidad, no pronósticos causales.
+\end{itemize}
+\section{Análisis de escenarios.}
+\begin{table}[H]\centering\small
+\caption{Escenarios empresariales}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xrrrrrr}
+\toprule
+\textbf{Escenario} & \textbf{\(\Delta q\)} & \textbf{\(\Delta p\)} & \textbf{\(\Delta c\)} & \textbf{Ventas} & \textbf{Margen} & \textbf{Variación} \\
+\midrule
+Pesimista & -5,0 \% & -2,0 \% & 5,0 \% & £ 8.026.674.577 & £ 5.857.934.363 & -9,1 \% \\
+Base & 0,0 \% & 0,0 \% & 0,0 \% & £ 8.621.562.381 & £ 6.447.386.729 & 0,0 \% \\
+Optimista & 3,0 \% & 1,0 \% & -1,0 \% & £ 8.969.011.345 & £ 6.752.004.432 & 4,7 \% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{table}[H]\centering\small
+\caption{Sensibilidad del margen}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xrr}
+\toprule
+\textbf{Variable} & \textbf{Efecto con -10 \%} & \textbf{Efecto con +10 \%} \\
+\midrule
+Cantidad & -10,0 \% & 10,0 \% \\
+Precio & -13,4 \% & 13,4 \% \\
+Costo unitario & 3,4 \% & -3,4 \% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+El escenario pesimista reduce el margen en 9,1 \%, mientras el optimista lo eleva en 4,7 \%. La mayor sensibilidad corresponde al precio, con efectos de -13,4 \% y 13,4 \%. Esto exige probar precio y volumen conjuntamente.
+
+\chapter[FASE 4. ANÁLISIS FINANCIERO Y DE MARKETING]{FASE 4. Análisis financiero y de marketing}
+Materias que aportan: Dirección Financiera (puntos 7.1 a 7.3) y Dirección de Marketing (puntos 7.4 a 7.7).
+
+\section{Análisis de indicadores financieros.}
+\begin{table}[H]\centering\small
+\caption{Indicadores financieros}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xr}
 \toprule
 \textbf{Indicador} & \textbf{Valor} \\
 \midrule
+Ventas & £ 8.621.562.381 \\
+Margen bruto & £ 6.447.386.729 \\
+Margen bruto porcentual & 74,8 \% \\
+Ventas por empleado & £ 17.243.125 \\
+Ventas por m² & £ 46.814 \\
 Gasto anual por cliente & £ 86.219 \\
-Frecuencia media & 10.0 compras/año \\
-Retención (ambos semestres) & 99.4 \% \\
-CLV (valor de vida del cliente) & £ 322.382 \\
-Top 20 \% de clientes & 31.0 \% de las ventas \\
-Gasto por cliente Gold & £ 86.244 \\
-Gasto por cliente Bronze & £ 86.092 \\
-Gasto por cliente Silver & £ 86.406 \\
-Gasto por cliente Platinum & £ 86.133 \\
-\bottomrule
-\end{tabularx}
-\end{center}
-CLV = gasto anual × margen × vida esperada (1 / abandono, máx. 5 años). El gasto por cliente es casi idéntico en todos los niveles de fidelidad: el programa no diferencia a los clientes.
-
-\section{Oportunidades comerciales}
-\begin{itemize}
-\item Rediseñar la fidelidad con beneficios reales por nivel.
-\item Reactivar a los 20.679 clientes en riesgo.
-\item Depurar el catálogo (productos inactivos) y la base de clientes (emails repetidos).
-\item Medir promociones guardando el precio cobrado.
-\end{itemize}
-\chapter[FASE 5 · OPTIMIZACIÓN Y TOMA DE DECISIONES]{Fase 5 · Optimización y toma de decisiones}
-\section{Problema de decisión}
-Repartir £ 500.000 de promoción entre las 10 categorías para maximizar el margen neto.
-
-\section{Variables y restricciones}
-\begin{itemize}
-\item Variable: x\_i = £ invertidos en la categoría i.
-\item Objetivo: maximizar la suma de (2 · margen\_i − 1) · x\_i.
-\item Restricciones: suma de x\_i ≤ 500.000; 25.000 ≤ x\_i ≤ 100.000.
-\item Supuesto: 1 £ de promoción genera 2 £ de ventas adicionales con el margen real de la categoría; entre 25.000 y 100.000 £ por categoría.
-\end{itemize}
-\section{Modelo de optimización}
-Programación lineal resuelta con el método HiGHS (scipy.optimize.linprog), equivalente a Excel Solver.
-
-\begin{table}[H]\centering\small
-\caption{Reparto óptimo del presupuesto}
-\begin{tabularx}{\linewidth}{Xrr}
-\toprule
-\textbf{Categoría} & \textbf{Margen \%} & \textbf{Presupuesto £} \\
-\midrule
-Electronics & 76.5 & 100.000 \\
-Home Appliances & 76.6 & 100.000 \\
-Toys & 76.0 & 100.000 \\
-Sports & 73.6 & 25.000 \\
-Furniture & 73.1 & 25.000 \\
-Beauty & 73.5 & 25.000 \\
-Automotive & 74.6 & 25.000 \\
-Footwear & 74.1 & 25.000 \\
-Clothing & 75.9 & 50.000 \\
-Groceries & 73.7 & 25.000 \\
+CLV & £ 322.382 \\
 \bottomrule
 \end{tabularx}
 \end{table}
-\section{Mejor alternativa}
-Margen neto óptimo £ 255.400 frente a £ 247.600 con reparto igual. Se priorizan: Electronics, Home Appliances, Toys, Clothing.
+\section{Evaluación de alternativas de decisión.}
+\[
+VAN=-I_0+\sum_{t=1}^{3}\frac{FC_t}{(1+0{,}12)^t}
+\]
 
-\chapter[FASE 6 · INTEGRACIÓN Y SOLUCIÓN DE BUSINESS INTELLIGENCE]{Fase 6 · Integración y solución de Business Intelligence}
-\section{Arquitectura de la solución}
+Las alternativas se evaluaron a 3 años con una tasa de 12,0 \%. El puntaje combina VAN normalizado, riesgo bajo y facilidad:
+
+\[
+Puntaje=0{,}50\,VAN_{norm}+0{,}25\,Riesgo+0{,}25\,Facilidad
+\]
+
+\begin{table}[H]\centering\small
+\caption{Evaluación financiera y multicriterio}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xrrrrr}
+\toprule
+\textbf{Alternativa} & \textbf{Inversión} & \textbf{VAN} & \textbf{TIR} & \textbf{Payback} & \textbf{Puntaje} \\
+\midrule
+Reactivar clientes en riesgo & £ 3.000.000 & £ 2.327.187 & 53,5 \% & 1,4 años & 4,74 \\
+Validar en caja empleado + tienda + producto activo & £ 8.000.000 & £ 5.083.704 & 46,4 \% & 1,5 años & 4,50 \\
+Rediseñar programa de fidelidad & £ 10.000.000 & £ 171.750 & 13,0 \% & 2,4 años & 3,97 \\
+Consolidar proveedores (100 → 40) & £ 12.000.000 & £ 3.666.009 & 29,1 \% & 1,8 años & 3,49 \\
+Cerrar la tienda con menor venta por m² & £ 5.000.000 & £ -386.911.179 & No aplica & No recupera & 1,25 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{table}[H]\centering\scriptsize
+\caption{Descripción y supuestos de las alternativas}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Alternativa} & \textbf{Qué es} & \textbf{Supuesto financiero declarado} \\
+\midrule
+Reactivar clientes en riesgo & Campaña CRM para clientes valiosos que dejaron de comprar. & CRM y campaña £ 3 M; £ 50 por cliente y año; se recupera el 0,2 \% de lo que gastaban \\
+Validar en caja empleado + tienda + producto activo & Control en el TPS que impide registrar ventas incoherentes. & inversión £ 8 M en el TPS de 20 tiendas; operación £ 1 M/año; sube 0,1 \% la venta por metas y comisiones confiables \\
+Rediseñar programa de fidelidad & Nuevos beneficios ligados al gasto real del cliente. & inversión £ 10 M; beneficios = 0,5 \% de ventas Gold/Platinum; esos clientes gastan 0,8 \% más \\
+Consolidar proveedores (100 → 40) & Concentrar compras para negociar mejores precios. & negociación, auditoría y transición £ 12 M; ahorro 0,3 \% del costo de compra \\
+Cerrar la tienda con menor venta por m² & Cerrar el local menos productivo por superficie. & cierre £ 5 M; se pierde la mitad de su margen y se ahorran £ 2 M/año de alquiler y personal \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\linewidth]{09_van.png}
+\caption{VAN y TIR de las alternativas con VAN positivo}
+\end{figure}
+\section{Impacto financiero de las decisiones.}
+La alternativa con mayor VAN es «Validar en caja empleado + tienda + producto activo», con £ 5.083.704. Sin embargo, el mayor puntaje lo obtiene «Reactivar clientes en riesgo» (4,74): aunque su VAN es menor, tiene la TIR más alta (53,5 \%), recupera la inversión en 1,4 años y es la más sencilla y menos riesgosa de ejecutar. El programa de fidelidad apenas cubre su inversión, con una TIR cercana a la tasa de descuento del 12 \%.
+
+Cerrar la tienda con menor venta por metro cuadrado destruye valor: su VAN es de £ -386.911.179. Esa tienda es poco productiva por superficie, pero el margen total que genera es demasiado grande para perderlo; el ahorro en alquiler y personal no lo compensa.
+
+Estos resultados dependen de supuestos. El beneficio puede tardar más de lo previsto, la respuesta de los clientes puede ser menor y los costos pueden aumentar. Además, los VAN no deben sumarse sin cuidado cuando dos iniciativas persiguen la misma mejora de ventas. Por eso cada iniciativa debe empezar como piloto, con un valor inicial, una meta y una regla clara para detenerla si no avanza.
+
+\section{Análisis de clientes y mercado.}
+El conjunto de datos no trae competidores, así que no se puede calcular la cuota de mercado de Elite Retail. Lo que sí se puede medir es cómo se reparten sus propias ventas, con el índice de Herfindahl-Hirschman (HHI), donde \(s_i\) es el porcentaje de ventas de cada grupo:
+
+\[
+HHI=\sum_{i=1}^{n}s_i^2\qquad(\text{de }0\text{ a }10\,000)
+\]
+
+\begin{figure}[H]\centering
+\includegraphics[width=1.0\linewidth]{08_mercado.png}
+\caption{Participación interna de las ventas por región, tipo de tienda y categoría}
+\end{figure}
+\begin{table}[H]\centering\scriptsize
+\caption{Concentración interna de las ventas}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.4cm}r>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Dimensión} & \textbf{HHI} & \textbf{Lectura} & \textbf{Implicación} \\
+\midrule
+Tipo de tienda & 3.448 & Concentrado: 3 formatos & Los supermercados llevan el 40 \% de la venta; una falla en ese formato pesa mucho. \\
+Región & 2.350 & Moderado & Central, North y West suman 80 \%; South y East son mercados por desarrollar. \\
+Categoría & 1.002 & Disperso: 10 categorías casi iguales & No hay una categoría estrella; el surtido es equilibrado. \\
+Proveedor & 104 & Muy disperso: 100 proveedores & Poco poder de negociación: base para consolidar compras. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section{Segmentación.}
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\linewidth]{06_rfm.png}
+\caption{Segmentos RFM de clientes}
+\end{figure}
+\begin{table}[H]\centering\small
+\caption{Segmentación RFM}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.2cm}r>{\raggedleft\arraybackslash}p{3.2cm}rr}
+\toprule
+\textbf{Segmento} & \textbf{Clientes} & \textbf{Ventas} & \textbf{Recencia} & \textbf{\% ventas} \\
+\midrule
+Campeones & 24.516 & £ 2.862.877.229 & 11,0 días & 33,0 \% \\
+En riesgo (eran buenos) & 20.679 & £ 2.174.262.293 & 52,0 días & 25,0 \% \\
+Nuevos / prometedores & 20.679 & £ 1.390.923.108 & 12,0 días & 16,0 \% \\
+Necesitan atención & 17.300 & £ 1.170.212.047 & 30,0 días & 14,0 \% \\
+Perdidos & 16.822 & £ 1.023.287.704 & 93,0 días & 12,0 \% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Los Campeones concentran 33,0 \% de las ventas. El grupo En riesgo reúne 20.679 clientes y £ 2.174.262.293; es una prioridad porque combina valor histórico con recencia deteriorada.
+
+\section{Indicadores de marketing.}
+\begin{table}[H]\centering\small
+\caption{Indicadores de marketing}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedleft\arraybackslash}p{3cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Indicador} & \textbf{Valor} & \textbf{Uso} \\
+\midrule
+Frecuencia media & 10,0 & Dimensionar contacto y repetición. \\
+Gasto anual por cliente & £ 86.219 & Comparar valor de segmentos. \\
+Retención & 99,4 \% & Vigilar continuidad de la relación. \\
+CLV & £ 322.382 & Limitar inversión de captación y retención. \\
+Ventas del 20 \% de clientes que más compran & 31,0 \% & Medir concentración de ingresos. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+El CLV sigue el supuesto declarado en los resultados: CLV = gasto anual × margen × vida esperada (1 / abandono, máx. 5 años).
+
+\section{Identificación de oportunidades comerciales.}
+\begin{itemize}
+\item Reactivar el segmento En riesgo, que representa 25,0 \% de las ventas.
+\item Revisar el programa de fidelidad porque el nivel de fidelidad no se corresponde con el gasto.
+\item Depurar productos inactivos que todavía generan £ 930.672.816.
+\item Negociar compras con evidencia: los tres principales proveedores explican 4,4 \%.
+\item Usar CLV y margen, no solo ventas, para fijar el máximo de una campaña por segmento.
+\end{itemize}
+\chapter[FASE 5. OPTIMIZACIÓN Y TOMA DE DECISIONES]{FASE 5. Optimización y toma de decisiones}
+Materia que aporta: Optimización Empresarial I. Esta fase formaliza la elección entre alternativas mediante modelos de optimización.
+
+\section{Definición del problema de decisión.}
+La Fase 4 evaluó cada alternativa por separado. Pero la empresa no elige una sola: dispone de un techo de inversión y debe decidir qué combinación de iniciativas financiar. Ese es el problema de decisión de esta fase, y se resuelve con optimización. Se asume un techo de inversión de £ 12.000.000 para el primer año, equivalente a menos del 0,2 \% de las ventas anuales. Solo entran al modelo las alternativas con VAN positivo; cerrar la tienda queda descartado desde la Fase 4.
+
+Una vez elegida la cartera, aparece una segunda decisión de nivel táctico: cómo repartir el presupuesto promocional entre categorías. Se resuelve con un segundo modelo, de programación lineal.
+
+\section{Variables y restricciones.}
+\subsection{Modelo 1: cartera de iniciativas}
+Sea \(y_j\in\{0{,}1\}\) la decisión de financiar la alternativa \(j\) (1 = se financia), \(VAN_j\) su valor actual neto e \(I_j\) su inversión inicial.
+
+\[
+\max Z_1=\sum_j VAN_j\,y_j
+\]
+
+\[
+\sum_j I_j\,y_j\leq 12\,000\,000\qquad y_j\in\{0{,}1\}
+\]
+
+Es un problema de programación entera binaria (tipo mochila): cada iniciativa se hace completa o no se hace, y la suma de inversiones no puede superar el techo.
+
+\subsection{Modelo 2: reparto del presupuesto promocional}
+El presupuesto promocional es £ 500.000. El supuesto registrado es: 1 £ de promoción genera 2 £ de ventas adicionales con el margen real de la categoría; entre 25.000 y 100.000 £ por categoría. Sea \(x_i\) el monto asignado a la categoría \(i\) y \(m_i\) su margen porcentual.
+
+\[
+\max Z_2=\sum_i (2m_i-1)x_i
+\]
+
+\[
+\sum_i x_i=500\,000\qquad 25\,000\leq x_i\leq100\,000\quad \forall i
+\]
+
+El coeficiente \((2m_i-1)\) sale del supuesto: cada libra de promoción genera dos libras de venta, que aportan \(2m_i\) de margen, menos la libra invertida. Las cotas evitan dejar una categoría sin promoción o concentrar todo en una sola. El modelo es lineal: no considera saturación ni interacción entre categorías, por lo que debe recalcularse con datos reales de cada campaña.
+
+\section{Aplicación del modelo de optimización.}
+\subsection{Resultado del modelo 1}
+\begin{table}[H]\centering\small
+\caption{Cartera óptima de iniciativas con techo de inversión}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xrrl}
+\toprule
+\textbf{Alternativa} & \textbf{Inversión} & \textbf{VAN} & \textbf{Decisión} \\
+\midrule
+Reactivar clientes en riesgo & £ 3.000.000 & £ 2.327.187 & Se financia \\
+Validar en caja empleado + tienda + producto activo & £ 8.000.000 & £ 5.083.704 & Se financia \\
+Rediseñar programa de fidelidad & £ 10.000.000 & £ 171.750 & No entra \\
+Consolidar proveedores (100 → 40) & £ 12.000.000 & £ 3.666.009 & No entra \\
+\bottomrule
+\end{tabularx}
+\end{table}
+La cartera óptima financia «Reactivar clientes en riesgo», «Validar en caja empleado + tienda + producto activo»: invierte £ 11.000.000 y suma un VAN de £ 7.410.890. La mejor alternativa aislada, «Validar en caja empleado + tienda + producto activo», solo aporta £ 5.083.704; combinarla con la reactivación aprovecha casi todo el techo. Consolidar proveedores no entra: por sí sola consume todo el techo y aporta menos VAN que la combinación elegida. El programa de fidelidad tiene un VAN casi nulo para su inversión.
+
+\subsection{Resultado del modelo 2}
+\begin{table}[H]\centering\small
+\caption{Asignación óptima del presupuesto promocional}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xrr}
+\toprule
+\textbf{Categoría} & \textbf{Margen} & \textbf{Presupuesto óptimo} \\
+\midrule
+Electronics & 76,5 \% & £ 100.000 \\
+Home Appliances & 76,6 \% & £ 100.000 \\
+Toys & 76,0 \% & £ 100.000 \\
+Sports & 73,6 \% & £ 25.000 \\
+Furniture & 73,1 \% & £ 25.000 \\
+Beauty & 73,5 \% & £ 25.000 \\
+Automotive & 74,6 \% & £ 25.000 \\
+Footwear & 74,1 \% & £ 25.000 \\
+Clothing & 75,9 \% & £ 50.000 \\
+Groceries & 73,7 \% & £ 25.000 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+El modelo produce un margen neto de £ 255.400, frente a £ 247.600 con reparto uniforme (£ 50.000 por categoría): una mejora de £ 7.800. Lleva al máximo a Electronics, Home Appliances, Toys, que tienen mayor margen, y deja en el mínimo a las demás. La mejora es pequeña porque los márgenes por categoría son muy parecidos (73 \% a 77 \%); lo valioso es que la regla de asignación queda explícita y se puede recalcular.
+
+\section{Selección de la mejor alternativa.}
+Con la evidencia de las Fases 4 y 5, la decisión recomendada es ejecutar la cartera formada por «Reactivar clientes en riesgo» y «Validar en caja empleado + tienda + producto activo». La primera obtiene el mayor puntaje multicriterio (4,74): bajo riesgo, ejecución sencilla y recuperación en 1,4 años, por lo que conviene iniciarla primero como piloto. La segunda aporta el mayor VAN y además corrige la causa principal de las alertas de calidad (ventas registradas por empleados de otra tienda), lo que mejora la confiabilidad de todos los indicadores.
+
+El presupuesto promocional de la reactivación se reparte según el modelo 2. Cada iniciativa se registra en el sistema con responsable, indicador, valor inicial, meta y plazo; si a mitad del plazo el indicador no avanza, la regla es revisar el supuesto antes de seguir invirtiendo.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.82\linewidth]{07_alternativas.png}
+\caption{Puntaje multicriterio de las alternativas de decisión}
+\end{figure}
+\chapter[FASE 6. INTEGRACIÓN Y SOLUCIÓN DE BUSINESS INTELLIGENCE]{FASE 6. Integración y solución de Business Intelligence}
+Aportan todas las materias: esta fase integra los datos, los análisis y los modelos de las fases anteriores en una solución de inteligencia de negocios.
+
+\section{Integración de datos, análisis y modelos.}
+La solución sigue la arquitectura clásica de inteligencia de negocios: los datos suben desde las fuentes operativas, se integran y depuran en el ETL, se organizan en el Data Warehouse, se transforman en evidencia en la capa de análisis y modelos, y llegan a cada usuario por los tableros, la aplicación móvil o UMA. La gobernanza no es una capa más: atraviesa todas, porque cada paso debe poder auditarse.
+
 \begin{figure}[H]\centering
 \begin{tikzpicture}[font=\small, >=Stealth,
-  caja/.style={draw=tinta!70, line width=0.8pt, fill=gray!6, rounded corners=3pt, align=center, inner sep=5pt},
-  clave/.style={draw=acento, line width=1pt, fill=crema!45, rounded corners=3pt, align=center, inner sep=5pt},
-  persona/.style={draw=oscuro, line width=0.8pt, fill=oscuro, text=white, rounded corners=8pt, align=center, inner sep=5pt},
-  externo/.style={draw=tinta!50, line width=0.8pt, dashed, fill=white, rounded corners=3pt, align=center, inner sep=5pt},
-  limite/.style={draw=acento!70, line width=0.8pt, dashed, rounded corners=6pt, inner sep=14pt},
-  fl/.style={->, line width=0.8pt, color=tinta!75},
-  et/.style={font=\scriptsize, text=tinta!75, fill=white, inner sep=1.5pt}]
-
-\node[caja, minimum width=2.4cm, minimum height=1.3cm] (tps) at (0,0) {\textbf{TPS}\\{\footnotesize ventas en}\\{\footnotesize SQL Server}};
-\node[caja, minimum width=2.4cm, minimum height=1.3cm] (etl) at (3.3,0) {\textbf{ETL}\\{\footnotesize valida y marca}\\{\footnotesize cada noche}};
-\node[clave, minimum width=2.4cm, minimum height=1.3cm] (dw) at (6.6,0) {\textbf{Data}\\\textbf{Warehouse}\\{\footnotesize estrella}};
-\node[caja, minimum width=2.4cm, minimum height=1.3cm] (app) at (9.9,0) {\textbf{Aplicación}\\{\footnotesize web e iPhone}\\{\footnotesize 3 roles}};
-\node[persona, minimum width=2.4cm, minimum height=1.1cm] (dec) at (9.9,-2.4) {\textbf{Decisión}\\{\footnotesize compras $\to$ gerente}};
-\node[clave, minimum width=5.6cm, minimum height=1.1cm] (ret) at (3.3,-2.4) {\textbf{Retroalimentación}\\{\footnotesize la decisión se mide con los datos nuevos}};
-\draw[fl] (tps) -- (etl); \draw[fl] (etl) -- (dw); \draw[fl] (dw) -- (app);
-\draw[fl] (app) -- (dec);
-\draw[fl, color=acento] (dec) -- (ret);
-\draw[fl, color=acento] (ret.west) -| (tps.south);
-\node[et, below=1pt of etl.south] {bitácora y rechazos};
-
+  caja/.style={draw=tinta!70, line width=0.8pt, fill=gray!6, rounded corners=3pt, align=center, inner sep=4pt},
+  clave/.style={draw=acento, line width=1pt, fill=crema!45, rounded corners=3pt, align=center, inner sep=4pt},
+  persona/.style={draw=oscuro, line width=0.8pt, fill=oscuro, text=white, rounded corners=6pt, align=center, inner sep=4pt},
+  banda/.style={draw=acento!75, line width=0.8pt, fill=crema!30, rounded corners=3pt, align=center, inner sep=4pt},
+  fl/.style={->, line width=0.8pt, color=tinta!75}]
+\node[banda, minimum width=12.2cm, minimum height=1.2cm] (L0) at (0,0.0) {};
+\node[font=\scriptsize\bfseries, color=oscuro, anchor=west, text width=2.1cm] at (L0.west) {Usuarios};
+\node[persona, text width=2.88cm, minimum height=0.75cm, font=\scriptsize] at (-2.13,0.0) {Gerente general};
+\node[persona, text width=2.88cm, minimum height=0.75cm, font=\scriptsize] at (1.10,0.0) {Compras};
+\node[persona, text width=2.88cm, minimum height=0.75cm, font=\scriptsize] at (4.33,0.0) {Administrador};
+\node[banda, minimum width=12.2cm, minimum height=1.2cm] (L1) at (0,-1.55) {};
+\node[font=\scriptsize\bfseries, color=oscuro, anchor=west, text width=2.1cm] at (L1.west) {Presentación};
+\node[caja, text width=2.88cm, minimum height=0.75cm, font=\scriptsize] at (-2.13,-1.55) {Tableros web por rol};
+\node[caja, text width=2.88cm, minimum height=0.75cm, font=\scriptsize] at (1.10,-1.55) {Aplicación iPhone};
+\node[caja, text width=2.88cm, minimum height=0.75cm, font=\scriptsize] at (4.33,-1.55) {UMA (consultas en lenguaje natural)};
+\draw[<-, line width=1pt, color=acento] (L0.south) -- (L1.north);
+\node[banda, minimum width=12.2cm, minimum height=1.2cm] (L2) at (0,-3.1) {};
+\node[font=\scriptsize\bfseries, color=oscuro, anchor=west, text width=2.1cm] at (L2.west) {Análisis y modelos};
+\node[caja, text width=2.07cm, minimum height=0.75cm, font=\scriptsize] at (-2.54,-3.1) {KPIs y calidad};
+\node[caja, text width=2.07cm, minimum height=0.75cm, font=\scriptsize] at (-0.11,-3.1) {Estadística y regresión};
+\node[caja, text width=2.07cm, minimum height=0.75cm, font=\scriptsize] at (2.31,-3.1) {Finanzas y RFM};
+\node[caja, text width=2.07cm, minimum height=0.75cm, font=\scriptsize] at (4.74,-3.1) {Optimización (PL)};
+\draw[<-, line width=1pt, color=acento] (L1.south) -- (L2.north);
+\node[banda, minimum width=12.2cm, minimum height=1.2cm] (L3) at (0,-4.65) {};
+\node[font=\scriptsize\bfseries, color=oscuro, anchor=west, text width=2.1cm] at (L3.west) {Data Warehouse};
+\node[clave, text width=2.07cm, minimum height=0.75cm, font=\scriptsize] at (-2.54,-4.65) {Dimensiones (7)};
+\node[clave, text width=2.07cm, minimum height=0.75cm, font=\scriptsize] at (-0.11,-4.65) {fact\_ventas};
+\node[clave, text width=2.07cm, minimum height=0.75cm, font=\scriptsize] at (2.31,-4.65) {Hechos complementarios};
+\node[clave, text width=2.07cm, minimum height=0.75cm, font=\scriptsize] at (4.74,-4.65) {Registro de decisiones};
+\draw[<-, line width=1pt, color=acento] (L2.south) -- (L3.north);
+\node[banda, minimum width=12.2cm, minimum height=1.2cm] (L4) at (0,-6.2) {};
+\node[font=\scriptsize\bfseries, color=oscuro, anchor=west, text width=2.1cm] at (L4.west) {Integración (ETL)};
+\node[caja, text width=2.07cm, minimum height=0.75cm, font=\scriptsize] at (-2.54,-6.2) {Extracción incremental};
+\node[caja, text width=2.07cm, minimum height=0.75cm, font=\scriptsize] at (-0.11,-6.2) {Validación de reglas};
+\node[caja, text width=2.07cm, minimum height=0.75cm, font=\scriptsize] at (2.31,-6.2) {Rechazos y advertencias};
+\node[caja, text width=2.07cm, minimum height=0.75cm, font=\scriptsize] at (4.74,-6.2) {Carga y bitácora};
+\draw[<-, line width=1pt, color=acento] (L3.south) -- (L4.north);
+\node[banda, minimum width=12.2cm, minimum height=1.2cm] (L5) at (0,-7.75) {};
+\node[font=\scriptsize\bfseries, color=oscuro, anchor=west, text width=2.1cm] at (L5.west) {Fuentes};
+\node[caja, text width=2.07cm, minimum height=0.75cm, font=\scriptsize] at (-2.54,-7.75) {Ventas TPS};
+\node[caja, text width=2.07cm, minimum height=0.75cm, font=\scriptsize] at (-0.11,-7.75) {Clientes};
+\node[caja, text width=2.07cm, minimum height=0.75cm, font=\scriptsize] at (2.31,-7.75) {Productos y categorías};
+\node[caja, text width=2.07cm, minimum height=0.75cm, font=\scriptsize] at (4.74,-7.75) {Proveedores, tiendas, personal};
+\draw[<-, line width=1pt, color=acento] (L4.south) -- (L5.north);
+\node[draw=oscuro, line width=0.8pt, fill=crema!60, rounded corners=3pt, minimum width=1.2cm, minimum height=8.95cm] (G) at (6.949999999999999,-3.875) {};
+\node[rotate=90, font=\scriptsize\bfseries, color=oscuro, align=center] at (G) {Gobernanza y seguridad\\[-1pt]roles · permisos mínimos · bitácora · trazabilidad};
 \end{tikzpicture}
-\caption{Arquitectura: TPS → ETL → Data Warehouse → aplicación → decisión}\end{figure}
-\section{Actores}
-\begin{table}[H]\centering\small
-\caption{Actores del sistema}
-\begin{tabularx}{\linewidth}{lX}
+\caption{Arquitectura de la solución de inteligencia de negocios por capas}\end{figure}
+\begin{table}[H]\centering\scriptsize
+\caption{Función de cada capa de la arquitectura}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.0cm}}
 \toprule
-\textbf{Actor} & \textbf{Descripción} \\
+\textbf{Capa} & \textbf{Qué recibe} & \textbf{Qué hace} & \textbf{Qué entrega} \\
 \midrule
-Jefe de compras & analiza proveedores, categorías, precios y modelos (nivel táctico) \\
-Gerente general & consulta KPIs y modelos, decide entre alternativas, aprueba y mide decisiones (nivel estratégico) \\
-Administrador & supervisa la carga y la calidad de datos (nivel técnico) \\
-Programador de tareas (cron) & dispara la carga nocturna del ETL a las 02:00 (crontab de la Mac) \\
+Fuentes & La operación diaria & Registra ventas, clientes, productos, proveedores, tiendas y personal. & Tablas transaccionales \\
+Integración (ETL) & Filas nuevas de las fuentes & Valida reglas, separa rechazos, marca advertencias y carga en orden. & Datos limpios y bitácora de carga \\
+Data Warehouse & Datos integrados & Los organiza en un modelo estrella con un grano único. & Una sola versión de los datos \\
+Análisis y modelos & Consultas al DW & Calcula KPIs, pruebas estadísticas, escenarios, VAN/TIR, RFM y la optimización. & Resultados reproducibles \\
+Presentación & Resultados de los modelos & Muestra a cada rol solo lo que necesita para decidir. & Tableros, app iPhone y respuestas de UMA \\
+Usuarios & Evidencia y alternativas & Eligen, asignan responsable y meta, y registran avances. & Decisiones medibles \\
 \bottomrule
 \end{tabularx}
 \end{table}
-Se dejaron solo los roles que deciden. Un DSS apoya decisiones semiestructuradas de los niveles táctico y estratégico; registrar ventas, conteos o devoluciones es trabajo del sistema transaccional (TPS) de la tienda, no del DSS. Por eso vendedor y encargado no son usuarios del sistema.
+\subsection{Integración de los datos}
+La integración se ejecuta como un proceso por lotes incremental: en cada corrida solo se leen las ventas posteriores a la última carga. Primero se actualizan las dimensiones, porque los hechos necesitan sus claves; luego se validan las ventas y se cargan. Una venta imposible (sin cliente o sin producto) se rechaza; una venta sospechosa (por ejemplo, registrada por un empleado de otra tienda) se carga igual, pero queda marcada como advertencia para no alterar los totales y que el problema quede a la vista.
 
-\section{Lista de casos de uso priorizada}
-\begin{table}[H]\centering\small
-\caption{Casos de uso priorizados}
-\begin{tabularx}{\linewidth}{llXc}
-\toprule
-\textbf{CU} & \textbf{Nombre} & \textbf{Actor} & \textbf{Prioridad} \\
-\midrule
-CU01 & Consultar resumen y KPIs & Gerente general & Alta \\
-CU02 & Consultar clientes y segmentos & Gerente general & Media \\
-CU03 & Evaluar alternativas de decisión & Gerente general & Alta \\
-CU04 & Aprobar y medir una decisión & Gerente general & Alta \\
-CU05 & Cambiar estado de una decisión & Gerente general & Media \\
-CU06 & Analizar proveedores y categorías & Jefe de compras & Media \\
-CU07 & Consultar calidad de datos & Gerente general & Alta \\
-CU08 & Preguntar a UMA (asistente IA) & Todos & Media \\
-CU09 & Consultar modelos estadísticos & Jefe de compras / Gerente general & Media \\
-CU10 & Ejecutar carga ETL & Administrador / Programador de tareas & Alta \\
-CU11 & Revisar bitácora y control de calidad & Administrador & Media \\
-CU12 & Validar sesión y rol & (incluido por CU04, CU05 y CU10) & Alta \\
-\bottomrule
-\end{tabularx}
-\end{table}
-\section{Especificación: CU04 Aprobar y medir una decisión}
-\begin{table}[H]\centering\small
-\caption{Especificación del caso de uso CU04}
-\begin{tabularx}{\linewidth}{lX}
-\toprule
-\textbf{Campo} & \textbf{Contenido} \\
-\midrule
-Actor & Gerente general \\
-Propósito & convertir una alternativa de la matriz en una decisión con responsable, plazo y meta, y saber si funcionó \\
-Precondición & sesión iniciada con rol gerente (incluye CU12) y alternativa evaluada en la matriz (CU03) \\
-Flujo principal & 1. elige una alternativa; 2. indica responsable, fecha límite, indicador y meta; 3. el sistema valida y toma del DW el valor inicial del indicador; 4. guarda la decisión, el evento «Aprobada» y la medición inicial; 5. la decisión aparece en Seguimiento; 6. después, el sistema mide el valor actual y muestra el avance \\
-Alternativo & datos inválidos (meta igual al valor inicial, fecha falsa, número no finito): el sistema rechaza y explica el motivo \\
-Postcondición & decisión registrada, auditable en el historial y con su avance visible \\
-\bottomrule
-\end{tabularx}
-\end{table}
-Los diagramas se hicieron en Enterprise Architect 17.2 (versión de prueba, por eso la marca de agua) con UML 2.5 y C4. El inventario con evidencia y las dudas están en docs/DIAGRAMAS.md; lo que no existe en el código se marca «propuesto». La demostración se hace desde la Mac; el celular entra con su navegador por la Wi-Fi.
-
-\section{Diagrama de casos de uso}
-\begin{figure}[H]\centering
-\includegraphics[width=0.95\linewidth]{uml_casos_uso.png}
-\caption{Casos de uso (UML 2.5)}
-\end{figure}
-\section{Diagrama de despliegue}
-\begin{figure}[H]\centering
-\includegraphics[width=0.95\linewidth]{uml_despliegue.png}
-\caption{Despliegue: el usuario entra por HTTPS al servidor, donde corren el proxy, la API, el ETL y SQL Server}
-\end{figure}
-\section{Diagrama de paquetes en 4 capas}
-\begin{figure}[H]\centering
-\includegraphics[width=0.95\linewidth]{uml_paquetes.png}
-\caption{Paquetes en 4 capas: cada paquete es una carpeta o archivo real del código}
-\end{figure}
-\section{Modelo C4}
 \begin{figure}[H]\centering
 \begin{tikzpicture}[font=\small, >=Stealth,
-  caja/.style={draw=tinta!70, line width=0.8pt, fill=gray!6, rounded corners=3pt, align=center, inner sep=5pt},
-  clave/.style={draw=acento, line width=1pt, fill=crema!45, rounded corners=3pt, align=center, inner sep=5pt},
-  persona/.style={draw=oscuro, line width=0.8pt, fill=oscuro, text=white, rounded corners=8pt, align=center, inner sep=5pt},
-  externo/.style={draw=tinta!50, line width=0.8pt, dashed, fill=white, rounded corners=3pt, align=center, inner sep=5pt},
-  limite/.style={draw=acento!70, line width=0.8pt, dashed, rounded corners=6pt, inner sep=14pt},
-  fl/.style={->, line width=0.8pt, color=tinta!75},
-  et/.style={font=\scriptsize, text=tinta!75, fill=white, inner sep=1.5pt}]
+  caja/.style={draw=tinta!70, line width=0.8pt, fill=gray!6, rounded corners=3pt, align=center, inner sep=4pt},
+  clave/.style={draw=acento, line width=1pt, fill=crema!45, rounded corners=3pt, align=center, inner sep=4pt},
+  persona/.style={draw=oscuro, line width=0.8pt, fill=oscuro, text=white, rounded corners=6pt, align=center, inner sep=4pt},
+  banda/.style={draw=acento!75, line width=0.8pt, fill=crema!30, rounded corners=3pt, align=center, inner sep=4pt},
+  fl/.style={->, line width=0.8pt, color=tinta!75}]
 
-\node[persona, text width=3cm] (c) at (-4.4,3) {\textbf{Jefe de compras}\\{\scriptsize [Persona]}\\{\footnotesize proveedores y precios}};
-\node[persona, text width=3cm] (g) at (0,3) {\textbf{Gerente general}\\{\scriptsize [Persona]}\\{\footnotesize decide y mide}};
-\node[persona, text width=3cm] (a) at (4.4,3) {\textbf{Administrador}\\{\scriptsize [Persona]}\\{\footnotesize cargas y calidad}};
-\node[clave, text width=11.4cm, minimum height=1.5cm] (s) at (0,0) {\textbf{Sistema de soporte a decisiones Elite Retail}\\{\scriptsize [Sistema de software]}\\{\footnotesize integra las ventas, mide la calidad y muestra tableros por rol}};
-\node[externo, text width=4.6cm] (t) at (-3.4,-3.2) {\textbf{TPS de ventas}\\{\scriptsize [Sistema externo]}\\{\footnotesize registra las ventas de las tiendas}};
-\node[externo, text width=4.6cm] (k) at (3.4,-3.2) {\textbf{Kaggle}\\{\scriptsize [Sistema externo]}\\{\footnotesize dataset oficial del caso}};
-\draw[fl] (c.south) -- node[et]{usa (HTTPS)} (c.south |- s.north);
-\draw[fl] (g) -- node[et]{usa (HTTPS)} (s);
-\draw[fl] (a.south) -- node[et]{usa (HTTPS)} (a.south |- s.north);
-\draw[fl] (t.north) -- node[et]{lee ventas (SQL)} (t.north |- s.south);
-\draw[fl] (k) -- node[et]{carga inicial (CSV)} (t);
+\node[caja, text width=2.0cm, minimum height=1.1cm] (a) at (0,0) {\textbf{Extraer}\\{\scriptsize solo filas nuevas}};
+\node[caja, text width=2.0cm, minimum height=1.1cm] (b) at (2.9,0) {\textbf{Dimensión}\\{\scriptsize actualizar (MERGE)}};
+\node[caja, text width=2.0cm, minimum height=1.1cm] (c) at (5.8,0) {\textbf{Validar}\\{\scriptsize claves y reglas}};
+\node[clave, text width=2.0cm, minimum height=1.1cm] (d) at (9.3,0) {\textbf{Hechos}\\{\scriptsize cargar fact\_ventas}};
+\node[caja, text width=2.0cm, minimum height=1.1cm] (e) at (12.2,0) {\textbf{Bitácora}\\{\scriptsize registrar la carga}};
+\node[caja, text width=2.6cm, minimum height=1.1cm, draw=acento] (r) at (5.8,-2.4) {\textbf{etl\_rechazos}\\{\scriptsize motivo y acción}};
+\draw[fl] (a) -- (b); \draw[fl] (b) -- (c); \draw[fl] (c) -- node[above, font=\scriptsize]{válida} (d); \draw[fl] (d) -- (e);
+\draw[fl, color=acento] (c) -- node[left, font=\scriptsize]{con problema} (r);
+\draw[fl, color=acento, dashed] (r.east) -| node[pos=0.75, right, font=\scriptsize, align=left]{si es advertencia,\\igual se carga} (d.south);
 
 \end{tikzpicture}
-\caption{C4 nivel 1: contexto}\end{figure}
+\caption{Flujo del proceso de integración (ETL) con su ruta de rechazos}\end{figure}
+\subsection{Integración del análisis y los modelos}
+Todos los análisis del informe (Fases 3, 4 y 5) se calculan en un solo proceso que lee el Data Warehouse y publica sus resultados en un archivo común. El informe, los tableros web, la aplicación iPhone y UMA leen ese mismo archivo. Así, un KPI o el VAN de una alternativa tiene el mismo valor en todos los canales y no existen cifras copiadas a mano.
+
+\subsection{Seguridad y acceso por rol}
+\begin{table}[H]\centering\small
+\caption{Acceso de cada rol a la solución}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Rol} & \textbf{Qué ve} & \textbf{Qué puede hacer} \\
+\midrule
+Gerente general & Resumen, clientes, alternativas, análisis y calidad & Aprobar decisiones, fijar metas y registrar mediciones \\
+Compras & Proveedores, categorías, precios y presupuesto promocional & Proponer y seguir acciones de su área \\
+Administrador & Estado de cargas, bitácora y rechazos & Ejecutar el ETL y revisar fallas \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Se aplica el principio de mínimo privilegio también en la base de datos: la aplicación usa un usuario que solo lee el Data Warehouse y no ve datos personales de clientes, y el ETL usa otro usuario distinto. Las decisiones nunca se borran: cada cambio de estado y cada medición quedan registrados con usuario y fecha.
+
+\subsection{Ciclo de seguimiento de las decisiones}
 \begin{figure}[H]\centering
 \begin{tikzpicture}[font=\small, >=Stealth,
-  caja/.style={draw=tinta!70, line width=0.8pt, fill=gray!6, rounded corners=3pt, align=center, inner sep=5pt},
-  clave/.style={draw=acento, line width=1pt, fill=crema!45, rounded corners=3pt, align=center, inner sep=5pt},
-  persona/.style={draw=oscuro, line width=0.8pt, fill=oscuro, text=white, rounded corners=8pt, align=center, inner sep=5pt},
-  externo/.style={draw=tinta!50, line width=0.8pt, dashed, fill=white, rounded corners=3pt, align=center, inner sep=5pt},
-  limite/.style={draw=acento!70, line width=0.8pt, dashed, rounded corners=6pt, inner sep=14pt},
-  fl/.style={->, line width=0.8pt, color=tinta!75},
-  et/.style={font=\scriptsize, text=tinta!75, fill=white, inner sep=1.5pt}]
-
-\node[caja, text width=3cm] (spa) at (-5,0) {\textbf{Web / iPhone}\\{\scriptsize [JS, SwiftUI]}\\{\footnotesize pantallas por rol}};
-\node[caja, text width=3cm] (px) at (0,0) {\textbf{Proxy}\\{\scriptsize [Caddy 2]}\\{\footnotesize HTTPS}};
-\node[clave, text width=3cm] (api) at (5,0) {\textbf{API web}\\{\scriptsize [Python, Flask]}\\{\footnotesize datos por rol, UMA}};
-\node[caja, text width=3cm] (etl) at (-5,-3.4) {\textbf{ETL}\\{\scriptsize [Python]}\\{\footnotesize carga incremental}};
-\node[clave, text width=3cm] (dw) at (0,-3.4) {\textbf{Data Warehouse}\\{\scriptsize [SQL Server]}\\{\footnotesize estrella y bitácora}};
-\node[caja, text width=3cm] (an) at (5,-3.4) {\textbf{Análisis}\\{\scriptsize [Python]}\\{\footnotesize regresiones, RFM, PL}};
-\node[limite, fit=(spa)(api)(etl)(an)] (lim) {};
-\node[anchor=south west, font=\footnotesize\bfseries, text=acento] at (lim.north west) {Sistema Elite Retail};
-\node[persona, text width=3cm] (u) at (-5,3) {\textbf{Usuarios}\\{\footnotesize gerente, compras, administrador}};
-\node[externo, text width=3cm] (tps) at (-5,-6.6) {\textbf{TPS de ventas}\\{\scriptsize [SQL Server, externo]}};
-\draw[fl] (u) -- node[et]{usa} (spa);
-\draw[fl] (spa) -- node[et, above]{HTTPS} (px);
-\draw[fl] (px) -- node[et, above]{HTTP} (api);
-\draw[fl] (api.south) -- ++(0,-1.1) -| node[et, pos=0.25, above]{consulta (SQL)} (dw.north);
-\draw[fl] (an) -- node[et, above]{SQL} (dw);
-\draw[fl] (etl) -- node[et, above]{carga} (dw);
-\draw[fl] (tps) -- node[et]{lee ventas nuevas} (etl);
-
+  caja/.style={draw=tinta!70, line width=0.8pt, fill=gray!6, rounded corners=3pt, align=center, inner sep=4pt},
+  clave/.style={draw=acento, line width=1pt, fill=crema!45, rounded corners=3pt, align=center, inner sep=4pt},
+  persona/.style={draw=oscuro, line width=0.8pt, fill=oscuro, text=white, rounded corners=6pt, align=center, inner sep=4pt},
+  banda/.style={draw=acento!75, line width=0.8pt, fill=crema!30, rounded corners=3pt, align=center, inner sep=4pt},
+  fl/.style={->, line width=0.8pt, color=tinta!75}]
+\node[caja, text width=2.6cm, minimum height=1.0cm] (a0) at (0.0,0) {\textbf{KPI o alerta}\\{\scriptsize detecta la brecha}};
+\node[caja, text width=2.6cm, minimum height=1.0cm] (a1) at (4.0,0) {\textbf{Análisis}\\{\scriptsize explica el patrón}};
+\node[caja, text width=2.6cm, minimum height=1.0cm] (a2) at (8.0,0) {\textbf{Alternativas}\\{\scriptsize VAN, riesgo, facilidad}};
+\node[caja, text width=2.6cm, minimum height=1.0cm] (b0) at (0.0,-2.2) {\textbf{Cierre}\\{\scriptsize meta vs. resultado}};
+\node[caja, text width=2.6cm, minimum height=1.0cm] (b1) at (4.0,-2.2) {\textbf{Ejecución}\\{\scriptsize mediciones registradas}};
+\node[clave, text width=2.6cm, minimum height=1.0cm] (b2) at (8.0,-2.2) {\textbf{Decisión}\\{\scriptsize responsable, meta, plazo}};
+\draw[fl, color=acento] (a0) -- (a1);
+\draw[fl, color=acento] (a1) -- (a2);
+\draw[fl, color=acento] (a2) -- (b2);
+\draw[fl, color=acento] (b2) -- (b1);
+\draw[fl, color=acento] (b1) -- (b0);
+\draw[fl, color=acento] (b0) -- node[left, font=\scriptsize, align=right]{el resultado\\vuelve a ser\\evidencia} (a0);
 \end{tikzpicture}
-\caption{C4 nivel 2: contenedores}\end{figure}
-\begin{figure}[H]\centering
-\begin{tikzpicture}[font=\small, >=Stealth,
-  caja/.style={draw=tinta!70, line width=0.8pt, fill=gray!6, rounded corners=3pt, align=center, inner sep=5pt},
-  clave/.style={draw=acento, line width=1pt, fill=crema!45, rounded corners=3pt, align=center, inner sep=5pt},
-  persona/.style={draw=oscuro, line width=0.8pt, fill=oscuro, text=white, rounded corners=8pt, align=center, inner sep=5pt},
-  externo/.style={draw=tinta!50, line width=0.8pt, dashed, fill=white, rounded corners=3pt, align=center, inner sep=5pt},
-  limite/.style={draw=acento!70, line width=0.8pt, dashed, rounded corners=6pt, inner sep=14pt},
-  fl/.style={->, line width=0.8pt, color=tinta!75},
-  et/.style={font=\scriptsize, text=tinta!75, fill=white, inner sep=1.5pt}]
+\caption{Ciclo de seguimiento de una decisión dentro del DSS}\end{figure}
+El ciclo aplica las fases de Simon a la operación diaria. Un KPI o una alerta detecta la brecha; el análisis explica el patrón; la evaluación compara alternativas; el gerente elige una y le asigna responsable, indicador, valor inicial, meta y plazo; durante la ejecución se registran mediciones; y al cierre se compara el resultado con la meta. El avance se mide así:
 
-\node[clave, text width=3cm] (seg) at (-5,0) {\textbf{Seguridad}\\{\scriptsize seguridad.py}\\{\footnotesize sesión, rol, CSRF}};
-\node[caja, text width=3cm] (tab) at (0,0) {\textbf{Tableros}\\{\scriptsize servidor.py}\\{\footnotesize KPIs por rol}};
-\node[caja, text width=3cm] (dec) at (5,0) {\textbf{Decisiones}\\{\scriptsize servidor.py}\\{\footnotesize aprobar y medir}};
-\node[caja, text width=3cm] (uma) at (0,-2.8) {\textbf{UMA}\\{\scriptsize uma.py}\\{\footnotesize asistente IA}};
-\node[caja, text width=3cm] (db) at (5,-2.8) {\textbf{Acceso a datos}\\{\scriptsize Q() y db()}};
-\node[limite, fit=(seg)(dec)(uma)(db)] (lim) {};
-\node[anchor=south west, font=\footnotesize\bfseries, text=acento] at (lim.north west) {API web [Flask]};
-\node[caja, text width=3cm] (spa) at (-5,2.8) {\textbf{Web / iPhone}};
-\node[externo, text width=3cm] (dw) at (5,-5.8) {\textbf{Data Warehouse}\\{\scriptsize [SQL Server]}};
-\draw[fl] (spa) -- node[et]{HTTPS} (seg);
-\draw[fl] (seg) -- (tab); \draw[fl] (tab) -- (dec);
-\draw[fl] (tab) -- (uma);
-\draw[fl] (dec) -- (db);
-\draw[fl] (uma) -- (db);
-\draw[fl] (db) -- node[et]{SQL} (dw);
+\[
+\text{avance}=\frac{\text{valor actual}-\text{valor inicial}}{\text{meta}-\text{valor inicial}}\times 100
+\]
 
-\end{tikzpicture}
-\caption{C4 nivel 3: componentes de la API web}\end{figure}
-\section{Diagrama de clases del Data Warehouse}
-\begin{figure}[H]\centering
-\includegraphics[width=0.95\linewidth]{uml_clases_dw.png}
-\caption{Modelo estrella como clases con multiplicidades y «enumeration»}
-\end{figure}
-\section{Diagramas de secuencia}
-\begin{figure}[H]\centering
-\includegraphics[width=0.95\linewidth]{uml_sec_login.png}
-\caption{SD1 Iniciar sesión (CU12)}
-\end{figure}
-\begin{figure}[H]\centering
-\includegraphics[width=0.95\linewidth]{uml_sec_decision.png}
-\caption{SD2 Aprobar y medir una decisión (CU04)}
-\end{figure}
-\begin{figure}[H]\centering
-\includegraphics[width=0.95\linewidth]{uml_sec_etl.png}
-\caption{SD3 Ejecutar carga ETL (CU10)}
-\end{figure}
-\begin{figure}[H]\centering
-\includegraphics[width=0.95\linewidth]{uml_sec_gerente.png}
-\caption{SD4 Consultar KPIs del gerente (CU07)}
-\end{figure}
-\section{Diagramas de máquina de estados}
-\begin{figure}[H]\centering
-\includegraphics[width=0.95\linewidth]{uml_est_carga.png}
-\caption{ST1 Carga del ETL}
-\end{figure}
-\begin{figure}[H]\centering
-\includegraphics[width=0.95\linewidth]{uml_est_venta.png}
-\caption{ST2 Venta dentro del ETL}
-\end{figure}
-\begin{figure}[H]\centering
-\includegraphics[width=0.95\linewidth]{uml_est_sesion.png}
-\caption{ST3 Sesión del usuario}
-\end{figure}
-\section{Diagrama de actividad}
-\begin{figure}[H]\centering
-\includegraphics[width=0.95\linewidth]{uml_actividad_etl.png}
-\caption{Actividad con carriles: de la venta a la decisión medida}
-\end{figure}
-\section{Aplicación por rol}
-\begin{table}[H]\centering\small
-\caption{Roles y nivel de decisión}
-\begin{tabularx}{\linewidth}{llX}
+El avance mide progreso hacia la meta, no causalidad: para atribuir el cambio a la decisión hace falta un piloto con grupo de comparación. Lo importante es que el resultado vuelve al sistema como nueva evidencia y cierra el ciclo.
+
+\section{Visualización de KPIs.}
+Cada rol ve solo las pantallas que necesita. La tabla indica qué KPI muestra cada pantalla y qué decisión apoya; a continuación se muestran las pantallas reales de la aplicación.
+
+\begin{table}[H]\centering\scriptsize
+\caption{KPIs y decisiones asociadas a cada pantalla}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
 \toprule
-\textbf{Rol} & \textbf{Nivel} & \textbf{Qué ve y decide} \\
+\textbf{Pantalla} & \textbf{KPIs o evidencia principal} & \textbf{Decisión que apoya} \\
 \midrule
-Gerente & estratégico & resumen, clientes, decisiones (aprobar y medir), análisis y calidad de datos \\
-Compras & táctico & proveedores, categorías, precios y promociones \\
-Administrador & técnico & bitácora, calidad, ejecutar carga \\
+Resumen & Ventas, crecimiento, margen, clientes, ticket y ventas frente a meta. & Detectar desvíos y priorizar la revisión gerencial. \\
+Clientes & Retención, CLV, gasto anual, frecuencia, concentración y segmentos RFM. & Elegir qué grupos retener, desarrollar o reactivar. \\
+Decisiones & Opciones, puntaje, inversión, estado, responsable, meta y avance. & Aprobar una alternativa, medirla y cerrarla con evidencia. \\
+Análisis & Superficie, precio, día, Pareto y ventas por m². & Evitar reglas generales no respaldadas y definir pilotos. \\
+Calidad & Ventas con alerta, motivos, acciones y filas afectadas. & Corregir causas sin perder trazabilidad ni alterar totales. \\
+Compras & Proveedores, concentración, productos inactivos, categorías y tendencia. & Negociar, depurar catálogo y preparar promociones. \\
+Precios y promociones & Elasticidad, escenario de costos y reparto optimizado. & Probar precios y asignar el presupuesto por margen. \\
+Sistema & Última carga, filas del hecho, pendientes, rechazos y bitácora. & Reejecutar, investigar una falla o escalar continuidad. \\
+iPhone & Versión móvil de resumen, decisiones, análisis y calidad. & Consultar y actualizar seguimiento fuera del escritorio. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 \begin{figure}[H]\centering
-\includegraphics[width=0.9\linewidth]{web_resumen.jpg}
-\caption{Gerente (web): resumen con la cifra principal, ventas vs meta y decisiones prioritarias}
+\includegraphics[width=0.88\linewidth]{web_resumen.jpg}
+\caption{Resumen ejecutivo de KPIs en la aplicación web}
 \end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=0.9\linewidth]{web_clientes.jpg}
-\caption{Gerente (web): clientes, grupos y qué hacer con cada uno}
+\includegraphics[width=0.88\linewidth]{web_clientes.jpg}
+\caption{Clientes y segmentos en la aplicación web}
 \end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=0.9\linewidth]{web_decisiones.jpg}
-\caption{Gerente (web): registro de decisiones en 4 pasos}
+\includegraphics[width=0.88\linewidth]{web_decisiones.jpg}
+\caption{Registro y seguimiento de decisiones}
 \end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=0.9\linewidth]{web_analisis.jpg}
-\caption{Gerente (web): análisis en lenguaje de negocio (el detalle técnico queda plegado)}
+\includegraphics[width=0.88\linewidth]{web_analisis.jpg}
+\caption{Interpretación de modelos para la gerencia}
 \end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=0.9\linewidth]{web_calidad.jpg}
-\caption{Gerente (web): calidad de datos con alertas explicadas}
+\includegraphics[width=0.88\linewidth]{web_calidad.jpg}
+\caption{Alertas y tratamiento de calidad de datos}
 \end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=0.9\linewidth]{web_compras.jpg}
-\caption{Compras (web): proveedores, categorías y qué hacer}
+\includegraphics[width=0.88\linewidth]{web_compras.jpg}
+\caption{Proveedores y categorías para el rol de compras}
 \end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=0.9\linewidth]{web_admin.jpg}
-\caption{Administrador (web): estado de las cargas y calidad}
+\includegraphics[width=0.88\linewidth]{web_admin.jpg}
+\caption{Bitácora y estado técnico para el administrador}
 \end{figure}
-\section{Visualización de KPIs}
-Diseño basado en referencias open source (shadcn/ui, MIT, y Tremor, Apache-2.0): barra lateral por rol, una tarjeta principal naranja con la cifra más importante de cada pantalla, pocos KPIs, listas con barras y la lista de qué hacer, con el mínimo de texto. Cada pantalla dice de cuándo son los datos («Datos al 5 dic 2026, 19:18»). Los números usan coma decimal (96,2 \%) y fechas legibles (31 mar 2026). Las tablas técnicas quedan plegadas en «Detalle técnico». Modo oscuro automático, accesible (WCAG 2.1 AA) y adaptado a celular.
-
-\section{Plan de continuidad}
-Según ISO 22301: bitácora con estado de cada carga, ETL incremental e idempotente (se puede repetir sin duplicar), respaldo diario y servidor alterno. Tiempo máximo de recuperación (RTO) 4 h y pérdida máxima de datos (RPO) 24 h.
-
-\section{Registro y seguimiento de decisiones}
-El gerente elige una alternativa de la matriz y la aprueba asignando responsable, fecha límite, indicador (ventas del mes, margen \% o ticket promedio) y meta. El sistema guarda el valor inicial del indicador y calcula el avance:
-
-\[ \text{avance} = \frac{\text{valor actual} - \text{valor inicial}}{\text{meta} - \text{valor inicial}} \times 100 \]
-\begin{itemize}
-\item Estados: Aprobada → En curso → Hecha, o Descartada (con motivo obligatorio). Las transiciones inválidas se rechazan.
-\item Mediciones: automáticas desde el DW (último mes) o manuales con nota; todo cambio queda en un historial de auditoría (tabla decision\_eventos).
-\item Si el indicador empeora, el avance sale negativo y se muestra «Empeoró»; si pasa la fecha límite, se marca «vencida».
-\item Base de datos: sql/04\_decisiones.sql crea decisiones, decision\_eventos y decision\_mediciones con restricciones CHECK; la app solo puede insertar y cambiar el estado (mínimo privilegio).
-\end{itemize}
-\begin{figure}[H]\centering
-\includegraphics[width=0.9\linewidth]{web_decisiones.jpg}
-\caption{Pantalla Decisiones: en seguimiento, por decidir y cerradas}
-\end{figure}
-\section{Aplicación nativa para iPhone}
-App «Elite Retail» hecha en SwiftUI (no es una copia de la web dentro del teléfono): mismas pestañas por rol que la web, gráficos con Swift Charts, modo oscuro, exportación a Excel (CSV) y UMA en 3D. Las credenciales se guardan en el Llavero de iOS y la conexión usa HTTPS con el certificado del servidor de la empresa.
-
-\begin{figure}[H]\centering\includegraphics[width=0.24\linewidth]{ios_resumen.jpg}\hfill\includegraphics[width=0.24\linewidth]{ios_decisiones.jpg}\hfill\includegraphics[width=0.24\linewidth]{ios_analisis.jpg}\hfill\includegraphics[width=0.24\linewidth]{ios_calidad.jpg}\caption{App iPhone: Resumen, Decisiones, Análisis y Calidad}\end{figure}
-\begin{itemize}
-\item Decisiones: confirmación antes de cambiar el estado y motivo obligatorio al descartar; si falla, lo avisa (no falla en silencio).
-\item Cada pantalla indica la fecha de los datos y se puede actualizar deslizando hacia abajo.
-\end{itemize}
-\section{UMA: asistente con inteligencia artificial}
-UMA responde preguntas en lenguaje natural por chat o por voz. No inventa cifras: usa «herramientas» (funciones del servidor) que consultan el DW, y cada rol solo puede usar las suyas. Usa Gemini (en internet) y, si no hay conexión, un modelo local con Ollama.
-
-\begin{table}[H]\centering\small
-\caption{Modelos de IA entrenados por el equipo}
-\begin{tabularx}{\linewidth}{lXX}
+\begin{figure}[H]\centering\includegraphics[width=0.24\linewidth]{ios_resumen.jpg}\hfill\includegraphics[width=0.24\linewidth]{ios_decisiones.jpg}\hfill\includegraphics[width=0.24\linewidth]{ios_analisis.jpg}\hfill\includegraphics[width=0.24\linewidth]{ios_calidad.jpg}\caption{Aplicación iPhone: Resumen, Decisiones, Análisis y Calidad}\end{figure}
+\section{Presentación de resultados.}
+\begin{table}[H]\centering\scriptsize
+\caption{Síntesis de resultados y significado empresarial}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{5cm}>{\raggedright\arraybackslash}X}
 \toprule
-\textbf{Modelo entrenado} & \textbf{Qué hace} & \textbf{Resultado} \\
+\textbf{Fase} & \textbf{Evidencia} & \textbf{Implicación para la decisión} \\
 \midrule
-Pronóstico estacional & proyecta las ventas de los próximos 3 meses con la estacionalidad de un minorista real del Reino Unido (UCI) & error 16,5 \% frente a 24,5 \% del método ingenuo \\
-Riesgo de abandono (Gradient Boosting) & probabilidad de que un cliente deje de comprar & AUC 0,80 con datos reales; 0,50 en Elite (datos sintéticos): se muestra como EXPERIMENTAL \\
-Anomalías (Isolation Forest) & detecta las ventas más raras para revisar & 4.991 líneas (0,5 \%) por £ 25,8 M \\
+Identificación & 96,2 \% de ventas con alguna alerta. & La calidad debe tratarse como parte de la decisión, no como limpieza aislada. \\
+Datos & 1.000.000 filas en fact\_ventas. & Existe una base integrada y trazable para comparar indicadores. \\
+Estadística & Superficie con \(p=0{,}5730\) y precio con \(p=0{,}9990\). & No se justifican reglas generales de expansión o precio. \\
+Finanzas & Primera alternativa: Reactivar clientes en riesgo. & Conviene comenzar con una acción de retorno positivo y ejecución manejable. \\
+Marketing & En riesgo: 20.679 clientes y 25,0 \% de ventas. & La reactivación tiene un segmento objetivo identificable. \\
+Optimización & Cartera de £ 11.000.000 con VAN de £ 7.410.890; promoción £ 255.400 frente a £ 247.600. & Conviene financiar dos iniciativas complementarias y repartir la promoción por margen. \\
+BI & Web, iPhone, UMA, bitácora y registro de decisiones. & La recomendación puede ejecutarse, medirse y auditarse. \\
 \bottomrule
 \end{tabularx}
 \end{table}
-\section{UMA en 3D y conexión automática}
-En la versión 1.7 UMA tiene el mismo cuerpo en 3D en la web y en el iPhone: casco naranja, visor oscuro, ojos y boca de luz, antena y un aro que gira. Reacciona a lo que hace: mira a los lados cuando espera, late cuando escucha, mueve la cabeza cuando piensa y mueve la boca cuando habla; además parpadea.
+Cada fase entrega la evidencia que necesita la siguiente: sin datos confiables no hay análisis válido, y sin seguimiento no se sabe si la decisión funcionó.
 
-\begin{table}[H]\centering\small
-\caption{Cómo se hizo UMA en 3D}
-\begin{tabularx}{\linewidth}{lXX}
+\section{Recomendaciones para la toma de decisiones.}
+\begin{table}[H]\centering\scriptsize
+\caption{Recomendaciones con responsable, indicador y plazo}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4cm}>{\raggedright\arraybackslash}p{3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3cm}}
 \toprule
-\textbf{} & \textbf{Web} & \textbf{iPhone} \\
+\textbf{Recomendación} & \textbf{Responsable} & \textbf{Indicador} & \textbf{Plazo de control} \\
 \midrule
-Tecnología & WebGL (gráficos 3D del navegador), sin librerías externas & SceneKit (motor 3D de Apple) \\
-Método & raymarching con funciones de distancia con signo (SDF) en un shader & malla 3D con materiales físicos (PBR) y luces \\
-Dónde aparece & botón flotante, cabecera del chat y grande al abrir el chat & flotando abajo a la derecha y grande en el chat \\
-Interacción & se gira con el mouse o el dedo & se gira con el dedo \\
-Si no hay 3D & vuelve a la cara plana (SVG) & se puede elegir otra cara en Ajustes \\
+Ejecutar un piloto de «Reactivar clientes en riesgo». & Gerente y marketing & Clientes reactivados, margen y costo por recuperación & Dentro del payback modelado: 1,4 años \\
+Implementar «Validar en caja empleado + tienda + producto activo» en el TPS. & Administrador y gerente de operaciones & Ventas con alerta empleado-tienda y avance de metas & Dentro del payback modelado: 1,5 años \\
+Corregir productos inactivos y fechas incoherentes en origen. & Administrador y responsables del TPS & Ventas con alerta por motivo & En cada carga \\
+Revisar tiendas por productividad y margen antes de ampliar o cerrar. & Gerente de operaciones & Ventas y margen por m² & Antes de toda decisión de espacio \\
+Probar precio por producto y tienda con comparación controlada. & Compras y comercial & Unidades, margen y elasticidad observada & Durante cada piloto \\
+Aplicar el reparto optimizado y recalcularlo con márgenes actualizados. & Compras & Margen neto promocional & Antes de cada campaña \\
+Registrar responsable, meta, valor inicial, mediciones y cierre. & Gerente & Avance e historial de decisiones & En cada revisión de gestión \\
+Revisar permisos, bitácora y acceso a datos personales. & Administrador & Accesos denegados, fallas y eventos auditados & En cada revisión de seguridad \\
 \bottomrule
 \end{tabularx}
 \end{table}
-Método web, explicado simple: para cada píxel se lanza un «rayo» desde la cámara y se avanza a saltos; en cada paso una fórmula dice a qué distancia está la superficie más cercana (esfera de la cabeza, elipsoide del visor, cápsulas de ojos y boca, cilindros de las orejas, toroide del aro). Cuando la distancia es casi cero, el rayo tocó a UMA y se pinta con luz difusa, brillo especular y borde iluminado (Fresnel). Todo corre en la tarjeta gráfica, respeta la política de seguridad CSP (no carga nada de afuera) y se detiene si el usuario pidió reducir animaciones.
-
-Conexión automática del iPhone: al abrir, la app prueba en 3 segundos el servidor guardado y, si no responde, las direcciones conocidas de la Mac (Wi-Fi de la oficina o hotspot del iPhone), y se queda con la que contesta. Antes, al cambiar de red, la app esperaba 90 segundos y parecía colgada.
-
-\section{Seguridad y calidad del software}
-\begin{itemize}
-\item Cada rol ve solo lo suyo, también el gerente (RF-04); probado con pruebas automáticas.
-\item Usuario de base de datos de mínimo privilegio: la app no puede leer datos personales ni borrar tablas.
-\item HTTPS (Caddy), token CSRF en toda escritura, CSP estricta, contraseñas con hash, límite de intentos de login.
-\item Validación de entradas (números finitos, fechas reales, meta distinta del valor inicial).
-\item 32 pruebas automáticas (unitarias, API, tableros, contrato OpenAPI e integración).
-\end{itemize}
-\section{Revisión externa y mejoras de uso}
-El trabajo se sometió a una revisión independiente con otro asistente de IA (Codex) en tres enfoques: técnico (nota 6,5/10, 19 hallazgos), diseño visual (6,5/10) y experiencia de usuario (5,5/10, evaluación heurística de Nielsen). Se corrigieron los hallazgos graves:
-
-\begin{table}[H]\centering\small
-\caption{Hallazgos de la revisión externa y su corrección}
-\begin{tabularx}{\linewidth}{XX}
-\toprule
-\textbf{Hallazgo} & \textbf{Corrección} \\
-\midrule
-El gerente heredaba los permisos de todos los roles & cada rol solo accede a lo suyo \\
-El modelo de abandono no funciona con datos sintéticos & se rotula experimental con advertencia \\
-Las decisiones no se podían medir ni auditar & mediciones, historial y transiciones válidas \\
-Registrar en iPhone guardaba 0 si el campo estaba vacío & validación y confirmación antes de guardar \\
-Números y textos técnicos (manager\_id, 96.2) & lenguaje de negocio y coma decimal \\
-No se sabía de cuándo eran los datos & fecha de la última carga en cada pantalla \\
-El botón de UMA tapaba datos en el iPhone & UMA flota abajo con espacio reservado al final de cada pantalla \\
-\bottomrule
-\end{tabularx}
-\end{table}
-\chapter[CONCLUSIONES Y RECOMENDACIONES]{Conclusiones y recomendaciones}
+\chapter[CONCLUSIONES]{Conclusiones}
 \section{Conclusiones}
+El proyecto cumplió su objetivo general: Elite Retail pasa de tener datos dispersos y con errores a una cadena completa que convierte esos datos en evidencia, la evidencia en alternativas evaluadas y la alternativa elegida en una acción con responsable y medición. A continuación se presentan las conclusiones según cada objetivo específico.
+
+En cuanto a la integración de los datos, el ETL incremental cargó 1.000.000 líneas de venta y dejó registro de cada carga. El hallazgo más importante fue que el 96,2 \% de las ventas presenta al menos una alerta de calidad; separar esas alertas de los rechazos permitió conservar los totales sin ocultar el problema. El Data Warehouse, diseñado como modelo estrella con una línea de venta como grano, permite que el informe, la web y el iPhone usen las mismas definiciones de cada indicador.
+
+El análisis estadístico mostró un negocio muy uniforme: ni el tamaño de la tienda, ni el precio, ni el día de la semana, ni el nivel de fidelidad explican las ventas. La principal conclusión práctica es que la empresa no debe aplicar reglas generales de expansión o precios sin probarlas antes, y que su programa de fidelidad no está diferenciando a los clientes.
+
+En la evaluación financiera y de marketing, la mejor alternativa individual es «Reactivar clientes en riesgo», con una TIR de 53,5 \% y recuperación en 1,4 años, dirigida a un segmento concreto de 20.679 clientes. La optimización de cartera, con un techo de £ 12.000.000, recomienda combinarla con la validación en caja, para un VAN conjunto de £ 7.410.890; y el modelo de promoción mejora el margen frente a un reparto uniforme.
+
+Por último, la solución de inteligencia de negocios entrega a cada rol solo la información que necesita y registra cada decisión con su meta y sus mediciones. La principal lección del caso es que el valor no está en un modelo aislado, sino en poder repetir el ciclo completo cada vez que cambian los datos.
+
+\section{Limitaciones}
 \begin{itemize}
-\item El problema no era la falta de datos, sino que no eran confiables ni llegaban a quien decide (96.2 \% de ventas con alguna advertencia).
-\item El sistema integra 1 millón de ventas en segundos, marca cada problema y entrega a cada rol lo que necesita.
-\item El tamaño de la tienda, el precio y el nivel de fidelidad no explican las ventas: las decisiones actuales no tienen efecto medible.
-\end{itemize}
-\section{Recomendaciones}
-\begin{enumerate}
-\item Validar en caja empleado + tienda + producto activo (mejor alternativa de la matriz).
-\item Revisar las tiendas grandes con baja venta por m² (×7.2 de tamaño, mismas ventas).
-\item Rediseñar el programa de fidelidad.
-\item Consolidar proveedores (100 en 86 países) y depurar catálogo y clientes.
-\item Piloto de 3 meses midiendo con el DW.
-\end{enumerate}
-\section{Limitaciones y trabajo futuro}
-\begin{itemize}
-\item El dataset es sintético y muy uniforme; no trae metas ni precio cobrado.
-\item Los montos de la matriz de decisión son supuestos a validar.
-\item Trabajo futuro: historia de cambios (SCD2), pronóstico de demanda e integración con el TPS en tiempo real.
+\item El conjunto de datos es sintético y presenta una uniformidad que limita la generalización.
+\item No existen datos de competidores; las participaciones y HHI son internos.
+\item Los escenarios y flujos financieros dependen de supuestos declarados, no de experimentos causales.
+\item La regresión de precio presenta residuos no normales y debe interpretarse con cautela.
+\item Los hechos complementarios sin filas no permiten evaluar todavía inventario y devoluciones.
+\item La decisión final requiere pilotos, costos actualizados y seguimiento posterior.
 \end{itemize}
 \begin{thebibliography}{9}\addcontentsline{toc}{chapter}{BIBLIOGRAFÍA}
-\bibitem{anthony} Anthony, R. N. (1965). Planning and Control Systems: A Framework for Analysis. Harvard University.
 \bibitem{chapman} Chapman, P. et al. (2000). CRISP-DM 1.0: Step-by-step data mining guide. SPSS.
-\bibitem{chicaiza} Chicaiza Palate, C. (2022). Desarrollo de una propuesta de inteligencia de negocios en el área de ventas de la empresa Amnufarvet utilizando la metodología Kimball. UNACH.
-\bibitem{gorry} Gorry, G. A. y Scott Morton, M. S. (1971). A framework for management information systems. Sloan Management Review, 13(1), 55-70.
-\bibitem{ieee830} IEEE (1998). IEEE Std 830-1998: Recommended Practice for Software Requirements Specifications.
-\bibitem{iso22301} ISO (2019). ISO 22301:2019 Security and resilience — Business continuity management systems — Requirements.
-\bibitem{iso29148} ISO/IEC/IEEE (2018). ISO/IEC/IEEE 29148:2018 Systems and software engineering — Life cycle processes — Requirements engineering.
-\bibitem{kimball} Kimball, R. y Ross, M. (2013). The Data Warehouse Toolkit (3.ª ed.). Wiley.
-\bibitem{oliveira} Oliveira, N. F. (2021). Tesis de maestría (modelo combinado de minería de datos y data warehousing). ISCTE – Instituto Universitário de Lisboa. https://repositorio.iscte-iul.pt/bitstream/10071/23699/1/master\_nicole\_furtado\_oliveira.pdf
+\bibitem{gorry} Gorry, G. A. y Scott Morton, M. S. (1971). A framework for management information systems. Sloan Management Review.
+\bibitem{inmon} Inmon, W. H. (2005). Building the Data Warehouse (4.ª ed.). Wiley.
+\bibitem{kimball} Kimball, R. y Ross, M. (2013). The Data Warehouse Toolkit. Wiley.
 \bibitem{power} Power, D. J. (2002). Decision Support Systems: Concepts and Resources for Managers. Quorum Books.
-\bibitem{schwaber} Schwaber, K. y Sutherland, J. (2020). La Guía de Scrum.
-\bibitem{sharda} Sharda, R., Delen, D. y Turban, E. (2018). Business Intelligence, Analytics, and Data Science: A Managerial Perspective (4.ª ed.). Pearson.
-\bibitem{simon} Simon, H. A. (1977). The New Science of Management Decision (ed. revisada). Prentice Hall.
-\bibitem{sprague} Sprague, R. H. (1980). A framework for the development of decision support systems. MIS Quarterly, 4(4), 1-26.
-\bibitem{taylson} Taylson, N. (2025). Elite Retail Transaction Dataset – UK [Dataset]. Kaggle. CC BY 4.0.
+\bibitem{sharda} Sharda, R., Delen, D. y Turban, E. (2018). Business Intelligence, Analytics, and Data Science. Pearson.
+\bibitem{simon} Simon, H. A. (1977). The New Science of Management Decision. Prentice Hall.
+\bibitem{sprague} Sprague, R. H. (1980). A framework for the development of decision support systems. MIS Quarterly.
+\bibitem{dataset} Taylson, N. (2025). Elite Retail Transaction Dataset - UK. Kaggle. CC BY 4.0.
 \end{thebibliography}
-\appendix
-\chapter[MANUAL DE USO DE LA APLICACIÓN]{Manual de uso de la aplicación}
-\begin{enumerate}
-\item Abrir Docker Desktop (contenedores elite\_mssql, app y caddy encendidos).
-\item Abrir https://localhost en la computadora (o la IP de la Mac desde el celular, en la misma Wi-Fi).
-\item Elegir el rol de prueba e ingresar la contraseña (archivo .env, no se comparte).
-\item Compras: revisar proveedores, categorías y precios.
-\item Gerente: Resumen → Clientes → Decisiones (aprobar una opción, iniciar, medir) → Análisis → Calidad de datos.
-\item Administrador: pulsar «Ejecutar carga ahora» y revisar la bitácora.
-\item iPhone: abrir la app Elite Retail, iniciar sesión y usar las pestañas; UMA en 3D flota abajo a la derecha: tócala para abrir el chat.
-\end{enumerate}
 \end{document}

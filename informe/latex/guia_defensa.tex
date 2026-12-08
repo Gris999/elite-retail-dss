@@ -45,8 +45,8 @@
 \newgeometry{left=3.2cm,right=2.4cm,top=2.2cm,bottom=3.4cm}\centering
 {\large\bfseries UNIVERSIDAD AUTÓNOMA GABRIEL RENÉ MORENO\\[2pt] FACULTAD DE INGENIERÍA EN CIENCIAS DE LA\\[2pt] COMPUTACIÓN Y TELECOMUNICACIONES}\\[14pt]
 \includegraphics[width=4.6cm]{logo_ficct.png}\\[18pt]
-{\large\bfseries\MakeUppercase{Guía de defensa}}\\[6pt]
-{\normalsize\bfseries\color{acento} Guion, demostración y preguntas probables}\\[22pt]
+{\large\bfseries\MakeUppercase{Guía de exposición: qué decir en cada diapositiva}}\\[6pt]
+{\normalsize\bfseries\color{acento} Documento interno del grupo}\\[22pt]
 \arrayrulecolor{tinta}\setlength{\arrayrulewidth}{0.6pt}
 \begin{tabular}{|>{\columncolor{crema}}p{3.2cm}|p{9.2cm}|}\hline
 \textbf{Materia} & Sistemas para el Soporte a la Toma de Decisiones\\\hline
@@ -63,155 +63,120 @@
 \end{titlepage}
 
 \tableofcontents
-\chapter[REGLA DE ORO PARA RESPONDER]{Regla de oro para responder}
-\caja{Evidencia (un dato o un archivo) → problema → solución → cómo se mide. Si no sabes algo: «eso lo dejamos como trabajo futuro y lo mediríamos así...».}
-\chapter[GUION DE EXPOSICIÓN POR INTEGRANTE]{Guion de exposición por integrante}
+\chapter[PLAN DE LA EXPOSICIÓN]{Plan de la exposición}
+La presentación tiene 15 diapositivas: unos 20 minutos de exposición más 5 de demostración. El docente elige a UNO del grupo para defender y después puede preguntarle a CUALQUIERA. Por eso no hay partes repartidas: los tres tienen que poder exponer las 15 diapositivas y responder cualquier pregunta.
+
 \begin{table}[H]\centering\small
-\begin{tabularx}{\linewidth}{lXr}
+\begin{tabularx}{\linewidth}{llXl}
 \toprule
-\textbf{Integrante} & \textbf{Parte} & \textbf{Tiempo} \\
+\textbf{Bloque} & \textbf{Diapositivas} & \textbf{Tema} & \textbf{Tiempo} \\
 \midrule
-Alaca Pedro & Caso, problema y solución técnica (ETL, DW, app, decisiones, iPhone, UMA) & 4 min \\
-Viveros Chávez Rodrigo Edgar & Datos y análisis estadístico (calidad, regresiones, RFM) & 3 min \\
-Fernández José Alberto & Finanzas, optimización, matriz de decisión y recomendaciones & 3 min \\
+Inicio & 1 a 5 & problema, solución, método y datos & 7 min \\
+Resultados & 6 a 10 & análisis, clientes, finanzas, optimización y escenarios & 7 min \\
+Sistema y cierre & 11 a 15 & web, iPhone, IA, recomendaciones y cierre & 6 min \\
 \bottomrule
 \end{tabularx}
 \end{table}
-\section{Alaca Pedro: caso, problema y solución}
-\begin{itemize}
-\item Caso: Elite Retail UK, 20 tiendas, 2.000 productos, 100 mil clientes, 1 millón de ventas en 2025 (£ 8.621.562.381).
-\item Problema: el DW del docente estaba vacío y el TPS acepta datos malos: 96,2 \% de ventas con alguna alerta.
-\item Solución: ETL nocturno con control de calidad → DW mejorado → app por rol en web e iPhone → registro de decisiones que mide el resultado → UMA para preguntar en lenguaje natural.
-\end{itemize}
-\section{Viveros Chávez Rodrigo Edgar: datos y análisis}
-\begin{itemize}
-\item Calidad: 95,0 \% de ventas registradas por empleados de otra tienda; productos inactivos vendidos; emails repetidos.
-\item Regresión 1: el tamaño de la tienda no explica las ventas (p = 0,573).
-\item Regresión 2: el precio casi no cambia lo vendido (elasticidad -0,0).
-\item RFM: 20.679 clientes «en riesgo» que eran buenos.
-\end{itemize}
-\section{Fernández José Alberto: finanzas y decisión}
-\begin{itemize}
-\item Margen bruto 74,8 \%, CLV £ 322.382.
-\item Optimización: £ 255.400 vs £ 247.600 repartiendo igual.
-\item Matriz: gana «Validar en caja empleado + tienda + producto activo» (prioridad 3,82 de 5).
-\item Recomendación: piloto de 3 meses medido con el registro de decisiones.
-\end{itemize}
-\chapter[DEMOSTRACIÓN PASO A PASO]{Demostración paso a paso}
+\caja{Cómo prepararse: cada uno ensaya la exposición completa al menos una vez en voz alta, y entre ustedes se hacen las preguntas probables del último capítulo.}
+\caja{Consejo: no leer la diapositiva. Decir la idea con palabras propias y señalar el número grande. Las notas de cada diapositiva en PowerPoint tienen este mismo guion resumido.}
+\chapter[GUION DIAPOSITIVA POR DIAPOSITIVA]{Guion diapositiva por diapositiva}
+\section{1. Portada}
+\textbf{Número clave: Elite Retail UK}
+
+Saludar y presentar al grupo. Frase de entrada: 'Elite Retail tenía un millón de ventas registradas, pero no podía usarlas para decidir. Nosotros hicimos un sistema que sí lo permite'.
+
+\section{2. El problema}
+\textbf{Número clave: 96,2 \% · 25 \% · 10,8 \%}
+
+Contar el caso: 20 tiendas, £ 8.622 M de ventas. Tres números: casi todas las ventas tienen algún error de datos; un cuarto de la venta viene de clientes que se están yendo; se venden productos inactivos. El problema de fondo: no había un lugar único y confiable para decidir.
+
+\section{3. La solución: un DSS}
+\textbf{Número clave: las 4 partes}
+
+Explicar qué es un DSS: no decide solo, ayuda a decidir. Recorrer las 4 tarjetas: datos, modelos, conocimiento (UMA) e interfaz. Aclarar que solo lo usan gerente, compras y administrador.
+
+\section{4. Cómo lo hicimos}
+\textbf{Número clave: 6 fases}
+
+Las 6 fases son las de la plantilla del docente. Kimball nos guió para armar el almacén de datos; CRISP-DM para el análisis. Cada fase usa una materia de la carrera.
+
+\section{5. Fases 1 y 2: datos}
+\textbf{Número clave: 1.000.000 · 33 s · 1.223.572}
+
+Fase 1 fue el diagnóstico. Fase 2: el ETL copia las ventas cada noche a las 02:00, las revisa y las carga en el modelo estrella. Tarda unos 33 segundos. Los errores no se borran: se anotan para que la empresa los corrija.
+
+\section{6. Fase 3: análisis}
+\textbf{Número clave: p = 0,573 · R² = 0,73}
+
+Explicar la regresión como una fórmula que mide cuánto influye algo. Sorpresa: el tamaño de la tienda no explica la venta. Lo que la mueve es el mes. Las ventas son parejas y pocos clientes sostienen mucho.
+
+\section{7. Clientes}
+\textbf{Número clave: 24.516 · 20.679}
+
+RFM: reciente, frecuente y monto. Hay 24.516 campeones y 20.679 en riesgo que valen el 25 \% de la venta. Recuperarlos es la gran oportunidad.
+
+\section{8. Fase 4: alternativas}
+\textbf{Número clave: VAN y TIR}
+
+Explicar VAN (cuánto gana hoy) y TIR (rentabilidad anual). Validar en caja da más VAN, pero Reactivar clientes gana el puntaje: barata, rápida y con poco riesgo (TIR 53,5 \%, se paga en 1,4 años). Cerrar la tienda pierde £ 387 M.
+
+\section{9. Fase 5: optimización}
+\textbf{Número clave: £ 7,41 M}
+
+Modelo 1: con £ 12 M, el programa prueba todas las combinaciones y elige Reactivar + Validar (£ 11 M, VAN £ 7,41 M). Modelo 2: los £ 500.000 de promoción van a Electrónica, Hogar y Juguetes y dejan £ 7.800 más que repartir igual.
+
+\section{10. Escenarios y mercado}
+\textbf{Número clave: −9,1 \% · +4,7 \%}
+
+Si todo sale mal el margen cae 9,1 \%; si sale bien sube 4,7 \%. El precio es lo que más mueve el margen. Con el HHI: no dependemos de ningún proveedor, pero los supermercados pesan mucho.
+
+\section{11. El sistema web}
+\textbf{Número clave: 3 roles}
+
+Mostrar la pantalla. Cada rol ve solo lo suyo. Mencionar seguridad: contraseñas cifradas, bloqueo tras 5 intentos y HTTPS. Si hay tiempo, demo.
+
+\section{12. La app de iPhone}
+\textbf{Número clave: 4 puntos}
+
+Mismos datos que la web. Se conecta sola al servidor, es segura (Llavero del iPhone y verificación del certificado) y se puede usar con la voz.
+
+\section{13. La IA dentro del sistema}
+\textbf{Número clave: 16,5 \% · 21.741 · 4.991}
+
+Tres modelos: pronóstico (error 16,5 \% contra 24,5 \%), riesgo de abandono (experimental, decirlo con honestidad) y ventas raras para revisar. UMA responde preguntas con datos reales y no inventa. Usamos datos reales de un minorista inglés porque los oficiales son inventados.
+
+\section{14. Recomendaciones}
+\textbf{Número clave: 5 acciones}
+
+Las dos primeras son las que eligió el modelo de optimización. Luego: promoción donde rinde, no cerrar tiendas por tamaño y cuidar el precio.
+
+\section{15. Cierre}
+\textbf{Número clave: datos · decisión · acceso}
+
+Resumir en tres ideas y pasar a la demostración o a las preguntas.
+
+\chapter[DEMOSTRACIÓN (5 MINUTOS)]{Demostración (5 minutos)}
 \begin{enumerate}
-\item Antes: Docker Desktop abierto, https://localhost cargado, iPhone desbloqueado con la app abierta.
-\item Gerente → Resumen: «esta es la cifra principal; aquí la fecha de los datos».
-\item Gerente → Calidad: «el 96,2 \% tiene alguna alerta, pero ninguna venta se pierde».
-\item Gerente → Decisiones: aprobar una opción (responsable, fecha, indicador, meta) → Iniciar → Medir → Historial.
-\item Compras → Proveedores y Precios: a quién comprar y qué promocionar.
-\item Administrador → Ejecutar carga y mostrar la bitácora (0 filas nuevas = no duplica).
-\item iPhone: mostrar las mismas pestañas, exportar a Excel y preguntarle a UMA «¿cómo van las ventas?».
+\item Abrir la web y entrar como gerente. Mostrar Resumen (ventas, margen, tendencia).
+\item Ir a Decisiones: mostrar las alternativas con VAN y TIR y aprobar una; explicar aprobar → medir → cerrar.
+\item Preguntarle a UMA: '¿Cuántos clientes están en riesgo?'. Mostrar que responde con el dato real.
+\item Salir y entrar como compras: se ve que no tiene acceso a Clientes.
+\item Abrir la app de iPhone y mostrar el mismo Resumen.
 \end{enumerate}
-\section{Si algo falla en vivo}
-\begin{itemize}
-\item La web no carga: revisar que Docker esté encendido; usar las capturas del informe.
-\item UMA no responde: sin internet usa el modelo local; si tampoco, explicar con las capturas.
-\item El iPhone no conecta: debe estar en la misma Wi-Fi o en su hotspot (la app busca sola el servidor); si no, mostrar la web en el celular como respaldo.
-\end{itemize}
-\chapter[NÚMEROS QUE HAY QUE SABER]{Números que hay que saber}
-\begin{table}[H]\centering\small
-\caption{Números clave}
-\begin{tabularx}{\linewidth}{Xr}
-\toprule
-\textbf{Dato} & \textbf{Valor} \\
-\midrule
-Ventas 2025 & £ 8.621.562.381 \\
-Ventas (transacciones) & 1.000.000 \\
-Clientes & 99.996 \\
-Margen bruto & 74,8 \% \\
-Ticket promedio & £ 8.622 \\
-Ventas con alguna alerta & 96,2 \% \\
-Tiempo de la carga & ≈ 33 s \\
-Tamaño tienda: p & 0,573 \\
-Elasticidad precio & -0,0 \\
-Clientes en riesgo & 20.679 \\
-CLV & £ 322.382 \\
-Pronóstico: error & 16,5 \% (vs 24,5 \%) \\
-Pruebas automáticas & 32 \\
-RTO / RPO & 4 h / 24 h \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\caja{Plan B: si falla internet o el servidor, usar las capturas de las diapositivas 11 y 12. UMA puede funcionar sin internet con Ollama.}
 \chapter[PREGUNTAS PROBABLES]{Preguntas probables}
-\textbf{¿De dónde salen los datos si no hay cajas?}
-
-Del dataset oficial del caso cargado en la base TPS\_Elite\_Retail, que hace de sistema de ventas. En una empresa real las cajas escribirían ahí; nuestro sistema empieza en ese punto.
-
-\textbf{¿Qué diferencia hay entre TPS y DW?}
-
-El TPS registra cada venta al momento; el DW guarda los datos ordenados e históricos para analizar.
-
-\textbf{¿Qué es el ETL y qué está automatizado?}
-
-Extrae, limpia y carga. Corre solo cada noche, carga solo lo nuevo, marca problemas y deja bitácora.
-
-\textbf{¿Por qué no rechazan las ventas con advertencia?}
-
-Porque son ventas reales: rechazarlas falsearía los totales. Se cargan marcadas y se reportan para corregir el origen.
-
-\textbf{¿Qué significa p = 0,4?}
-
-Que la relación puede ser casualidad: el tamaño de la tienda no explica las ventas.
-
-\textbf{¿Por qué casi nada sale significativo?}
-
-Porque todo rinde igual (dataset sintético). Eso mismo es un hallazgo: no hay gestión diferenciada.
-
-\textbf{¿Cómo sabe el sistema si una decisión funcionó?}
-
-Al aprobarla guarda el valor inicial del indicador y la meta; luego mide el valor actual desde el DW y calcula el avance. Todo queda en el historial.
-
-\textbf{¿Qué decisiones toma el gerente con esto?}
-
-Las 5 alternativas de la matriz: validar en caja, consolidar proveedores, reactivar clientes en riesgo, rediseñar fidelidad y cerrar/reducir la tienda con menor venta por m².
-
-\textbf{¿Por qué gana validar en caja?}
-
-Buena rentabilidad, bajo riesgo, fácil, y corrige la causa raíz: sin datos confiables no se puede medir ninguna otra decisión.
-
-\textbf{¿UMA puede inventar datos?}
-
-No: responde usando funciones del servidor que leen el DW, y cada rol solo usa las suyas.
-
-\textbf{¿Por qué el modelo de abandono dice experimental?}
-
-Con clientes reales tiene AUC 0,80, pero con el dataset sintético da 0,50 (azar). Lo decimos con honestidad en vez de esconderlo.
-
-\textbf{¿Cómo protegen los datos?}
-
-HTTPS, contraseñas con hash, roles sin herencia, token CSRF, CSP estricta y un usuario de base que no puede ver datos personales.
-
-\textbf{¿Qué pasa si se cae el servidor?}
-
-Plan ISO 22301: respaldo diario, restaurar, re-ejecutar el ETL (no duplica); volver en menos de 4 h perdiendo como máximo 24 h.
-
-\textbf{¿Por qué una app nativa y no solo la web?}
-
-Para el gerente y compras en movimiento: notificaciones, Siri, Llavero y exportar a Excel desde el teléfono.
-
-\textbf{¿Qué normas siguieron?}
-
-ISO/IEC/IEEE 29148, sucesora de IEEE 830 (requisitos), ISO 22301 (continuidad), OWASP ASVS (seguridad), WCAG 2.1 AA (accesibilidad), ISO/IEC 25010 (calidad), UML 2.5; métodos Kimball, CRISP-DM y Scrum.
-
-\textbf{¿Cómo hicieron a UMA en 3D?}
-
-En la web con WebGL y raymarching: una fórmula de distancia por cada pieza (cabeza, visor, ojos, aro) que la tarjeta gráfica dibuja en tiempo real, sin librerías. En el iPhone con SceneKit, el motor 3D de Apple. Reacciona según escucha, piensa o habla.
-
-\textbf{¿Por qué esto es un DSS y no solo un tablero?}
-
-Porque tiene las tres partes de Sprague (datos, modelos e interfaz) y recorre las fases de Simon: muestra el problema, crea alternativas, recomienda una y después mide si la decisión funcionó.
-
-\textbf{¿Por qué solo 3 roles?}
-
-Porque un DSS apoya a quien decide (niveles táctico y estratégico). El vendedor y el encargado hacen tareas operativas: registrar ventas o inventario es trabajo del TPS, no de un sistema de soporte a decisiones.
-
-\textbf{¿Limitaciones?}
-
-Dataset sintético y muy uniforme; no trae metas ni el precio cobrado; los montos de la matriz son supuestos a validar con un piloto.
-
+\begin{itemize}
+\item \textbf{¿Por qué es un DSS y no solo un tablero?}: porque además de mostrar datos compara alternativas con modelos (VAN, optimización) y ayuda a elegir; un tablero solo muestra.
+\item \textbf{¿Qué alternativa gana y por qué?}: por puntaje gana Reactivar clientes (4,74): barata, rápida y de poco riesgo. Con el techo de £ 12 M la combinación óptima es Reactivar + Validar en caja, con VAN £ 7,41 M.
+\item \textbf{¿Por qué no cerrar tiendas?}: porque el tamaño no explica la venta y cerrar la más chica haría perder £ 387 M.
+\item \textbf{¿De dónde sale la tasa del 12 \%?}: es una tasa de descuento razonable para un minorista; con la sensibilidad mostramos qué pasa si cambian los supuestos.
+\item \textbf{¿El modelo de abandono funciona?}: con datos reales sí (AUC 0,796). Con los de Elite no se puede confirmar porque son sintéticos; por eso lo marcamos como experimental.
+\item \textbf{¿Usaron IA para hacer el proyecto?}: sí, Claude Code para programar y Codex como revisor. La IA propuso; nosotros definimos el problema, elegimos los métodos, revisamos cada resultado y tomamos las decisiones. Todo se puede volver a ejecutar y hay 32 pruebas automáticas.
+\item \textbf{¿Qué hizo la IA y qué hicieron ustedes?}: la IA ayudó a programar y a revisar; nosotros definimos el problema, elegimos los métodos, revisamos cada resultado y tomamos las decisiones. Todo se puede volver a ejecutar.
+\item \textbf{¿Qué pasa con los datos con error?}: no se borran: el ETL los anota en una tabla para que la empresa los corrija en el origen.
+\item \textbf{¿Qué metodología usaron?}: Kimball para el almacén de datos y CRISP-DM para el análisis, dentro de las 6 fases de la plantilla.
+\item \textbf{¿Qué es el HHI?}: un índice de concentración: suma de los cuadrados de las participaciones. Menos de 1.500 es repartido; más de 2.500 es concentrado.
+\item \textbf{¿Cómo se actualizan los datos?}: el ETL corre solo cada noche a las 02:00; el administrador ve en su pantalla si salió bien.
+\item \textbf{¿Qué limitaciones tiene?}: los datos son sintéticos, la fecha llega solo a nivel de mes y el modelo de abandono es experimental.
+\end{itemize}
 \end{document}

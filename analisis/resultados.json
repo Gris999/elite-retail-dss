@@ -372,59 +372,512 @@
     "clv_supuesto": "CLV = gasto anual × margen × vida esperada (1 / abandono, máx. 5 años)"
   },
   "alternativas": {
-    "criterios": "Puntaje = 50 % ROI (normalizado 1-5) + 25 % riesgo bajo + 25 % facilidad",
+    "criterios": "Puntaje = 50 % VAN (normalizado 1-5) + 25 % riesgo bajo + 25 % facilidad",
+    "tasa_pct": 12,
+    "anios": 3,
     "supuestos_declarados": true,
     "tabla": [
       {
-        "alternativa": "Validar en caja empleado + tienda + producto activo",
-        "inversion": 60000.0,
-        "beneficio": 32236934.0,
-        "riesgo": 4,
-        "facilidad": 4,
-        "supuesto": "desarrollo en el TPS £ 60k; permite metas y comisiones reales → +0,5 % de ventas",
-        "roi_pct": 53628.0,
-        "puntaje": 3.82
-      },
-      {
-        "alternativa": "Consolidar proveedores (100 → 40)",
-        "inversion": 80000.0,
-        "beneficio": 65225270.0,
-        "riesgo": 2,
-        "facilidad": 2,
-        "supuesto": "negociación y transición £ 80k; ahorro 3 % del costo de compra",
-        "roi_pct": 81432.0,
-        "puntaje": 3.5
-      },
-      {
-        "alternativa": "Reactivar clientes «en riesgo»",
-        "inversion": 1033950.0,
-        "beneficio": 162595934.0,
+        "alternativa": "Reactivar clientes en riesgo",
+        "inversion": 3000000,
+        "beneficio": 2217969.0,
         "riesgo": 4,
         "facilidad": 5,
-        "supuesto": "£ 50 por cliente (llamada + descuento); se recupera el 10 % de su gasto",
-        "roi_pct": 15626.0,
-        "puntaje": 3.13
+        "supuesto": "CRM y campaña £ 3 M; £ 50 por cliente y año; se recupera el 0,2 % de lo que gastaban",
+        "van": 2327187.0,
+        "tir_pct": 53.5,
+        "payback_anios": 1.4,
+        "roi_pct": 122,
+        "puntaje": 4.74
+      },
+      {
+        "alternativa": "Validar en caja empleado + tienda + producto activo",
+        "inversion": 8000000,
+        "beneficio": 5447387.0,
+        "riesgo": 4,
+        "facilidad": 4,
+        "supuesto": "inversión £ 8 M en el TPS de 20 tiendas; operación £ 1 M/año; sube 0,1 % la venta por metas y comisiones confiables",
+        "van": 5083704.0,
+        "tir_pct": 46.4,
+        "payback_anios": 1.5,
+        "roi_pct": 104,
+        "puntaje": 4.5
       },
       {
         "alternativa": "Rediseñar programa de fidelidad",
-        "inversion": 43101265.0,
-        "beneficio": 64464075.0,
+        "inversion": 10000000,
+        "beneficio": 4234998.0,
         "riesgo": 3,
         "facilidad": 3,
-        "supuesto": "beneficios = 1 % de ventas Gold/Platinum; suben su gasto 2 %",
-        "roi_pct": 50.0,
-        "puntaje": 2.0
+        "supuesto": "inversión £ 10 M; beneficios = 0,5 % de ventas Gold/Platinum; esos clientes gastan 0,8 % más",
+        "van": 171750.0,
+        "tir_pct": 13.0,
+        "payback_anios": 2.4,
+        "roi_pct": 27,
+        "puntaje": 3.97
       },
       {
-        "alternativa": "Cerrar / reducir la tienda con menor venta por m²",
-        "inversion": 250000.0,
-        "beneficio": 1200000.0,
+        "alternativa": "Consolidar proveedores (100 → 40)",
+        "inversion": 12000000,
+        "beneficio": 6522527.0,
+        "riesgo": 2,
+        "facilidad": 2,
+        "supuesto": "negociación, auditoría y transición £ 12 M; ahorro 0,3 % del costo de compra",
+        "van": 3666009.0,
+        "tir_pct": 29.1,
+        "payback_anios": 1.8,
+        "roi_pct": 63,
+        "puntaje": 3.49
+      },
+      {
+        "alternativa": "Cerrar la tienda con menor venta por m²",
+        "inversion": 5000000,
+        "beneficio": -159008330.0,
         "riesgo": 2,
         "facilidad": 1,
-        "supuesto": "costo de cierre £ 250k; ahorro de alquiler y personal ≈ £ 1,2 M/año, ventas se trasladan a otras tiendas",
-        "roi_pct": 380.0,
-        "puntaje": 1.26
+        "supuesto": "cierre £ 5 M; se pierde la mitad de su margen y se ahorran £ 2 M/año de alquiler y personal",
+        "van": -386911179.0,
+        "tir_pct": null,
+        "payback_anios": null,
+        "roi_pct": -9640,
+        "puntaje": 1.25
       }
     ]
-  }
+  },
+  "cartera": {
+    "techo": 12000000,
+    "tabla": [
+      {
+        "alternativa": "Reactivar clientes en riesgo",
+        "inversion": 3000000,
+        "van": 2327186.511121775,
+        "riesgo": 4,
+        "facilidad": 5,
+        "elegida": 1
+      },
+      {
+        "alternativa": "Validar en caja empleado + tienda + producto activo",
+        "inversion": 8000000,
+        "van": 5083703.775014836,
+        "riesgo": 4,
+        "facilidad": 4,
+        "elegida": 1
+      },
+      {
+        "alternativa": "Rediseñar programa de fidelidad",
+        "inversion": 10000000,
+        "van": 171749.7792113982,
+        "riesgo": 3,
+        "facilidad": 3,
+        "elegida": 0
+      },
+      {
+        "alternativa": "Consolidar proveedores (100 → 40)",
+        "inversion": 12000000,
+        "van": 3666009.1949901246,
+        "riesgo": 2,
+        "facilidad": 2,
+        "elegida": 0
+      }
+    ],
+    "van_total": 7410890,
+    "inversion_total": 11000000,
+    "mejor_sola": {
+      "alternativa": "Validar en caja empleado + tienda + producto activo",
+      "van": 5083704
+    }
+  },
+  "correlacion": {
+    "cantidad": {
+      "cantidad": 1.0,
+      "precio": 0.0,
+      "costo": 0.0,
+      "venta": 0.88,
+      "margen": 0.77
+    },
+    "precio": {
+      "cantidad": 0.0,
+      "precio": 1.0,
+      "costo": 0.02,
+      "venta": 0.42,
+      "margen": 0.49
+    },
+    "costo": {
+      "cantidad": 0.0,
+      "precio": 0.02,
+      "costo": 1.0,
+      "venta": 0.01,
+      "margen": -0.25
+    },
+    "venta": {
+      "cantidad": 0.88,
+      "precio": 0.42,
+      "costo": 0.01,
+      "venta": 1.0,
+      "margen": 0.95
+    },
+    "margen": {
+      "cantidad": 0.77,
+      "precio": 0.49,
+      "costo": -0.25,
+      "venta": 0.95,
+      "margen": 1.0
+    }
+  },
+  "anova": {
+    "n": 200000,
+    "tabla": [
+      {
+        "factor": "nivel",
+        "grupos": 4,
+        "F": 0.66,
+        "p": 0.5765,
+        "eta2_pct": 0.0,
+        "medias": {
+          "Bronze": 8648,
+          "Gold": 8601,
+          "Platinum": 8632,
+          "Silver": 8629
+        }
+      },
+      {
+        "factor": "pago",
+        "grupos": 4,
+        "F": 1.0,
+        "p": 0.3905,
+        "eta2_pct": 0.0,
+        "medias": {
+          "Cash": 8626,
+          "Credit Card": 8602,
+          "Digital Wallet": 8621,
+          "Points": 8660
+        }
+      },
+      {
+        "factor": "categoria",
+        "grupos": 10,
+        "F": 20.18,
+        "p": 0.0,
+        "eta2_pct": 0.09,
+        "medias": {
+          "Automotive": 8543,
+          "Beauty": 8562,
+          "Clothing": 8815,
+          "Electronics": 8578,
+          "Footwear": 8283,
+          "Furniture": 8717,
+          "Groceries": 8729,
+          "Home Appliances": 8830,
+          "Sports": 8480,
+          "Toys": 8761
+        }
+      },
+      {
+        "factor": "tipo",
+        "grupos": 3,
+        "F": 0.33,
+        "p": 0.7153,
+        "eta2_pct": 0.0,
+        "medias": {
+          "Express": 8638,
+          "Online Warehouse": 8612,
+          "Supermarket": 8628
+        }
+      },
+      {
+        "factor": "region",
+        "grupos": 5,
+        "F": 0.31,
+        "p": 0.8683,
+        "eta2_pct": 0.0,
+        "medias": {
+          "Central": 8623,
+          "East": 8665,
+          "North": 8617,
+          "South": 8620,
+          "West": 8632
+        }
+      }
+    ]
+  },
+  "reg_detalle": {
+    "tiendas": {
+      "F": 33.6,
+      "p": 0.0,
+      "r2": 0.732,
+      "n": 240,
+      "dw": 1.9,
+      "jb_p": 0.7751,
+      "coef": [
+        {
+          "var": "Intercept",
+          "b": 36861516.224,
+          "se": 231168.05,
+          "t": 159.46,
+          "p": 0.0
+        },
+        {
+          "var": "C(tipo)[T.Online Warehouse]",
+          "b": -32683.179,
+          "se": 125516.639,
+          "t": -0.26,
+          "p": 0.7948
+        },
+        {
+          "var": "C(tipo)[T.Supermarket]",
+          "b": 17690.658,
+          "se": 119999.106,
+          "t": 0.15,
+          "p": 0.8829
+        },
+        {
+          "var": "C(region)[T.East]",
+          "b": 268970.875,
+          "se": 164242.656,
+          "t": 1.64,
+          "p": 0.1029
+        },
+        {
+          "var": "C(region)[T.North]",
+          "b": 179572.264,
+          "se": 163144.952,
+          "t": 1.1,
+          "p": 0.2722
+        },
+        {
+          "var": "C(region)[T.South]",
+          "b": 168539.377,
+          "se": 168716.598,
+          "t": 1.0,
+          "p": 0.3189
+        },
+        {
+          "var": "C(region)[T.West]",
+          "b": 97221.915,
+          "se": 149065.896,
+          "t": 0.65,
+          "p": 0.5149
+        },
+        {
+          "var": "m2_miles",
+          "b": -6119.604,
+          "se": 10850.125,
+          "t": -0.56,
+          "p": 0.5733
+        }
+      ]
+    },
+    "precio": {
+      "F": 0.93,
+      "p": 0.5084,
+      "r2": 0.005,
+      "n": 2000,
+      "dw": 1.75,
+      "jb_p": 0.0067,
+      "coef": [
+        {
+          "var": "Intercept",
+          "b": 8.564,
+          "se": 0.028,
+          "t": 306.1,
+          "p": 0.0
+        },
+        {
+          "var": "lp",
+          "b": -0.0,
+          "se": 0.004,
+          "t": -0.0,
+          "p": 0.9993
+        }
+      ]
+    },
+    "diaria": {
+      "F": 1.58,
+      "p": 0.0672,
+      "r2": 0.072,
+      "n": 364,
+      "dw": 2.03,
+      "jb_p": 0.7375,
+      "coef": [
+        {
+          "var": "C(dia)[T.Monday]",
+          "b": 388835.838,
+          "se": 99050.603,
+          "t": 3.93,
+          "p": 0.0001
+        },
+        {
+          "var": "C(dia)[T.Saturday]",
+          "b": 79536.259,
+          "se": 98987.985,
+          "t": 0.8,
+          "p": 0.4222
+        },
+        {
+          "var": "C(dia)[T.Sunday]",
+          "b": 229800.266,
+          "se": 99019.299,
+          "t": 2.32,
+          "p": 0.0209
+        },
+        {
+          "var": "C(dia)[T.Thursday]",
+          "b": 140811.789,
+          "se": 98956.659,
+          "t": 1.42,
+          "p": 0.1556
+        },
+        {
+          "var": "C(dia)[T.Tuesday]",
+          "b": 123002.623,
+          "se": 99050.545,
+          "t": 1.24,
+          "p": 0.2151
+        },
+        {
+          "var": "C(dia)[T.Wednesday]",
+          "b": 93655.269,
+          "se": 98987.947,
+          "t": 0.95,
+          "p": 0.3447
+        }
+      ]
+    }
+  },
+  "escenarios": [
+    {
+      "escenario": "Pesimista",
+      "dq": -0.05,
+      "dp": -0.02,
+      "dc": 0.05,
+      "ventas": 8026674577,
+      "margen": 5857934363,
+      "var_pct": -9.1
+    },
+    {
+      "escenario": "Base",
+      "dq": 0,
+      "dp": 0,
+      "dc": 0,
+      "ventas": 8621562381,
+      "margen": 6447386729,
+      "var_pct": 0.0
+    },
+    {
+      "escenario": "Optimista",
+      "dq": 0.03,
+      "dp": 0.01,
+      "dc": -0.01,
+      "ventas": 8969011345,
+      "margen": 6752004432,
+      "var_pct": 4.7
+    }
+  ],
+  "sensibilidad": [
+    {
+      "variable": "Cantidad",
+      "menos10": -10.0,
+      "mas10": 10.0
+    },
+    {
+      "variable": "Precio",
+      "menos10": -13.4,
+      "mas10": 13.4
+    },
+    {
+      "variable": "Costo unitario",
+      "menos10": 3.4,
+      "mas10": -3.4
+    }
+  ],
+  "mercado": {
+    "region": {
+      "part": {
+        "Central": 29.9,
+        "West": 25.1,
+        "North": 25.0,
+        "East": 10.1,
+        "South": 9.9
+      },
+      "hhi": 2350
+    },
+    "tipo": {
+      "part": {
+        "Supermarket": 40.0,
+        "Express": 34.9,
+        "Online Warehouse": 25.1
+      },
+      "hhi": 3448
+    },
+    "categoria": {
+      "part": {
+        "Electronics": 10.7,
+        "Toys": 10.4,
+        "Home Appliances": 10.4,
+        "Sports": 10.3,
+        "Furniture": 10.2,
+        "Automotive": 9.9,
+        "Beauty": 9.9,
+        "Footwear": 9.5,
+        "Clothing": 9.5,
+        "Groceries": 9.3
+      },
+      "hhi": 1002
+    },
+    "proveedores_hhi": 104
+  },
+  "dw_filas": [
+    {
+      "tabla": "dim_cliente",
+      "filas": 100000
+    },
+    {
+      "tabla": "dim_empleado",
+      "filas": 500
+    },
+    {
+      "tabla": "dim_metodo_pago",
+      "filas": 4
+    },
+    {
+      "tabla": "dim_producto",
+      "filas": 2000
+    },
+    {
+      "tabla": "dim_proveedor",
+      "filas": 100
+    },
+    {
+      "tabla": "dim_tiempo",
+      "filas": 12
+    },
+    {
+      "tabla": "dim_tienda",
+      "filas": 20
+    },
+    {
+      "tabla": "etl_bitacora",
+      "filas": 10
+    },
+    {
+      "tabla": "etl_rechazos",
+      "filas": 1223572
+    },
+    {
+      "tabla": "fact_devoluciones",
+      "filas": 0
+    },
+    {
+      "tabla": "fact_inventario",
+      "filas": 0
+    },
+    {
+      "tabla": "fact_metas",
+      "filas": 240
+    },
+    {
+      "tabla": "fact_ventas",
+      "filas": 1000000
+    }
+  ]
 }

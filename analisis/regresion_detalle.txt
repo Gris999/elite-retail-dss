@@ -4,8 +4,8 @@ REGRESIÓN 1 · ventas mensuales por tienda
 Dep. Variable:                 ventas   R-squared:                       0.732
 Model:                            OLS   Adj. R-squared:                  0.711
 Method:                 Least Squares   F-statistic:                     33.60
-Date:                Sat, 05 Dec 2026   Prob (F-statistic):           3.58e-53
-Time:                        14:44:39   Log-Likelihood:                -3546.9
+Date:                Mon, 07 Dec 2026   Prob (F-statistic):           3.58e-53
+Time:                        23:53:24   Log-Likelihood:                -3546.9
 No. Observations:                 240   AIC:                             7132.
 Df Residuals:                     221   BIC:                             7198.
 Df Model:                          18                                         
@@ -33,7 +33,7 @@ C(mes)[T.8]                 -2.425e+05   2.09e+05     -1.161      0.247   -6.54e
 C(mes)[T.9]                  -1.21e+06   2.09e+05     -5.793      0.000   -1.62e+06   -7.99e+05
 m2_miles                    -6119.6044   1.09e+04     -0.564      0.573   -2.75e+04    1.53e+04
 ==============================================================================
-Omnibus:                        0.795   Durbin-Watson:                   2.003
+Omnibus:                        0.795   Durbin-Watson:                   1.897
 Prob(Omnibus):                  0.672   Jarque-Bera (JB):                0.510
 Skew:                           0.053   Prob(JB):                        0.775
 Kurtosis:                       3.199   Cond. No.                         128.
@@ -48,8 +48,8 @@ REGRESIÓN 2 · log(unidades) ~ log(precio) + categoría
 Dep. Variable:                     lq   R-squared:                       0.005
 Model:                            OLS   Adj. R-squared:                 -0.000
 Method:                 Least Squares   F-statistic:                    0.9255
-Date:                Sat, 05 Dec 2026   Prob (F-statistic):              0.508
-Time:                        14:44:39   Log-Likelihood:                 3107.1
+Date:                Mon, 07 Dec 2026   Prob (F-statistic):              0.508
+Time:                        23:53:24   Log-Likelihood:                 3107.1
 No. Observations:                2000   AIC:                            -6192.
 Df Residuals:                    1989   BIC:                            -6131.
 Df Model:                          10                                         
@@ -84,8 +84,8 @@ REGRESIÓN 3 · ventas diarias ~ día + mes
 Dep. Variable:                      v   R-squared:                       0.072
 Model:                            OLS   Adj. R-squared:                  0.026
 Method:                 Least Squares   F-statistic:                     1.580
-Date:                Sat, 05 Dec 2026   Prob (F-statistic):             0.0672
-Time:                        14:44:39   Log-Likelihood:                -5287.0
+Date:                Mon, 07 Dec 2026   Prob (F-statistic):             0.0672
+Time:                        23:53:24   Log-Likelihood:                -5287.0
 No. Observations:                 364   AIC:                         1.061e+04
 Df Residuals:                     346   BIC:                         1.068e+04
 Df Model:                          17                                         
@@ -112,7 +112,7 @@ C(mes)[T.7]          -8.74e+04   1.28e+05     -0.682      0.496   -3.39e+05    1
 C(mes)[T.8]         -1.589e+05   1.28e+05     -1.239      0.216   -4.11e+05    9.33e+04
 C(mes)[T.9]         -2.705e+04   1.29e+05     -0.209      0.834   -2.81e+05    2.27e+05
 ==============================================================================
-Omnibus:                        0.611   Durbin-Watson:                   2.025
+Omnibus:                        0.611   Durbin-Watson:                   2.027
 Prob(Omnibus):                  0.737   Jarque-Bera (JB):                0.609
 Skew:                           0.099   Prob(JB):                        0.738
 Kurtosis:                       2.964   Cond. No.                         13.5
