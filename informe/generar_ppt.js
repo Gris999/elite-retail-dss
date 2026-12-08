@@ -124,8 +124,8 @@ s = nueva("Fases"); titulo(s, "Fase 3: qué dicen los números");
 foto(s, "01_ventas_mensuales.png", 1050, 476, 0.6, 1.4, 7.6, 3.45);
 const hall = [
   ["El tamaño de la tienda no explica la venta", "más m² no vende más (p = 0,573)"],
-  ["El mes sí la explica", "noviembre y diciembre pesan; R² = 0,73"],
-  ["Ventas parejas", "varían solo 3 % de un mes a otro"],
+  ["Ventas parejas todo el año", "solo febrero baja: tiene menos días"],
+  ["Poca variación", "solo 3 % de un mes a otro"],
   ["20 % de clientes = 31 % de la venta", "pocos clientes sostienen mucho"],
 ];
 hall.forEach(([a, b], i) => {
@@ -160,7 +160,7 @@ tx(s, [
   { text: " ", options: { breakLine: true } },
   { text: "Mejor puntaje: Reactivar clientes (4,74 de 5): TIR 53,5 %, se paga en 1,4 años.", options: { bold: true, breakLine: true } },
   { text: " ", options: { breakLine: true } },
-  { text: "Cerrar la tienda más chica pierde £ 387 M: descartada.", options: { color: RED } },
+  { text: "Cerrar la tienda menos productiva por m² pierde £ 387 M: descartada.", options: { color: RED } },
 ], { x: 8.45, y: 1.6, w: 4.0, h: 4.0, fontSize: 15, valign: "top" });
 tx(s, "Puntaje = 50 % VAN + 25 % riesgo bajo + 25 % facilidad.", { x: 0.6, y: 6.0, w: 12, h: 0.5, fontSize: 14, italic: true, color: MUTED });
 s.addNotes("Validar en caja da más VAN, pero Reactivar clientes gana en el puntaje porque es barata, rápida y de poco riesgo. Cerrar la tienda es muy mala idea.");

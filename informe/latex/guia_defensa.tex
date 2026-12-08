@@ -108,7 +108,7 @@ Fase 1 fue el diagnóstico. Fase 2: el ETL copia las ventas cada noche a las 02:
 \section{6. Fase 3: análisis}
 \textbf{Número clave: p = 0,573 · R² = 0,73}
 
-Explicar la regresión como una fórmula que mide cuánto influye algo. Sorpresa: el tamaño de la tienda no explica la venta. Lo que la mueve es el mes. Las ventas son parejas y pocos clientes sostienen mucho.
+Explicar la regresión como una fórmula que mide cuánto influye algo. Sorpresa: el tamaño de la tienda no explica la venta. Las ventas son parejas todo el año: solo febrero baja porque tiene menos días. Pocos clientes sostienen mucho.
 
 \section{7. Clientes}
 \textbf{Número clave: 24.516 · 20.679}
@@ -168,7 +168,7 @@ Resumir en tres ideas y pasar a la demostración o a las preguntas.
 \begin{itemize}
 \item \textbf{¿Por qué es un DSS y no solo un tablero?}: porque además de mostrar datos compara alternativas con modelos (VAN, optimización) y ayuda a elegir; un tablero solo muestra.
 \item \textbf{¿Qué alternativa gana y por qué?}: por puntaje gana Reactivar clientes (4,74): barata, rápida y de poco riesgo. Con el techo de £ 12 M la combinación óptima es Reactivar + Validar en caja, con VAN £ 7,41 M.
-\item \textbf{¿Por qué no cerrar tiendas?}: porque el tamaño no explica la venta y cerrar la más chica haría perder £ 387 M.
+\item \textbf{¿Por qué no cerrar tiendas?}: porque el tamaño no explica la venta y cerrar la menos productiva por m² (que es la más grande) haría perder £ 387 M.
 \item \textbf{¿De dónde sale la tasa del 12 \%?}: es una tasa de descuento razonable para un minorista; con la sensibilidad mostramos qué pasa si cambian los supuestos.
 \item \textbf{¿El modelo de abandono funciona?}: con datos reales sí (AUC 0,796). Con los de Elite no se puede confirmar porque son sintéticos; por eso lo marcamos como experimental.
 \item \textbf{¿Usaron IA para hacer el proyecto?}: sí, Claude Code para programar y Codex como revisor. La IA propuso; nosotros definimos el problema, elegimos los métodos, revisamos cada resultado y tomamos las decisiones. Todo se puede volver a ejecutar y hay 32 pruebas automáticas.
