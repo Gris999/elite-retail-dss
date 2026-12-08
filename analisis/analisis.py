@@ -351,7 +351,7 @@ for r in tie.itertuples():
     ax.annotate(str(r.store_id), (r.m2, r.ventas / 1e6), fontsize=7)
 ax.set_xlabel("Tamaño de la tienda (m²)")
 ax.set_ylabel("Ventas 2025 (millones £)")
-ax.set_title(f"Tamaño vs ventas · R² = {r1.rsquared:.2f}")
+ax.set_title(f"Tamaño vs ventas · sin relación (p = {r1.pvalues['m2_miles']:.2f})")
 save(fig, "04_tamano_vs_ventas")
 fig, ax = plt.subplots(figsize=(7, 3.6))
 q = cal[cal.tabla == "sales_raw_oltp"]

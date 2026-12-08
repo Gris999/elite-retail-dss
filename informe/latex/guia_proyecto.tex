@@ -2,7 +2,7 @@
 \usepackage{merriweather}
 \usepackage[spanish,es-noshorthands,es-tabla]{babel}
 \usepackage[top=2.4cm,bottom=3.4cm,left=2.6cm,right=2.4cm]{geometry}
-\usepackage[table]{xcolor}\usepackage{graphicx,booktabs,tabularx,float,caption,enumitem,tikz,eso-pic,array,colortbl}
+\usepackage[table]{xcolor}\usepackage{graphicx,booktabs,tabularx,float,caption,enumitem,tikz,eso-pic,array,colortbl}\usetikzlibrary{positioning,arrows.meta,fit}
 \usepackage{amsmath}\usepackage{newunicodechar}\newunicodechar{β}{\ensuremath{\beta}}\newunicodechar{Σ}{\ensuremath{\Sigma}}\newunicodechar{α}{\ensuremath{\alpha}}\newunicodechar{σ}{\ensuremath{\sigma}}\newunicodechar{μ}{\ensuremath{\mu}}\newunicodechar{χ}{\ensuremath{\chi}}\newunicodechar{ε}{\ensuremath{\varepsilon}}\usepackage[hidelinks]{hyperref}
 \definecolor{acento}{HTML}{C2410C}\definecolor{oscuro}{HTML}{9A3412}\definecolor{claro}{HTML}{FB923C}
 \definecolor{suave}{HTML}{FDBA74}\definecolor{crema}{HTML}{FED7AA}\definecolor{tinta}{HTML}{1C1917}
@@ -435,16 +435,29 @@ Un DSS (sistema de soporte a decisiones) ayuda a una persona a decidir cuando el
 \item \textbf{Tipo de DSS (Power)}: el nuestro es orientado a datos y a modelos, con una parte orientada al conocimiento (UMA).
 \end{itemize}
 \begin{figure}[H]\centering
-\includegraphics[width=0.9\linewidth]{diag_dss.png}
-\caption{Las partes de un DSS en nuestro proyecto}
-\end{figure}
+\begin{tikzpicture}[font=\small, >=stealth,
+  comp/.style={draw=acento, line width=0.9pt, fill=crema!45, rounded corners=4pt, align=center, minimum width=4.4cm, minimum height=1.7cm, inner sep=5pt},
+  dial/.style={draw=tinta, line width=0.9pt, fill=gray!8, rounded corners=4pt, align=center, minimum width=13.6cm, minimum height=1.4cm},
+  usu/.style={draw=oscuro, line width=0.9pt, fill=oscuro, text=white, rounded corners=4pt, align=center, minimum width=5cm, minimum height=1.2cm},
+  flecha/.style={->, line width=0.9pt, color=tinta!80}]
+\node[comp] (db) at (-4.6,0) {\textbf{Base de datos}\\[1pt]{\footnotesize\color{oscuro}DBMS}\\[3pt]{\footnotesize Data Warehouse en estrella}\\{\footnotesize ETL con control de calidad}};
+\node[comp] (mb) at (0,0) {\textbf{Base de modelos}\\[1pt]{\footnotesize\color{oscuro}MBMS}\\[3pt]{\footnotesize regresiones, RFM, matriz}\\{\footnotesize programación lineal, IA}};
+\node[comp] (kb) at (4.6,0) {\textbf{Base de conocimiento}\\[1pt]{\footnotesize\color{oscuro}Power, 2002}\\[3pt]{\footnotesize UMA: asistente con IA}\\{\footnotesize herramientas por rol}};
+\node[dial] (ui) at (0,-2.5) {\textbf{Interfaz de diálogo} {\footnotesize\color{oscuro}(DGMS)}\\[3pt]{\footnotesize web por rol \quad·\quad app de iPhone \quad·\quad voz y chat con UMA}};
+\node[usu] (us) at (0,-4.6) {\textbf{Quien decide}\\[2pt]{\footnotesize gerente \;·\; compras \;·\; administrador}};
+\draw[flecha] (db.south) -- (db.south |- ui.north);
+\draw[flecha] (mb.south) -- (ui.north);
+\draw[flecha] (kb.south) -- (kb.south |- ui.north);
+\draw[<->, line width=0.9pt, color=tinta!80] (ui.south) -- node[right, font=\footnotesize, text=tinta!70]{pregunta y recibe alternativas} (us.north);
+\end{tikzpicture}
+\caption{Las partes de un DSS en nuestro proyecto}\end{figure}
 \chapter[METODOLOGÍAS Y NORMAS QUE USAMOS]{Metodologías y normas que usamos}
 \begin{itemize}
 \item \textbf{Kimball}: método para construir el Data Warehouse en modelo estrella, paso a paso.
 \item \textbf{CRISP-DM}: 6 pasos para proyectos de análisis de datos: negocio, datos, preparación, modelado, evaluación y despliegue.
 \item \textbf{Scrum}: forma de organizar el trabajo en sprints (bloques de 2 semanas) con una lista priorizada de tareas.
 \item \textbf{UML 2.5}: diagramas estándar del sistema.
-\item \textbf{ISO/IEC/IEEE 29148}: cómo escribir los requisitos del software (Anexo A del informe); es la norma que reemplazó a la IEEE 830.
+\item \textbf{ISO/IEC/IEEE 29148}: cómo escribir los requisitos del software (tabla de requisitos en la Fase 1); es la norma que reemplazó a la IEEE 830.
 \item \textbf{ISO 22301}: plan de continuidad: qué hacer si algo falla (Anexo B del informe).
 \item \textbf{OWASP ASVS}: controles de seguridad para aplicaciones web.
 \item \textbf{WCAG 2.1 AA}: accesibilidad.
@@ -460,11 +473,10 @@ Casos de uso & qué puede hacer cada actor (gerente, compras, administrador) con
 Secuencia & el orden de los mensajes entre partes, por ejemplo al iniciar sesión \\
 Actividad & el flujo de trabajo de la tienda a la decisión \\
 Clases del DW & las tablas del modelo estrella y cómo se relacionan \\
-Componentes & las piezas de software y sus conexiones \\
 Despliegue & en qué máquina corre cada parte (Docker en la Mac) \\
 Paquetes & cómo se agrupa el código en 4 capas \\
-Máquinas de estados & los estados de una carga, una venta o una sesión \\
-C4 (niveles 1 a 4) & el sistema visto de lejos a cerca: contexto, contenedores, componentes, código \\
+Diagramas de máquina de estados & los estados de una carga, una venta o una sesión \\
+C4 (niveles 1 a 3) & el sistema visto de lejos a cerca: contexto, contenedores y componentes \\
 \bottomrule
 \end{tabularx}
 \end{table}

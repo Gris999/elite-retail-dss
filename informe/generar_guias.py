@@ -4,6 +4,23 @@
 Ejecutar:  .venv/bin/python informe/generar_guias.py
 """
 import os, json, subprocess, shutil, sys
+TIKZ = r"""\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\small, >=stealth,
+  comp/.style={draw=acento, line width=0.9pt, fill=crema!45, rounded corners=4pt, align=center, minimum width=4.4cm, minimum height=1.7cm, inner sep=5pt},
+  dial/.style={draw=tinta, line width=0.9pt, fill=gray!8, rounded corners=4pt, align=center, minimum width=13.6cm, minimum height=1.4cm},
+  usu/.style={draw=oscuro, line width=0.9pt, fill=oscuro, text=white, rounded corners=4pt, align=center, minimum width=5cm, minimum height=1.2cm},
+  flecha/.style={->, line width=0.9pt, color=tinta!80}]
+\node[comp] (db) at (-4.6,0) {\textbf{Base de datos}\\[1pt]{\footnotesize\color{oscuro}DBMS}\\[3pt]{\footnotesize Data Warehouse en estrella}\\{\footnotesize ETL con control de calidad}};
+\node[comp] (mb) at (0,0) {\textbf{Base de modelos}\\[1pt]{\footnotesize\color{oscuro}MBMS}\\[3pt]{\footnotesize regresiones, RFM, matriz}\\{\footnotesize programación lineal, IA}};
+\node[comp] (kb) at (4.6,0) {\textbf{Base de conocimiento}\\[1pt]{\footnotesize\color{oscuro}Power, 2002}\\[3pt]{\footnotesize UMA: asistente con IA}\\{\footnotesize herramientas por rol}};
+\node[dial] (ui) at (0,-2.5) {\textbf{Interfaz de diálogo} {\footnotesize\color{oscuro}(DGMS)}\\[3pt]{\footnotesize web por rol \quad·\quad app de iPhone \quad·\quad voz y chat con UMA}};
+\node[usu] (us) at (0,-4.6) {\textbf{Quien decide}\\[2pt]{\footnotesize gerente \;·\; compras \;·\; administrador}};
+\draw[flecha] (db.south) -- (db.south |- ui.north);
+\draw[flecha] (mb.south) -- (ui.north);
+\draw[flecha] (kb.south) -- (kb.south |- ui.north);
+\draw[<->, line width=0.9pt, color=tinta!80] (ui.south) -- node[right, font=\footnotesize, text=tinta!70]{pregunta y recibe alternativas} (us.north);
+\end{tikzpicture}
+\caption{CAPT}\end{figure}"""
 B = os.path.dirname(os.path.abspath(__file__)) + "/.."
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from estilo_latex import preambulo, portada, INTEGRANTES
@@ -279,21 +296,21 @@ g.defs([("Gorry y Scott Morton", "ordenan las decisiones por nivel (operativo, t
         ("Simon: las fases de una decisión", "inteligencia (ver el problema: Fases 1 y 2), diseño (crear alternativas: Fases 3 y 4), elección (escoger: Fase 5) e implementación (aplicar y medir: Fase 6 y el registro de decisiones)."),
         ("Sprague: las partes de un DSS", "base de datos (nuestro Data Warehouse), base de modelos (regresiones, matriz, optimización, IA) e interfaz (web, iPhone, UMA). Hoy se suma una base de conocimiento: UMA."),
         ("Tipo de DSS (Power)", "el nuestro es orientado a datos y a modelos, con una parte orientada al conocimiento (UMA).")])
-g.fig("diag_dss.png", "Las partes de un DSS en nuestro proyecto", 0.9)
+g.w(TIKZ.replace("CAPT", "Las partes de un DSS en nuestro proyecto"))
 
 g.cap(0, "Metodologías y normas que usamos")
 g.defs([("Kimball", "método para construir el Data Warehouse en modelo estrella, paso a paso."), ("CRISP-DM", "6 pasos para proyectos de análisis de datos: negocio, datos, preparación, modelado, evaluación y despliegue."),
         ("Scrum", "forma de organizar el trabajo en sprints (bloques de 2 semanas) con una lista priorizada de tareas."), ("UML 2.5", "diagramas estándar del sistema."),
-        ("ISO/IEC/IEEE 29148", "cómo escribir los requisitos del software (Anexo A del informe); es la norma que reemplazó a la IEEE 830."), ("ISO 22301", "plan de continuidad: qué hacer si algo falla (Anexo B del informe)."),
+        ("ISO/IEC/IEEE 29148", "cómo escribir los requisitos del software (tabla de requisitos en la Fase 1); es la norma que reemplazó a la IEEE 830."), ("ISO 22301", "plan de continuidad: qué hacer si algo falla (Anexo B del informe)."),
         ("OWASP ASVS", "controles de seguridad para aplicaciones web."), ("WCAG 2.1 AA", "accesibilidad."), ("ISO/IEC 25010", "características de calidad del software (seguridad, usabilidad, mantenibilidad...).")])
 
 # ---------- 14 diagramas ----------
 g.cap(0, "Los diagramas UML: qué muestra cada uno")
 g.tabla(["Diagrama", "Qué muestra"], [("Casos de uso", "qué puede hacer cada actor (gerente, compras, administrador) con el sistema"),
         ("Secuencia", "el orden de los mensajes entre partes, por ejemplo al iniciar sesión"), ("Actividad", "el flujo de trabajo de la tienda a la decisión"),
-        ("Clases del DW", "las tablas del modelo estrella y cómo se relacionan"), ("Componentes", "las piezas de software y sus conexiones"),
+        ("Clases del DW", "las tablas del modelo estrella y cómo se relacionan"),
         ("Despliegue", "en qué máquina corre cada parte (Docker en la Mac)"), ("Paquetes", "cómo se agrupa el código en 4 capas"),
-        ("Máquinas de estados", "los estados de una carga, una venta o una sesión"), ("C4 (niveles 1 a 4)", "el sistema visto de lejos a cerca: contexto, contenedores, componentes, código")], "lX")
+        ("Diagramas de máquina de estados", "los estados de una carga, una venta o una sesión"), ("C4 (niveles 1 a 3)", "el sistema visto de lejos a cerca: contexto, contenedores y componentes")], "lX")
 g.fig("uml_casos_uso.png", "Ejemplo: diagrama de casos de uso", 0.85)
 
 # ---------- 15 calidad ----------

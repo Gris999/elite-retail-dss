@@ -2,7 +2,7 @@
 \usepackage{merriweather}
 \usepackage[spanish,es-noshorthands,es-tabla]{babel}
 \usepackage[top=2.4cm,bottom=3.4cm,left=2.6cm,right=2.4cm]{geometry}
-\usepackage[table]{xcolor}\usepackage{graphicx,booktabs,tabularx,float,caption,enumitem,tikz,eso-pic,array,colortbl}
+\usepackage[table]{xcolor}\usepackage{graphicx,booktabs,tabularx,float,caption,enumitem,tikz,eso-pic,array,colortbl}\usetikzlibrary{positioning,arrows.meta,fit}
 \usepackage{amsmath}\usepackage{newunicodechar}\newunicodechar{β}{\ensuremath{\beta}}\newunicodechar{Σ}{\ensuremath{\Sigma}}\newunicodechar{α}{\ensuremath{\alpha}}\newunicodechar{σ}{\ensuremath{\sigma}}\newunicodechar{μ}{\ensuremath{\mu}}\newunicodechar{χ}{\ensuremath{\chi}}\newunicodechar{ε}{\ensuremath{\varepsilon}}\usepackage[hidelinks]{hyperref}
 \definecolor{acento}{HTML}{C2410C}\definecolor{oscuro}{HTML}{9A3412}\definecolor{claro}{HTML}{FB923C}
 \definecolor{suave}{HTML}{FDBA74}\definecolor{crema}{HTML}{FED7AA}\definecolor{tinta}{HTML}{1C1917}
@@ -72,17 +72,18 @@ Solución: un ETL nocturno automático que integra 1 millón de ventas en unos 3
 
 Resultados: el tamaño de la tienda no explica las ventas (p = 0.573); el precio no explica las unidades (p = 0.999); el programa de fidelidad no diferencia el gasto. La matriz de decisión recomienda «Validar en caja empleado + tienda + producto activo», porque corrige la causa raíz y permite medir todas las demás decisiones.
 
-\chapter[PRESENTACIÓN DEL CASO]{Presentación del caso}
-\section{La empresa Elite Retail UK}
+\chapter[INTRODUCCIÓN]{Introducción}
+\section{Presentación del caso}
+\subsection{La empresa Elite Retail UK}
 Cadena minorista del Reino Unido con 20 tiendas (físicas, outlets y almacenes online), 2.000 productos en 10 categorías, 100 proveedores, 500 empleados y 100.000 clientes con niveles de fidelidad (Bronze, Silver, Gold y Platinum). Sus ventas se registran en un sistema transaccional (TPS).
 
-\section{Material entregado por el docente}
+\subsection{Material entregado por el docente}
 \begin{itemize}
 \item Plantilla del Proyecto Integrador con 6 fases y el aporte de cada materia.
 \item Script DW\_Elite\_Retail\_Destino.sql: modelo estrella en SQL Server (1 hecho y 7 dimensiones), vacío.
 \item Dataset oficial del caso: Elite Retail Transaction Dataset – UK (Kaggle, CC BY 4.0), 1.000.000 de ventas del 01/01/2025 al 30/12/2025.
 \end{itemize}
-\section{Enfoque de sistemas}
+\subsection{Enfoque de sistemas}
 \begin{center}\small
 \begin{tabularx}{\linewidth}{lX}
 \toprule
@@ -95,6 +96,30 @@ Retroalimentación & lo registrado en tienda vuelve al DW y se mide el efecto de
 \bottomrule
 \end{tabularx}
 \end{center}
+\section{Problema central}
+Resumen del diagnóstico de la Fase 1 (diseño del DW y datos del TPS):
+
+\begin{center}\fcolorbox{acento}{white}{\parbox{0.9\linewidth}{\vspace{4pt}
+Elite Retail UK no tiene gobierno de datos: el sistema de ventas acepta datos sin controles y no existe un proceso que los integre, valide y entregue a quien decide. Por eso la empresa no puede medir el resultado de sus decisiones (tiendas, precios, fidelidad, proveedores) y gestiona a ciegas.
+
+\vspace{2pt}}}\end{center}
+\section{Objetivos}
+\subsection{Objetivo general}
+Desarrollar un sistema de soporte a decisiones que integre automáticamente los datos de ventas de Elite Retail UK en un Data Warehouse con control de calidad y entregue a quienes deciden (nivel táctico y estratégico) los indicadores, análisis y modelos que necesitan para decidir y medir sus decisiones.
+
+\subsection{Objetivos específicos}
+\begin{enumerate}
+\item Diagnosticar con enfoque de sistemas las brechas del diseño del Data Warehouse y de los datos de ventas.
+\item Automatizar la carga TPS → DW con control de calidad y bitácora.
+\item Analizar estadísticamente qué factores explican las ventas.
+\item Evaluar alternativas de decisión financieras, de marketing y de optimización.
+\item Entregar tableros por rol que permitan registrar y medir las decisiones tomadas.
+\end{enumerate}
+\section{Alcance}
+\begin{itemize}
+\item Incluye: carga TPS → DW, control de calidad, análisis estadístico, financiero, de marketing y de optimización, aplicación web por rol, app de iPhone y asistente UMA.
+\item No incluye: modificar el sistema de ventas (TPS) de las tiendas; la validación en caja queda como recomendación.
+\end{itemize}
 \chapter[MARCO TEÓRICO: SISTEMAS DE SOPORTE A DECISIONES]{Marco teórico: sistemas de soporte a decisiones}
 Un sistema de soporte a decisiones (DSS) es un sistema interactivo que combina datos, modelos y una interfaz sencilla para ayudar a una persona a resolver problemas semiestructurados: no reemplaza a quien decide, le da información y alternativas evaluadas (Sharda, Delen y Turban, 2018). Este capítulo ubica el proyecto dentro de esa teoría.
 
@@ -133,9 +158,22 @@ Implementación y revisión & ¿funcionó? & Fase 6 y registro de decisiones: re
 Sprague (1980) define tres componentes: la base de datos (DBMS), la base de modelos (MBMS) y la interfaz de diálogo (DGMS). Los DSS actuales suman una base de conocimiento (Power, 2002). Los cuatro están en Elite Retail:
 
 \begin{figure}[H]\centering
-\includegraphics[width=0.92\linewidth]{diag_dss.png}
-\caption{Componentes de un DSS y su implementación en Elite Retail}
-\end{figure}
+\begin{tikzpicture}[font=\small, >=stealth,
+  comp/.style={draw=acento, line width=0.9pt, fill=crema!45, rounded corners=4pt, align=center, minimum width=4.4cm, minimum height=1.7cm, inner sep=5pt},
+  dial/.style={draw=tinta, line width=0.9pt, fill=gray!8, rounded corners=4pt, align=center, minimum width=13.6cm, minimum height=1.4cm},
+  usu/.style={draw=oscuro, line width=0.9pt, fill=oscuro, text=white, rounded corners=4pt, align=center, minimum width=5cm, minimum height=1.2cm},
+  flecha/.style={->, line width=0.9pt, color=tinta!80}]
+\node[comp] (db) at (-4.6,0) {\textbf{Base de datos}\\[1pt]{\footnotesize\color{oscuro}DBMS}\\[3pt]{\footnotesize Data Warehouse en estrella}\\{\footnotesize ETL con control de calidad}};
+\node[comp] (mb) at (0,0) {\textbf{Base de modelos}\\[1pt]{\footnotesize\color{oscuro}MBMS}\\[3pt]{\footnotesize regresiones, RFM, matriz}\\{\footnotesize programación lineal, IA}};
+\node[comp] (kb) at (4.6,0) {\textbf{Base de conocimiento}\\[1pt]{\footnotesize\color{oscuro}Power, 2002}\\[3pt]{\footnotesize UMA: asistente con IA}\\{\footnotesize herramientas por rol}};
+\node[dial] (ui) at (0,-2.5) {\textbf{Interfaz de diálogo} {\footnotesize\color{oscuro}(DGMS)}\\[3pt]{\footnotesize web por rol \quad·\quad app de iPhone \quad·\quad voz y chat con UMA}};
+\node[usu] (us) at (0,-4.6) {\textbf{Quien decide}\\[2pt]{\footnotesize gerente \;·\; compras \;·\; administrador}};
+\draw[flecha] (db.south) -- (db.south |- ui.north);
+\draw[flecha] (mb.south) -- (ui.north);
+\draw[flecha] (kb.south) -- (kb.south |- ui.north);
+\draw[<->, line width=0.9pt, color=tinta!80] (ui.south) -- node[right, font=\footnotesize, text=tinta!70]{pregunta y recibe alternativas} (us.north);
+\end{tikzpicture}
+\caption{Componentes de un DSS (Sprague, 1980) y su implementación en Elite Retail}\end{figure}
 \begin{table}[H]\centering\small
 \caption{Componentes del DSS}
 \begin{tabularx}{\linewidth}{lXl}
@@ -144,7 +182,7 @@ Sprague (1980) define tres componentes: la base de datos (DBMS), la base de mode
 \midrule
 Base de datos & Data Warehouse en estrella alimentado por un ETL con control de calidad y bitácora & Fase 2 \\
 Base de modelos & regresiones, RFM y CLV, matriz de decisión, programación lineal, pronóstico, riesgo de abandono y anomalías & Fases 3 a 5 \\
-Base de conocimiento & UMA: modelo de lenguaje que responde usando funciones del servidor, limitado por rol & Extensión \\
+Base de conocimiento & UMA: modelo de lenguaje que responde usando funciones del servidor, limitado por rol & Fase 6 \\
 Interfaz de diálogo & aplicación web por rol, app nativa de iPhone, voz y chat & Fase 6 \\
 \bottomrule
 \end{tabularx}
@@ -281,12 +319,12 @@ Herramienta sin licencia (EA en prueba) & Media & Bajo & modelo .qea exportable 
 \end{tabularx}
 \end{table}
 \section{UML para la aplicación}
-De PUDS se toman la lista de actores y casos de uso priorizados y la especificación de un caso de uso. Los diagramas se modelaron en Enterprise Architect siguiendo UML 2.5 (capítulo 8): casos de uso, secuencia, actividad, componentes, despliegue, clases y paquetes.
+De PUDS se toman la lista de actores y casos de uso priorizados y la especificación de un caso de uso. Los diagramas se modelaron en Enterprise Architect siguiendo UML 2.5: casos de uso, secuencia, actividad, componentes, despliegue, clases y paquetes.
 
 \section{Normas de calidad}
 \begin{itemize}
-\item ISO/IEC/IEEE 29148:2018: especificación de requisitos (Anexo A). Reemplaza a IEEE 830-1998, cuya estructura de documento se mantiene.
-\item ISO 22301:2019: continuidad del negocio (Anexo B).
+\item ISO/IEC/IEEE 29148:2018: requisitos funcionales y no funcionales (Fase 1).
+\item ISO 22301:2019: continuidad del negocio (Fase 6).
 \end{itemize}
 \chapter[FASE 1 · IDENTIFICACIÓN DEL PROBLEMA EMPRESARIAL]{Fase 1 · Identificación del problema empresarial}
 \section{Diagnóstico del diseño del Data Warehouse}
@@ -341,21 +379,6 @@ store\_locations & Gerente (manager\_id) no existe en staff\_records & 20 & 100.
 \includegraphics[width=0.95\linewidth]{diag_ishikawa.png}
 \caption{Diagrama causa-efecto del problema central}
 \end{figure}
-\section{Problema central}
-\begin{center}\fcolorbox{acento}{white}{\parbox{0.9\linewidth}{\vspace{4pt}
-Elite Retail UK no tiene gobierno de datos: el sistema de ventas acepta datos sin controles y no existe un proceso que los integre, valide y entregue a quien decide. Por eso la empresa no puede medir el resultado de sus decisiones (tiendas, precios, fidelidad, proveedores) y gestiona a ciegas.
-
-\vspace{2pt}}}\end{center}
-\section{Objetivos}
-Objetivo general: desarrollar un sistema de soporte a decisiones que integre automáticamente los datos de ventas en un Data Warehouse con control de calidad y entregue a quienes deciden (nivel táctico y estratégico) los indicadores, análisis y modelos que necesita para decidir.
-
-\begin{enumerate}
-\item Diagnosticar con enfoque de sistemas las brechas del diseño y de los datos.
-\item Automatizar la carga TPS → DW con control de calidad y bitácora.
-\item Analizar estadísticamente qué explica las ventas.
-\item Evaluar alternativas financieras, de marketing y de optimización.
-\item Entregar tableros por rol y registrar y medir las decisiones tomadas.
-\end{enumerate}
 \section{Requerimientos de información}
 \begin{center}\small
 \begin{tabularx}{\linewidth}{lX}
@@ -386,8 +409,28 @@ Avance de una decisión & (actual − inicial) / (meta − inicial) & se mide en
 \end{tabularx}
 \end{table}
 \section{Requisitos del sistema}
-Resumen: carga nocturna incremental, control de calidad con motivo, bitácora, acceso por rol, tableros, modelos y registro y medición de decisiones. Especificación completa en el Anexo A (ISO/IEC/IEEE 29148).
-
+\begin{table}[H]\centering\small
+\caption{Requisitos funcionales y no funcionales}
+\begin{tabularx}{\linewidth}{lXll}
+\toprule
+\textbf{ID} & \textbf{Requisito} & \textbf{Prioridad} & \textbf{Verificación} \\
+\midrule
+RF-01 & Carga nocturna incremental TPS → DW & Alta & 2.ª ejecución = 0 filas \\
+RF-02 & Rechazar inválidas y marcar inconsistentes con motivo & Alta & tabla etl\_rechazos \\
+RF-03 & Bitácora de cada carga & Alta & etl\_bitacora OK/ERROR \\
+RF-04 & Acceso por rol & Alta & rol sin permiso → error 403 \\
+RF-05 & Aprobar, seguir y medir decisiones & Alta & avance calculado e historial auditable \\
+RF-06 & KPIs, calidad, modelos y matriz & Alta & pantallas del gerente \\
+RF-07 & Ejecutar la carga desde la app & Media & botón del administrador \\
+RF-08 & (Propuesto) validar en caja empleado, tienda y producto activo & Alta & 0 \% de esas advertencias \\
+RNF-01 & Cargar 1 millón de ventas en < 5 min & Alta & medido \textasciitilde{}33 s \\
+RNF-02 & Contraseñas con hash; análisis sin datos personales & Alta & tabla usuarios, vista anónima \\
+RNF-03 & ETL idempotente & Alta & re-ejecución probada \\
+RNF-04 & RTO < 4 h, RPO ≤ 24 h & Alta & simulacro semestral \\
+RNF-05 & Funciona sin internet & Media & librerías locales \\
+\bottomrule
+\end{tabularx}
+\end{table}
 \chapter[FASE 2 · CONSTRUCCIÓN Y ORGANIZACIÓN DE LOS DATOS]{Fase 2 · Construcción y organización de los datos}
 \section{Fuentes de datos}
 \begin{table}[H]\centering\small
@@ -413,9 +456,32 @@ ETL automatizado en Python (equivalente a un paquete SSIS con SQL Agent): extrae
 
 \section{Modelo de datos}
 \begin{figure}[H]\centering
-\includegraphics[width=0.85\linewidth]{diag_estrella.png}
-\caption{Modelo estrella del docente y hechos agregados}
-\end{figure}
+\begin{tikzpicture}[font=\small, >=Stealth,
+  caja/.style={draw=tinta!70, line width=0.8pt, fill=gray!6, rounded corners=3pt, align=center, inner sep=5pt},
+  clave/.style={draw=acento, line width=1pt, fill=crema!45, rounded corners=3pt, align=center, inner sep=5pt},
+  persona/.style={draw=oscuro, line width=0.8pt, fill=oscuro, text=white, rounded corners=8pt, align=center, inner sep=5pt},
+  externo/.style={draw=tinta!50, line width=0.8pt, dashed, fill=white, rounded corners=3pt, align=center, inner sep=5pt},
+  limite/.style={draw=acento!70, line width=0.8pt, dashed, rounded corners=6pt, inner sep=14pt},
+  fl/.style={->, line width=0.8pt, color=tinta!75},
+  et/.style={font=\scriptsize, text=tinta!75, fill=white, inner sep=1.5pt}]
+\node[clave, minimum width=3.4cm, minimum height=1.5cm] (f) at (0,0) {\textbf{fact\_ventas}\\{\footnotesize cantidad, precio,}\\{\footnotesize costo, margen}};
+\node[caja, minimum width=2.9cm, minimum height=0.8cm] (d0) at (90:4.0cm and 2.9cm) {\textbf{dim\_tiempo}};
+\draw[line width=0.8pt, color=tinta!60] (f) -- (d0);
+\node[caja, minimum width=2.9cm, minimum height=0.8cm] (d1) at (38:4.0cm and 2.9cm) {\textbf{dim\_tienda}};
+\draw[line width=0.8pt, color=tinta!60] (f) -- (d1);
+\node[caja, minimum width=2.9cm, minimum height=0.8cm] (d2) at (-14:4.0cm and 2.9cm) {\textbf{dim\_producto}};
+\draw[line width=0.8pt, color=tinta!60] (f) -- (d2);
+\node[caja, minimum width=2.9cm, minimum height=0.8cm] (d3) at (-66:4.0cm and 2.9cm) {\textbf{dim\_proveedor}};
+\draw[line width=0.8pt, color=tinta!60] (f) -- (d3);
+\node[caja, minimum width=2.9cm, minimum height=0.8cm] (d4) at (-114:4.0cm and 2.9cm) {\textbf{dim\_empleado}};
+\draw[line width=0.8pt, color=tinta!60] (f) -- (d4);
+\node[caja, minimum width=2.9cm, minimum height=0.8cm] (d5) at (-166:4.0cm and 2.9cm) {\textbf{dim\_cliente}};
+\draw[line width=0.8pt, color=tinta!60] (f) -- (d5);
+\node[caja, minimum width=2.9cm, minimum height=0.8cm] (d6) at (142:4.0cm and 2.9cm) {\textbf{dim\_metodo\_pago}};
+\draw[line width=0.8pt, color=tinta!60] (f) -- (d6);
+\node[externo, minimum width=4.6cm, anchor=north] at (0,-3.7) {\textbf{Hechos agregados en este proyecto}\\{\footnotesize fact\_inventario, fact\_devoluciones, fact\_metas}\\{\footnotesize comparten las mismas dimensiones}};
+\end{tikzpicture}
+\caption{Modelo estrella del docente (1 hecho y 7 dimensiones) y hechos agregados}\end{figure}
 Se conserva íntegro el modelo del docente y se agregan (02\_mejoras\_propuestas.sql) fecha diaria, fact\_inventario, fact\_devoluciones, fact\_metas, etl\_bitacora, etl\_rechazos y vistas sin datos personales.
 
 \section{Construcción del Data Warehouse}
@@ -592,9 +658,29 @@ Margen neto óptimo £ 255.400 frente a £ 247.600 con reparto igual. Se prioriz
 \chapter[FASE 6 · INTEGRACIÓN Y SOLUCIÓN DE BUSINESS INTELLIGENCE]{Fase 6 · Integración y solución de Business Intelligence}
 \section{Arquitectura de la solución}
 \begin{figure}[H]\centering
-\includegraphics[width=0.95\linewidth]{diag_arquitectura.png}
-\caption{Arquitectura: TPS → ETL → Data Warehouse → aplicación → decisión}
-\end{figure}
+\begin{tikzpicture}[font=\small, >=Stealth,
+  caja/.style={draw=tinta!70, line width=0.8pt, fill=gray!6, rounded corners=3pt, align=center, inner sep=5pt},
+  clave/.style={draw=acento, line width=1pt, fill=crema!45, rounded corners=3pt, align=center, inner sep=5pt},
+  persona/.style={draw=oscuro, line width=0.8pt, fill=oscuro, text=white, rounded corners=8pt, align=center, inner sep=5pt},
+  externo/.style={draw=tinta!50, line width=0.8pt, dashed, fill=white, rounded corners=3pt, align=center, inner sep=5pt},
+  limite/.style={draw=acento!70, line width=0.8pt, dashed, rounded corners=6pt, inner sep=14pt},
+  fl/.style={->, line width=0.8pt, color=tinta!75},
+  et/.style={font=\scriptsize, text=tinta!75, fill=white, inner sep=1.5pt}]
+
+\node[caja, minimum width=2.4cm, minimum height=1.3cm] (tps) at (0,0) {\textbf{TPS}\\{\footnotesize ventas en}\\{\footnotesize SQL Server}};
+\node[caja, minimum width=2.4cm, minimum height=1.3cm] (etl) at (3.3,0) {\textbf{ETL}\\{\footnotesize valida y marca}\\{\footnotesize cada noche}};
+\node[clave, minimum width=2.4cm, minimum height=1.3cm] (dw) at (6.6,0) {\textbf{Data}\\\textbf{Warehouse}\\{\footnotesize estrella}};
+\node[caja, minimum width=2.4cm, minimum height=1.3cm] (app) at (9.9,0) {\textbf{Aplicación}\\{\footnotesize web e iPhone}\\{\footnotesize 3 roles}};
+\node[persona, minimum width=2.4cm, minimum height=1.1cm] (dec) at (9.9,-2.4) {\textbf{Decisión}\\{\footnotesize compras $\to$ gerente}};
+\node[clave, minimum width=5.6cm, minimum height=1.1cm] (ret) at (3.3,-2.4) {\textbf{Retroalimentación}\\{\footnotesize la decisión se mide con los datos nuevos}};
+\draw[fl] (tps) -- (etl); \draw[fl] (etl) -- (dw); \draw[fl] (dw) -- (app);
+\draw[fl] (app) -- (dec);
+\draw[fl, color=acento] (dec) -- (ret);
+\draw[fl, color=acento] (ret.west) -| (tps.south);
+\node[et, below=1pt of etl.south] {bitácora y rechazos};
+
+\end{tikzpicture}
+\caption{Arquitectura: TPS → ETL → Data Warehouse → aplicación → decisión}\end{figure}
 \section{Actores}
 \begin{table}[H]\centering\small
 \caption{Actores del sistema}
@@ -654,35 +740,101 @@ Los diagramas se hicieron en Enterprise Architect 17.2 (versión de prueba, por 
 \section{Diagrama de casos de uso}
 \begin{figure}[H]\centering
 \includegraphics[width=0.95\linewidth]{uml_casos_uso.png}
-\caption{Casos de uso (UML 2.5). Actores principales a la izquierda; el cron es actor secundario}
+\caption{Casos de uso (UML 2.5)}
 \end{figure}
 \section{Diagrama de despliegue}
 \begin{figure}[H]\centering
 \includegraphics[width=0.95\linewidth]{uml_despliegue.png}
-\caption{Despliegue real: todo corre LOCAL en la Mac (Docker Compose y cron); PC y celular entran por HTTPS; Kaggle y GitHub son EXTERNOS}
+\caption{Despliegue: el usuario entra por HTTPS al servidor, donde corren el proxy, la API, el ETL y SQL Server}
 \end{figure}
 \section{Diagrama de paquetes en 4 capas}
 \begin{figure}[H]\centering
 \includegraphics[width=0.95\linewidth]{uml_paquetes.png}
-\caption{Paquetes en 4 capas con dependencias «use» hacia abajo}
+\caption{Paquetes en 4 capas: cada paquete es una carpeta o archivo real del código}
 \end{figure}
 \section{Modelo C4}
 \begin{figure}[H]\centering
-\includegraphics[width=0.95\linewidth]{c4_1_contexto.png}
-\caption{C4 nivel 1: contexto}
-\end{figure}
+\begin{tikzpicture}[font=\small, >=Stealth,
+  caja/.style={draw=tinta!70, line width=0.8pt, fill=gray!6, rounded corners=3pt, align=center, inner sep=5pt},
+  clave/.style={draw=acento, line width=1pt, fill=crema!45, rounded corners=3pt, align=center, inner sep=5pt},
+  persona/.style={draw=oscuro, line width=0.8pt, fill=oscuro, text=white, rounded corners=8pt, align=center, inner sep=5pt},
+  externo/.style={draw=tinta!50, line width=0.8pt, dashed, fill=white, rounded corners=3pt, align=center, inner sep=5pt},
+  limite/.style={draw=acento!70, line width=0.8pt, dashed, rounded corners=6pt, inner sep=14pt},
+  fl/.style={->, line width=0.8pt, color=tinta!75},
+  et/.style={font=\scriptsize, text=tinta!75, fill=white, inner sep=1.5pt}]
+
+\node[persona, text width=3cm] (c) at (-4.4,3) {\textbf{Jefe de compras}\\{\scriptsize [Persona]}\\{\footnotesize proveedores y precios}};
+\node[persona, text width=3cm] (g) at (0,3) {\textbf{Gerente general}\\{\scriptsize [Persona]}\\{\footnotesize decide y mide}};
+\node[persona, text width=3cm] (a) at (4.4,3) {\textbf{Administrador}\\{\scriptsize [Persona]}\\{\footnotesize cargas y calidad}};
+\node[clave, text width=11.4cm, minimum height=1.5cm] (s) at (0,0) {\textbf{Sistema de soporte a decisiones Elite Retail}\\{\scriptsize [Sistema de software]}\\{\footnotesize integra las ventas, mide la calidad y muestra tableros por rol}};
+\node[externo, text width=4.6cm] (t) at (-3.4,-3.2) {\textbf{TPS de ventas}\\{\scriptsize [Sistema externo]}\\{\footnotesize registra las ventas de las tiendas}};
+\node[externo, text width=4.6cm] (k) at (3.4,-3.2) {\textbf{Kaggle}\\{\scriptsize [Sistema externo]}\\{\footnotesize dataset oficial del caso}};
+\draw[fl] (c.south) -- node[et]{usa (HTTPS)} (c.south |- s.north);
+\draw[fl] (g) -- node[et]{usa (HTTPS)} (s);
+\draw[fl] (a.south) -- node[et]{usa (HTTPS)} (a.south |- s.north);
+\draw[fl] (t.north) -- node[et]{lee ventas (SQL)} (t.north |- s.south);
+\draw[fl] (k) -- node[et]{carga inicial (CSV)} (t);
+
+\end{tikzpicture}
+\caption{C4 nivel 1: contexto}\end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=0.95\linewidth]{c4_2_contenedores.png}
-\caption{C4 nivel 2: contenedores}
-\end{figure}
+\begin{tikzpicture}[font=\small, >=Stealth,
+  caja/.style={draw=tinta!70, line width=0.8pt, fill=gray!6, rounded corners=3pt, align=center, inner sep=5pt},
+  clave/.style={draw=acento, line width=1pt, fill=crema!45, rounded corners=3pt, align=center, inner sep=5pt},
+  persona/.style={draw=oscuro, line width=0.8pt, fill=oscuro, text=white, rounded corners=8pt, align=center, inner sep=5pt},
+  externo/.style={draw=tinta!50, line width=0.8pt, dashed, fill=white, rounded corners=3pt, align=center, inner sep=5pt},
+  limite/.style={draw=acento!70, line width=0.8pt, dashed, rounded corners=6pt, inner sep=14pt},
+  fl/.style={->, line width=0.8pt, color=tinta!75},
+  et/.style={font=\scriptsize, text=tinta!75, fill=white, inner sep=1.5pt}]
+
+\node[caja, text width=3cm] (spa) at (-5,0) {\textbf{Web / iPhone}\\{\scriptsize [JS, SwiftUI]}\\{\footnotesize pantallas por rol}};
+\node[caja, text width=3cm] (px) at (0,0) {\textbf{Proxy}\\{\scriptsize [Caddy 2]}\\{\footnotesize HTTPS}};
+\node[clave, text width=3cm] (api) at (5,0) {\textbf{API web}\\{\scriptsize [Python, Flask]}\\{\footnotesize datos por rol, UMA}};
+\node[caja, text width=3cm] (etl) at (-5,-3.4) {\textbf{ETL}\\{\scriptsize [Python]}\\{\footnotesize carga incremental}};
+\node[clave, text width=3cm] (dw) at (0,-3.4) {\textbf{Data Warehouse}\\{\scriptsize [SQL Server]}\\{\footnotesize estrella y bitácora}};
+\node[caja, text width=3cm] (an) at (5,-3.4) {\textbf{Análisis}\\{\scriptsize [Python]}\\{\footnotesize regresiones, RFM, PL}};
+\node[limite, fit=(spa)(api)(etl)(an)] (lim) {};
+\node[anchor=south west, font=\footnotesize\bfseries, text=acento] at (lim.north west) {Sistema Elite Retail};
+\node[persona, text width=3cm] (u) at (-5,3) {\textbf{Usuarios}\\{\footnotesize gerente, compras, administrador}};
+\node[externo, text width=3cm] (tps) at (-5,-6.6) {\textbf{TPS de ventas}\\{\scriptsize [SQL Server, externo]}};
+\draw[fl] (u) -- node[et]{usa} (spa);
+\draw[fl] (spa) -- node[et, above]{HTTPS} (px);
+\draw[fl] (px) -- node[et, above]{HTTP} (api);
+\draw[fl] (api.south) -- ++(0,-1.1) -| node[et, pos=0.25, above]{consulta (SQL)} (dw.north);
+\draw[fl] (an) -- node[et, above]{SQL} (dw);
+\draw[fl] (etl) -- node[et, above]{carga} (dw);
+\draw[fl] (tps) -- node[et]{lee ventas nuevas} (etl);
+
+\end{tikzpicture}
+\caption{C4 nivel 2: contenedores}\end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=0.95\linewidth]{c4_3_componentes.png}
-\caption{C4 nivel 3: componentes de la API web}
-\end{figure}
-\begin{figure}[H]\centering
-\includegraphics[width=0.95\linewidth]{c4_4_codigo.png}
-\caption{C4 nivel 4: código del módulo de seguridad}
-\end{figure}
+\begin{tikzpicture}[font=\small, >=Stealth,
+  caja/.style={draw=tinta!70, line width=0.8pt, fill=gray!6, rounded corners=3pt, align=center, inner sep=5pt},
+  clave/.style={draw=acento, line width=1pt, fill=crema!45, rounded corners=3pt, align=center, inner sep=5pt},
+  persona/.style={draw=oscuro, line width=0.8pt, fill=oscuro, text=white, rounded corners=8pt, align=center, inner sep=5pt},
+  externo/.style={draw=tinta!50, line width=0.8pt, dashed, fill=white, rounded corners=3pt, align=center, inner sep=5pt},
+  limite/.style={draw=acento!70, line width=0.8pt, dashed, rounded corners=6pt, inner sep=14pt},
+  fl/.style={->, line width=0.8pt, color=tinta!75},
+  et/.style={font=\scriptsize, text=tinta!75, fill=white, inner sep=1.5pt}]
+
+\node[clave, text width=3cm] (seg) at (-5,0) {\textbf{Seguridad}\\{\scriptsize seguridad.py}\\{\footnotesize sesión, rol, CSRF}};
+\node[caja, text width=3cm] (tab) at (0,0) {\textbf{Tableros}\\{\scriptsize servidor.py}\\{\footnotesize KPIs por rol}};
+\node[caja, text width=3cm] (dec) at (5,0) {\textbf{Decisiones}\\{\scriptsize servidor.py}\\{\footnotesize aprobar y medir}};
+\node[caja, text width=3cm] (uma) at (0,-2.8) {\textbf{UMA}\\{\scriptsize uma.py}\\{\footnotesize asistente IA}};
+\node[caja, text width=3cm] (db) at (5,-2.8) {\textbf{Acceso a datos}\\{\scriptsize Q() y db()}};
+\node[limite, fit=(seg)(dec)(uma)(db)] (lim) {};
+\node[anchor=south west, font=\footnotesize\bfseries, text=acento] at (lim.north west) {API web [Flask]};
+\node[caja, text width=3cm] (spa) at (-5,2.8) {\textbf{Web / iPhone}};
+\node[externo, text width=3cm] (dw) at (5,-5.8) {\textbf{Data Warehouse}\\{\scriptsize [SQL Server]}};
+\draw[fl] (spa) -- node[et]{HTTPS} (seg);
+\draw[fl] (seg) -- (tab); \draw[fl] (tab) -- (dec);
+\draw[fl] (tab) -- (uma);
+\draw[fl] (dec) -- (db);
+\draw[fl] (uma) -- (db);
+\draw[fl] (db) -- node[et]{SQL} (dw);
+
+\end{tikzpicture}
+\caption{C4 nivel 3: componentes de la API web}\end{figure}
 \section{Diagrama de clases del Data Warehouse}
 \begin{figure}[H]\centering
 \includegraphics[width=0.95\linewidth]{uml_clases_dw.png}
@@ -705,14 +857,14 @@ Los diagramas se hicieron en Enterprise Architect 17.2 (versión de prueba, por 
 \includegraphics[width=0.95\linewidth]{uml_sec_gerente.png}
 \caption{SD4 Consultar KPIs del gerente (CU07)}
 \end{figure}
-\section{Máquinas de estados}
+\section{Diagramas de máquina de estados}
 \begin{figure}[H]\centering
 \includegraphics[width=0.95\linewidth]{uml_est_carga.png}
-\caption{ST1 Carga del ETL (etl\_bitacora)}
+\caption{ST1 Carga del ETL}
 \end{figure}
 \begin{figure}[H]\centering
 \includegraphics[width=0.95\linewidth]{uml_est_venta.png}
-\caption{ST2 Venta del TPS dentro del ETL}
+\caption{ST2 Venta dentro del ETL}
 \end{figure}
 \begin{figure}[H]\centering
 \includegraphics[width=0.95\linewidth]{uml_est_sesion.png}
@@ -721,12 +873,7 @@ Los diagramas se hicieron en Enterprise Architect 17.2 (versión de prueba, por 
 \section{Diagrama de actividad}
 \begin{figure}[H]\centering
 \includegraphics[width=0.95\linewidth]{uml_actividad_etl.png}
-\caption{Actividad con carriles: de la venta en tienda a la decisión medida}
-\end{figure}
-\section{Diagrama de componentes e interfaces}
-\begin{figure}[H]\centering
-\includegraphics[width=0.95\linewidth]{uml_componentes.png}
-\caption{Componentes con interfaces ofrecidas (bola) y requeridas (enchufe)}
+\caption{Actividad con carriles: de la venta a la decisión medida}
 \end{figure}
 \section{Aplicación por rol}
 \begin{table}[H]\centering\small
@@ -773,10 +920,7 @@ Administrador & técnico & bitácora, calidad, ejecutar carga \\
 Diseño basado en referencias open source (shadcn/ui, MIT, y Tremor, Apache-2.0): barra lateral por rol, una tarjeta principal naranja con la cifra más importante de cada pantalla, pocos KPIs, listas con barras y la lista de qué hacer, con el mínimo de texto. Cada pantalla dice de cuándo son los datos («Datos al 5 dic 2026, 19:18»). Los números usan coma decimal (96,2 \%) y fechas legibles (31 mar 2026). Las tablas técnicas quedan plegadas en «Detalle técnico». Modo oscuro automático, accesible (WCAG 2.1 AA) y adaptado a celular.
 
 \section{Plan de continuidad}
-Resumen: bitácora con estado, ETL incremental e idempotente, respaldo diario, servidor alterno; RTO 4 h y RPO 24 h. Plan completo en el Anexo B (ISO 22301).
-
-\chapter[EXTENSIÓN DE LA SOLUCIÓN: SEGUIMIENTO DE DECISIONES, APP MÓVIL E IA]{Extensión de la solución: seguimiento de decisiones, app móvil e IA}
-Un sistema de soporte a decisiones no termina en el tablero: debe ayudar a decidir y luego medir si la decisión funcionó. Esta versión cierra ese ciclo y lleva el sistema al iPhone.
+Según ISO 22301: bitácora con estado de cada carga, ETL incremental e idempotente (se puede repetir sin duplicar), respaldo diario y servidor alterno. Tiempo máximo de recuperación (RTO) 4 h y pérdida máxima de datos (RPO) 24 h.
 
 \section{Registro y seguimiento de decisiones}
 El gerente elige una alternativa de la matriz y la aprueba asignando responsable, fecha límite, indicador (ventas del mes, margen \% o ticket promedio) y meta. El sistema guarda el valor inicial del indicador y calcula el avance:
@@ -844,7 +988,7 @@ Conexión automática del iPhone: al abrir, la app prueba en 3 segundos el servi
 \item Validación de entradas (números finitos, fechas reales, meta distinta del valor inicial).
 \item 32 pruebas automáticas (unitarias, API, tableros, contrato OpenAPI e integración).
 \end{itemize}
-\section{Revisión externa y mejoras de experiencia de usuario}
+\section{Revisión externa y mejoras de uso}
 El trabajo se sometió a una revisión independiente con otro asistente de IA (Codex) en tres enfoques: técnico (nota 6,5/10, 19 hallazgos), diseño visual (6,5/10) y experiencia de usuario (5,5/10, evaluación heurística de Nielsen). Se corrigieron los hallazgos graves:
 
 \begin{table}[H]\centering\small
@@ -902,102 +1046,6 @@ El botón de UMA tapaba datos en el iPhone & UMA flota abajo con espacio reserva
 \bibitem{taylson} Taylson, N. (2025). Elite Retail Transaction Dataset – UK [Dataset]. Kaggle. CC BY 4.0.
 \end{thebibliography}
 \appendix
-\chapter[ESPECIFICACIÓN DE REQUISITOS (ISO/IEC/IEEE 29148)]{Especificación de requisitos (ISO/IEC/IEEE 29148)}
-\section{Introducción}
-\begin{itemize}
-\item Propósito: definir los requisitos del sistema de soporte a decisiones de Elite Retail UK.
-\item Alcance: carga TPS → DW con control de calidad, análisis y aplicación por rol. No modifica el TPS (RF-08 queda propuesto).
-\item Definiciones: TPS, DW, ETL, KPI, RTO (tiempo de recuperación), RPO (pérdida máxima de datos).
-\item Referencias: ISO/IEC/IEEE 29148:2018 (sucesora de IEEE 830-1998), ISO 22301:2019, script del docente, dataset oficial.
-\end{itemize}
-\section{Descripción general}
-\begin{itemize}
-\item Perspectiva: se ubica entre el TPS y los usuarios de negocio (figura de arquitectura).
-\item Funciones: integrar, validar, almacenar, analizar, mostrar por rol, registrar y medir decisiones.
-\item Usuarios: gerente (estratégico, semanal), compras (táctico, semanal) y administrador (técnico). Vendedores y encargados usan el TPS, no el DSS.
-\item Restricciones: SQL Server; UK GDPR; servidor local.
-\item Supuestos: el TPS está disponible cada noche; metas = promedio + 5 \% hasta que la empresa defina las suyas.
-\end{itemize}
-\section{Requisitos específicos}
-\begin{table}[H]\centering\small
-\caption{Requisitos funcionales y no funcionales}
-\begin{tabularx}{\linewidth}{lXll}
-\toprule
-\textbf{ID} & \textbf{Requisito} & \textbf{Prioridad} & \textbf{Verificación} \\
-\midrule
-RF-01 & Carga nocturna incremental TPS → DW & Alta & 2.ª ejecución = 0 filas \\
-RF-02 & Rechazar inválidas y marcar inconsistentes con motivo & Alta & tabla etl\_rechazos \\
-RF-03 & Bitácora de cada carga & Alta & etl\_bitacora OK/ERROR \\
-RF-04 & Acceso por rol & Alta & rol sin permiso → error 403 \\
-RF-05 & Aprobar, seguir y medir decisiones & Alta & avance calculado e historial auditable \\
-RF-06 & KPIs, calidad, modelos y matriz & Alta & pantallas del gerente \\
-RF-07 & Ejecutar la carga desde la app & Media & botón del administrador \\
-RF-08 & (Propuesto) validar en caja empleado, tienda y producto activo & Alta & 0 \% de esas advertencias \\
-RNF-01 & Cargar 1 millón de ventas en < 5 min & Alta & medido \textasciitilde{}33 s \\
-RNF-02 & Contraseñas con hash; análisis sin datos personales & Alta & tabla usuarios, vista anónima \\
-RNF-03 & ETL idempotente & Alta & re-ejecución probada \\
-RNF-04 & RTO < 4 h, RPO ≤ 24 h & Alta & simulacro semestral \\
-RNF-05 & Funciona sin internet & Media & librerías locales \\
-\bottomrule
-\end{tabularx}
-\end{table}
-\chapter[PLAN DE CONTINUIDAD DEL NEGOCIO (ISO 22301)]{Plan de continuidad del negocio (ISO 22301)}
-Estructura según el ciclo PDCA: contexto (cl. 4), liderazgo (cl. 5), planificación (cl. 6), operación (cl. 8), evaluación (cl. 9) y mejora (cl. 10).
-
-\section{Contexto, alcance y roles}
-\begin{center}\small
-\begin{tabularx}{\linewidth}{lX}
-\toprule
-\textbf{Rol} & \textbf{Responsabilidad} \\
-\midrule
-Gerente general & aprueba el plan y los recursos \\
-Administrador del DW & respaldos, cargas y recuperación \\
-Analista de BI & valida datos y tableros tras recuperar \\
-Gerente general & decide con el último respaldo mientras se recupera el sistema \\
-\bottomrule
-\end{tabularx}
-\end{center}
-\section{Análisis de impacto (BIA)}
-\begin{table}[H]\centering\small
-\caption{Análisis de impacto en el negocio}
-\begin{tabularx}{\linewidth}{lXll}
-\toprule
-\textbf{Proceso} & \textbf{Impacto si se detiene} & \textbf{RTO} & \textbf{RPO} \\
-\midrule
-TPS de ventas & no se puede vender & 1 h & 0 \\
-ETL nocturno & decisiones con datos de ayer & 4 h & 24 h \\
-Data Warehouse & sin tableros ni análisis & 4 h & 24 h \\
-Aplicación por rol & sin consultas ni registros & 8 h & 24 h \\
-\bottomrule
-\end{tabularx}
-\end{table}
-\section{Evaluación de riesgos}
-\begin{table}[H]\centering\small
-\caption{Riesgos y tratamiento}
-\begin{tabularx}{\linewidth}{lllX}
-\toprule
-\textbf{Riesgo} & \textbf{Prob.} & \textbf{Impacto} & \textbf{Tratamiento} \\
-\midrule
-Falla de la carga & media & medio & bitácora ERROR, re-ejecución idempotente \\
-Caída del servidor & baja & alto & respaldo diario + servidor alterno \\
-Datos inconsistentes & alta & alto & validaciones del ETL, corrección en origen \\
-Acceso indebido & media & alto & roles, hash, vista anónima \\
-Ransomware & baja & alto & copia fuera de línea semanal \\
-\bottomrule
-\end{tabularx}
-\end{table}
-\section{Procedimiento de recuperación}
-\begin{enumerate}
-\item Detectar (bitácora en ERROR o DW sin respuesta).
-\item Comunicar al gerente y a las tiendas.
-\item Restaurar el último respaldo en el servidor alterno.
-\item Re-ejecutar el ETL (carga solo lo pendiente).
-\item Validar filas y KPIs contra el día anterior.
-\item Cerrar el incidente y registrar la lección aprendida.
-\end{enumerate}
-\section{Evaluación y mejora}
-Simulacro de restauración cada semestre. Indicadores: tiempo real de recuperación vs RTO, cargas fallidas por mes, \% de ventas con advertencias. Las no conformidades generan acciones correctivas (PDCA).
-
 \chapter[MANUAL DE USO DE LA APLICACIÓN]{Manual de uso de la aplicación}
 \begin{enumerate}
 \item Abrir Docker Desktop (contenedores elite\_mssql, app y caddy encendidos).
@@ -1008,21 +1056,4 @@ Simulacro de restauración cada semestre. Indicadores: tiempo real de recuperaci
 \item Administrador: pulsar «Ejecutar carga ahora» y revisar la bitácora.
 \item iPhone: abrir la app Elite Retail, iniciar sesión y usar las pestañas; UMA en 3D flota abajo a la derecha: tócala para abrir el chat.
 \end{enumerate}
-\chapter[ARCHIVOS DEL PROYECTO]{Archivos del proyecto}
-\begin{center}\small
-\begin{tabularx}{\linewidth}{lX}
-\toprule
-\textbf{Carpeta / archivo} & \textbf{Contenido} \\
-\midrule
-sql/ & script original del docente y mejoras \\
-datos/cargar\_tps\_oficial.py & carga del dataset oficial en el TPS \\
-etl/etl\_elite\_retail.py & ETL incremental con control de calidad \\
-analisis/analisis.py & KPIs, regresiones, RFM, alternativas y optimización \\
-app/ & aplicación web por rol y asistente UMA \\
-ios/ & app nativa para iPhone (SwiftUI) \\
-tests/ & 32 pruebas automáticas \\
-informe/ & informe, presentación, guía de defensa y diagramas \\
-\bottomrule
-\end{tabularx}
-\end{center}
 \end{document}
